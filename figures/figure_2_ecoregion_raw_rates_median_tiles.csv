@@ -1,0 +1,299 @@
+ecoregion,process,metric,bin,median_rate,n_reaches,ecoregion_median_rate,panel_n,relative_to_median,rate_label
+Eastern Temperate Forests,ER,Drainage area,"(100,316]",4.279635396622016,10745,4.322815245132731,51663,At/below median,4.3
+Eastern Temperate Forests,ER,Drainage area,"(1e+03,3.16e+03]",5.31319574608162,3901,4.322815245132731,51663,Above median,5.3
+Eastern Temperate Forests,ER,Drainage area,"(1e+04,3.16e+04]",7.760259712439966,1777,4.322815245132731,51663,Above median,7.8
+Eastern Temperate Forests,ER,Drainage area,"(1e+05,3.16e+05]",7.907597488010998,444,4.322815245132731,51663,Above median,7.9
+Eastern Temperate Forests,ER,Drainage area,"(1e+06,3.16e+06]",9.533384857750733,178,4.322815245132731,51663,Above median,9.5
+Eastern Temperate Forests,ER,Drainage area,"(3.16e+03,1e+04]",6.473043993391295,2557,4.322815245132731,51663,Above median,6.5
+Eastern Temperate Forests,ER,Drainage area,"(3.16e+04,1e+05]",9.553891419201175,766,4.322815245132731,51663,Above median,9.6
+Eastern Temperate Forests,ER,Drainage area,"(3.16e+05,1e+06]",7.686029079913915,148,4.322815245132731,51663,Above median,7.7
+Eastern Temperate Forests,ER,Drainage area,"(31.6,100]",3.66447698616707,19026,4.322815245132731,51663,At/below median,3.7
+Eastern Temperate Forests,ER,Drainage area,"(316,1e+03]",4.910653572385511,6542,4.322815245132731,51663,Above median,4.9
+Eastern Temperate Forests,ER,Drainage area,"[10,31.6]",3.42709809192289,5579,4.322815245132731,51663,At/below median,3.4
+Eastern Temperate Forests,ER,Stream order,1,3.649047431776572,25875,4.322815245132731,51663,At/below median,3.6
+Eastern Temperate Forests,ER,Stream order,2,4.416646225193718,12388,4.322815245132731,51663,Above median,4.4
+Eastern Temperate Forests,ER,Stream order,3,5.019726423863517,6507,4.322815245132731,51663,Above median,5.0
+Eastern Temperate Forests,ER,Stream order,4,6.269949961145791,3749,4.322815245132731,51663,Above median,6.3
+Eastern Temperate Forests,ER,Stream order,5,8.23761554630401,1945,4.322815245132731,51663,Above median,8.2
+Eastern Temperate Forests,ER,Stream order,6,7.931126152452365,778,4.322815245132731,51663,Above median,7.9
+Eastern Temperate Forests,ER,Stream order,7,9.01396487329998,291,4.322815245132731,51663,Above median,9.0
+Eastern Temperate Forests,ER,Stream order,8,9.391165619572739,130,4.322815245132731,51663,Above median,9.4
+Eastern Temperate Forests,GPP,Drainage area,"(100,316]",2.288994537915469,10745,1.9441935369028296,51663,Above median,2.3
+Eastern Temperate Forests,GPP,Drainage area,"(1e+03,3.16e+03]",2.488903661245984,3901,1.9441935369028296,51663,Above median,2.5
+Eastern Temperate Forests,GPP,Drainage area,"(1e+04,3.16e+04]",1.7064996726772967,1777,1.9441935369028296,51663,At/below median,1.7
+Eastern Temperate Forests,GPP,Drainage area,"(1e+05,3.16e+05]",2.630952415733665,444,1.9441935369028296,51663,Above median,2.6
+Eastern Temperate Forests,GPP,Drainage area,"(1e+06,3.16e+06]",0.9666250352446588,178,1.9441935369028296,51663,At/below median,1.0
+Eastern Temperate Forests,GPP,Drainage area,"(3.16e+03,1e+04]",2.401205221542003,2557,1.9441935369028296,51663,Above median,2.4
+Eastern Temperate Forests,GPP,Drainage area,"(3.16e+04,1e+05]",1.6886819643452733,766,1.9441935369028296,51663,At/below median,1.7
+Eastern Temperate Forests,GPP,Drainage area,"(3.16e+05,1e+06]",3.2336977394460416,148,1.9441935369028296,51663,Above median,3.2
+Eastern Temperate Forests,GPP,Drainage area,"(31.6,100]",1.557227699980563,19026,1.9441935369028296,51663,At/below median,1.6
+Eastern Temperate Forests,GPP,Drainage area,"(316,1e+03]",2.5426509018378813,6542,1.9441935369028296,51663,Above median,2.5
+Eastern Temperate Forests,GPP,Drainage area,"[10,31.6]",1.2555122470266775,5579,1.9441935369028296,51663,At/below median,1.3
+Eastern Temperate Forests,GPP,Stream order,1,1.4982108095474285,25875,1.9441935369028296,51663,At/below median,1.5
+Eastern Temperate Forests,GPP,Stream order,2,2.354086088556926,12388,1.9441935369028296,51663,Above median,2.4
+Eastern Temperate Forests,GPP,Stream order,3,2.5801216676515124,6507,1.9441935369028296,51663,Above median,2.6
+Eastern Temperate Forests,GPP,Stream order,4,2.2163367780914327,3749,1.9441935369028296,51663,Above median,2.2
+Eastern Temperate Forests,GPP,Stream order,5,1.7905712424549642,1945,1.9441935369028296,51663,At/below median,1.8
+Eastern Temperate Forests,GPP,Stream order,6,2.4605663510586515,778,1.9441935369028296,51663,Above median,2.5
+Eastern Temperate Forests,GPP,Stream order,7,2.608105671809336,291,1.9441935369028296,51663,Above median,2.6
+Eastern Temperate Forests,GPP,Stream order,8,0.8578050046150536,130,1.9441935369028296,51663,At/below median,0.9
+Great Plains,ER,Drainage area,"(100,316]",7.770622383619598,8640,7.226442817996909,43449,Above median,7.8
+Great Plains,ER,Drainage area,"(1e+03,3.16e+03]",7.535782786224997,3416,7.226442817996909,43449,Above median,7.5
+Great Plains,ER,Drainage area,"(1e+04,3.16e+04]",7.479425074967996,1527,7.226442817996909,43449,Above median,7.5
+Great Plains,ER,Drainage area,"(1e+05,3.16e+05]",8.273644890820247,386,7.226442817996909,43449,Above median,8.3
+Great Plains,ER,Drainage area,"(1e+06,3.16e+06]",9.94890943392618,84,7.226442817996909,43449,Above median,9.9
+Great Plains,ER,Drainage area,"(3.16e+03,1e+04]",7.107497269067151,2168,7.226442817996909,43449,At/below median,7.1
+Great Plains,ER,Drainage area,"(3.16e+04,1e+05]",7.116824207869406,1232,7.226442817996909,43449,At/below median,7.1
+Great Plains,ER,Drainage area,"(3.16e+05,1e+06]",9.813080325750985,243,7.226442817996909,43449,Above median,9.8
+Great Plains,ER,Drainage area,"(31.6,100]",6.625431791610491,15763,7.226442817996909,43449,At/below median,6.6
+Great Plains,ER,Drainage area,"(316,1e+03]",8.341489211537912,5243,7.226442817996909,43449,Above median,8.3
+Great Plains,ER,Drainage area,"[10,31.6]",6.631996854388005,4747,7.226442817996909,43449,At/below median,6.6
+Great Plains,ER,Stream order,1,6.644357706688506,21768,7.226442817996909,43449,At/below median,6.6
+Great Plains,ER,Stream order,2,8.121322374396254,9906,7.226442817996909,43449,Above median,8.1
+Great Plains,ER,Stream order,3,7.812025931656329,5527,7.226442817996909,43449,Above median,7.8
+Great Plains,ER,Stream order,4,7.31166757641725,3077,7.226442817996909,43449,Above median,7.3
+Great Plains,ER,Stream order,5,8.230043620220007,1801,7.226442817996909,43449,Above median,8.2
+Great Plains,ER,Stream order,6,7.305409424183907,1025,7.226442817996909,43449,Above median,7.3
+Great Plains,ER,Stream order,7,9.792784509691204,345,7.226442817996909,43449,Above median,9.8
+Great Plains,GPP,Drainage area,"(100,316]",6.658168777908996,8640,6.504813869351998,43449,Above median,6.7
+Great Plains,GPP,Drainage area,"(1e+03,3.16e+03]",6.660233499019993,3416,6.504813869351998,43449,Above median,6.7
+Great Plains,GPP,Drainage area,"(1e+04,3.16e+04]",6.066533914178015,1527,6.504813869351998,43449,At/below median,6.1
+Great Plains,GPP,Drainage area,"(1e+05,3.16e+05]",4.964211559920463,386,6.504813869351998,43449,At/below median,5.0
+Great Plains,GPP,Drainage area,"(1e+06,3.16e+06]",1.5294276438024081,84,6.504813869351998,43449,At/below median,1.5
+Great Plains,GPP,Drainage area,"(3.16e+03,1e+04]",7.122887548997898,2168,6.504813869351998,43449,Above median,7.1
+Great Plains,GPP,Drainage area,"(3.16e+04,1e+05]",7.816643529829012,1232,6.504813869351998,43449,Above median,7.8
+Great Plains,GPP,Drainage area,"(3.16e+05,1e+06]",9.618110172644014,243,6.504813869351998,43449,Above median,9.6
+Great Plains,GPP,Drainage area,"(31.6,100]",6.290649563003005,15763,6.504813869351998,43449,At/below median,6.3
+Great Plains,GPP,Drainage area,"(316,1e+03]",7.219201141989996,5243,6.504813869351998,43449,Above median,7.2
+Great Plains,GPP,Drainage area,"[10,31.6]",6.576329763407995,4747,6.504813869351998,43449,Above median,6.6
+Great Plains,GPP,Stream order,1,6.320984098963994,21768,6.504813869351998,43449,At/below median,6.3
+Great Plains,GPP,Stream order,2,7.0789864608079895,9906,6.504813869351998,43449,Above median,7.1
+Great Plains,GPP,Stream order,3,6.909830738957999,5527,6.504813869351998,43449,Above median,6.9
+Great Plains,GPP,Stream order,4,6.479615481827991,3077,6.504813869351998,43449,At/below median,6.5
+Great Plains,GPP,Stream order,5,7.8968547101011914,1801,6.504813869351998,43449,Above median,7.9
+Great Plains,GPP,Stream order,6,5.818178520827654,1025,6.504813869351998,43449,At/below median,5.8
+Great Plains,GPP,Stream order,7,4.502297367393994,345,6.504813869351998,43449,At/below median,4.5
+Marine West Coast Forests,ER,Drainage area,"(100,316]",2.502064285903765,203,2.6789851820889976,902,At/below median,2.5
+Marine West Coast Forests,ER,Drainage area,"(1e+03,3.16e+03]",3.772516505547393,62,2.6789851820889976,902,Above median,3.8
+Marine West Coast Forests,ER,Drainage area,"(1e+04,3.16e+04]",7.725500365459479,25,2.6789851820889976,902,Above median,7.7
+Marine West Coast Forests,ER,Drainage area,"(3.16e+03,1e+04]",4.108745489101095,26,2.6789851820889976,902,Above median,4.1
+Marine West Coast Forests,ER,Drainage area,"(3.16e+05,1e+06]",8.397379994142856,10,2.6789851820889976,902,Above median,8.4
+Marine West Coast Forests,ER,Drainage area,"(31.6,100]",2.381845664279445,353,2.6789851820889976,902,At/below median,2.4
+Marine West Coast Forests,ER,Drainage area,"(316,1e+03]",2.931712031691952,128,2.6789851820889976,902,Above median,2.9
+Marine West Coast Forests,ER,Drainage area,"[10,31.6]",2.2949981390929164,95,2.6789851820889976,902,At/below median,2.3
+Marine West Coast Forests,ER,Stream order,1,2.298698919143533,469,2.6789851820889976,902,At/below median,2.3
+Marine West Coast Forests,ER,Stream order,2,2.637446268980881,230,2.6789851820889976,902,At/below median,2.6
+Marine West Coast Forests,ER,Stream order,3,3.088550733502485,108,2.6789851820889976,902,Above median,3.1
+Marine West Coast Forests,ER,Stream order,4,4.36935718526353,62,2.6789851820889976,902,Above median,4.4
+Marine West Coast Forests,ER,Stream order,5,4.516047961534771,23,2.6789851820889976,902,Above median,4.5
+Marine West Coast Forests,ER,Stream order,8,8.397379994142856,10,2.6789851820889976,902,Above median,8.4
+Marine West Coast Forests,GPP,Drainage area,"(100,316]",2.010398491112273,203,1.540208696859636,902,Above median,2.0
+Marine West Coast Forests,GPP,Drainage area,"(1e+03,3.16e+03]",3.28803171271412,62,1.540208696859636,902,Above median,3.3
+Marine West Coast Forests,GPP,Drainage area,"(1e+04,3.16e+04]",1.1691182807689382,25,1.540208696859636,902,At/below median,1.2
+Marine West Coast Forests,GPP,Drainage area,"(3.16e+03,1e+04]",1.3610640922938533,26,1.540208696859636,902,At/below median,1.4
+Marine West Coast Forests,GPP,Drainage area,"(3.16e+05,1e+06]",1.1087450048425485,10,1.540208696859636,902,At/below median,1.1
+Marine West Coast Forests,GPP,Drainage area,"(31.6,100]",1.1630993202015991,353,1.540208696859636,902,At/below median,1.2
+Marine West Coast Forests,GPP,Drainage area,"(316,1e+03]",2.363177053410255,128,1.540208696859636,902,Above median,2.4
+Marine West Coast Forests,GPP,Drainage area,"[10,31.6]",0.9366100408437346,95,1.540208696859636,902,At/below median,0.9
+Marine West Coast Forests,GPP,Stream order,1,1.1375288165130673,469,1.540208696859636,902,At/below median,1.1
+Marine West Coast Forests,GPP,Stream order,2,2.205074376358355,230,1.540208696859636,902,Above median,2.2
+Marine West Coast Forests,GPP,Stream order,3,2.6885476902132592,108,1.540208696859636,902,Above median,2.7
+Marine West Coast Forests,GPP,Stream order,4,2.5104898605308357,62,1.540208696859636,902,Above median,2.5
+Marine West Coast Forests,GPP,Stream order,5,1.0089340196798544,23,1.540208696859636,902,At/below median,1.0
+Marine West Coast Forests,GPP,Stream order,8,1.1087450048425485,10,1.540208696859636,902,At/below median,1.1
+Mediterranean California,ER,Drainage area,"(100,316]",4.360335830288552,650,4.450464424173139,3055,At/below median,4.4
+Mediterranean California,ER,Drainage area,"(1e+03,3.16e+03]",5.248745078881214,278,4.450464424173139,3055,Above median,5.2
+Mediterranean California,ER,Drainage area,"(1e+04,3.16e+04]",7.320819087802152,91,4.450464424173139,3055,Above median,7.3
+Mediterranean California,ER,Drainage area,"(3.16e+03,1e+04]",6.395247136863282,111,4.450464424173139,3055,Above median,6.4
+Mediterranean California,ER,Drainage area,"(3.16e+04,1e+05]",5.2714913113055974,25,4.450464424173139,3055,Above median,5.3
+Mediterranean California,ER,Drainage area,"(31.6,100]",3.9793606530843295,1161,4.450464424173139,3055,At/below median,4.0
+Mediterranean California,ER,Drainage area,"(316,1e+03]",4.858974996296002,401,4.450464424173139,3055,Above median,4.9
+Mediterranean California,ER,Drainage area,"[10,31.6]",4.186757430020009,338,4.450464424173139,3055,At/below median,4.2
+Mediterranean California,ER,Stream order,1,4.009689387380288,1560,4.450464424173139,3055,At/below median,4.0
+Mediterranean California,ER,Stream order,2,4.480762356606628,764,4.450464424173139,3055,Above median,4.5
+Mediterranean California,ER,Stream order,3,5.290952291137332,439,4.450464424173139,3055,Above median,5.3
+Mediterranean California,ER,Stream order,4,5.118408096028784,185,4.450464424173139,3055,Above median,5.1
+Mediterranean California,ER,Stream order,5,7.321988122096146,107,4.450464424173139,3055,Above median,7.3
+Mediterranean California,GPP,Drainage area,"(100,316]",4.15445216191664,650,4.142121183286001,3055,Above median,4.2
+Mediterranean California,GPP,Drainage area,"(1e+03,3.16e+03]",5.548847015166484,278,4.142121183286001,3055,Above median,5.5
+Mediterranean California,GPP,Drainage area,"(1e+04,3.16e+04]",3.9840103172339982,91,4.142121183286001,3055,At/below median,4.0
+Mediterranean California,GPP,Drainage area,"(3.16e+03,1e+04]",10.15226813681,111,4.142121183286001,3055,Above median,10.2
+Mediterranean California,GPP,Drainage area,"(3.16e+04,1e+05]",0.7015690557822429,25,4.142121183286001,3055,At/below median,0.7
+Mediterranean California,GPP,Drainage area,"(31.6,100]",3.243296854292002,1161,4.142121183286001,3055,At/below median,3.2
+Mediterranean California,GPP,Drainage area,"(316,1e+03]",4.658999063560006,401,4.142121183286001,3055,Above median,4.7
+Mediterranean California,GPP,Drainage area,"[10,31.6]",3.5985721167659985,338,4.142121183286001,3055,At/below median,3.6
+Mediterranean California,GPP,Stream order,1,3.347157337744002,1560,4.142121183286001,3055,At/below median,3.3
+Mediterranean California,GPP,Stream order,2,4.4715520574430005,764,4.142121183286001,3055,Above median,4.5
+Mediterranean California,GPP,Stream order,3,4.809308516811239,439,4.142121183286001,3055,Above median,4.8
+Mediterranean California,GPP,Stream order,4,7.846500813922,185,4.142121183286001,3055,Above median,7.8
+Mediterranean California,GPP,Stream order,5,2.359822328678224,107,4.142121183286001,3055,At/below median,2.4
+North American Deserts,ER,Drainage area,"(100,316]",12.952620413628992,7266,10.989149751953994,34265,Above median,13.0
+North American Deserts,ER,Drainage area,"(1e+03,3.16e+03]",17.33029408669598,2490,10.989149751953994,34265,Above median,17.3
+North American Deserts,ER,Drainage area,"(1e+04,3.16e+04]",16.25799099668602,645,10.989149751953994,34265,Above median,16.3
+North American Deserts,ER,Drainage area,"(1e+05,3.16e+05]",18.206199156342016,321,10.989149751953994,34265,Above median,18.2
+North American Deserts,ER,Drainage area,"(3.16e+03,1e+04]",16.294365052933998,1370,10.989149751953994,34265,Above median,16.3
+North American Deserts,ER,Drainage area,"(3.16e+04,1e+05]",22.447260769143984,661,10.989149751953994,34265,Above median,22.4
+North American Deserts,ER,Drainage area,"(3.16e+05,1e+06]",24.12498589232403,217,10.989149751953994,34265,Above median,24.1
+North American Deserts,ER,Drainage area,"(31.6,100]",6.580766573220268,13196,10.989149751953994,34265,At/below median,6.6
+North American Deserts,ER,Drainage area,"(316,1e+03]",16.883910767406004,4217,10.989149751953994,34265,Above median,16.9
+North American Deserts,ER,Drainage area,"[10,31.6]",7.290347387759143,3882,10.989149751953994,34265,At/below median,7.3
+North American Deserts,ER,Stream order,1,6.176338526982643,17357,10.989149751953994,34265,At/below median,6.2
+North American Deserts,ER,Stream order,2,19.807612918330022,8335,10.989149751953994,34265,Above median,19.8
+North American Deserts,ER,Stream order,3,19.81771432120105,4394,10.989149751953994,34265,Above median,19.8
+North American Deserts,ER,Stream order,4,17.493814361256025,2217,10.989149751953994,34265,Above median,17.5
+North American Deserts,ER,Stream order,5,17.971536338842014,1046,10.989149751953994,34265,Above median,18.0
+North American Deserts,ER,Stream order,6,22.421621992307976,526,10.989149751953994,34265,Above median,22.4
+North American Deserts,ER,Stream order,7,19.73474266507101,360,10.989149751953994,34265,Above median,19.7
+North American Deserts,ER,Stream order,8,15.800318161370994,30,10.989149751953994,34265,Above median,15.8
+North American Deserts,GPP,Drainage area,"(100,316]",15.203477917326012,7266,12.454502398102017,34265,Above median,15.2
+North American Deserts,GPP,Drainage area,"(1e+03,3.16e+03]",12.825052496238008,2490,12.454502398102017,34265,Above median,12.8
+North American Deserts,GPP,Drainage area,"(1e+04,3.16e+04]",14.853440965872045,645,12.454502398102017,34265,Above median,14.9
+North American Deserts,GPP,Drainage area,"(1e+05,3.16e+05]",19.91599150392597,321,12.454502398102017,34265,Above median,19.9
+North American Deserts,GPP,Drainage area,"(3.16e+03,1e+04]",12.486316331161003,1370,12.454502398102017,34265,Above median,12.5
+North American Deserts,GPP,Drainage area,"(3.16e+04,1e+05]",16.293089024722054,661,12.454502398102017,34265,Above median,16.3
+North American Deserts,GPP,Drainage area,"(3.16e+05,1e+06]",27.53100026653198,217,12.454502398102017,34265,Above median,27.5
+North American Deserts,GPP,Drainage area,"(31.6,100]",7.632751416207998,13196,12.454502398102017,34265,At/below median,7.6
+North American Deserts,GPP,Drainage area,"(316,1e+03]",14.83531690510202,4217,12.454502398102017,34265,Above median,14.8
+North American Deserts,GPP,Drainage area,"[10,31.6]",8.940264327059001,3882,12.454502398102017,34265,At/below median,8.9
+North American Deserts,GPP,Stream order,1,7.185671294628009,17357,12.454502398102017,34265,At/below median,7.2
+North American Deserts,GPP,Stream order,2,16.513660562592015,8335,12.454502398102017,34265,Above median,16.5
+North American Deserts,GPP,Stream order,3,14.322194091591996,4394,12.454502398102017,34265,Above median,14.3
+North American Deserts,GPP,Stream order,4,12.90223806412201,2217,12.454502398102017,34265,Above median,12.9
+North American Deserts,GPP,Stream order,5,15.06621377919005,1046,12.454502398102017,34265,Above median,15.1
+North American Deserts,GPP,Stream order,6,18.49924825943598,526,12.454502398102017,34265,Above median,18.5
+North American Deserts,GPP,Stream order,7,25.426889833172943,360,12.454502398102017,34265,Above median,25.4
+North American Deserts,GPP,Stream order,8,0.7326602147319674,30,12.454502398102017,34265,At/below median,0.7
+Northern Forests,ER,Drainage area,"(100,316]",3.694258647384171,1369,3.9198095294037203,6484,At/below median,3.7
+Northern Forests,ER,Drainage area,"(1e+03,3.16e+03]",6.1098323168563065,595,3.9198095294037203,6484,Above median,6.1
+Northern Forests,ER,Drainage area,"(1e+04,3.16e+04]",7.2484331674164135,100,3.9198095294037203,6484,Above median,7.2
+Northern Forests,ER,Drainage area,"(3.16e+03,1e+04]",6.940399947343999,319,3.9198095294037203,6484,Above median,6.9
+Northern Forests,ER,Drainage area,"(31.6,100]",3.2166780208480197,2534,3.9198095294037203,6484,At/below median,3.2
+Northern Forests,ER,Drainage area,"(316,1e+03]",4.924706628878181,880,3.9198095294037203,6484,Above median,4.9
+Northern Forests,ER,Drainage area,"[10,31.6]",3.187621127374554,687,3.9198095294037203,6484,At/below median,3.2
+Northern Forests,ER,Stream order,1,3.22836433316491,3326,3.9198095294037203,6484,At/below median,3.2
+Northern Forests,ER,Stream order,2,3.847541838147997,1567,3.9198095294037203,6484,At/below median,3.8
+Northern Forests,ER,Stream order,3,5.268910650525486,1012,3.9198095294037203,6484,Above median,5.3
+Northern Forests,ER,Stream order,4,7.197036153012549,458,3.9198095294037203,6484,Above median,7.2
+Northern Forests,ER,Stream order,5,6.437327753867387,121,3.9198095294037203,6484,Above median,6.4
+Northern Forests,GPP,Drainage area,"(100,316]",2.1429794119716057,1369,1.612335779438102,6484,Above median,2.1
+Northern Forests,GPP,Drainage area,"(1e+03,3.16e+03]",2.6201561372388187,595,1.612335779438102,6484,Above median,2.6
+Northern Forests,GPP,Drainage area,"(1e+04,3.16e+04]",1.336081411202065,100,1.612335779438102,6484,At/below median,1.3
+Northern Forests,GPP,Drainage area,"(3.16e+03,1e+04]",2.205695006392844,319,1.612335779438102,6484,Above median,2.2
+Northern Forests,GPP,Drainage area,"(31.6,100]",1.1272307028842552,2534,1.612335779438102,6484,At/below median,1.1
+Northern Forests,GPP,Drainage area,"(316,1e+03]",2.7179297227277197,880,1.612335779438102,6484,Above median,2.7
+Northern Forests,GPP,Drainage area,"[10,31.6]",0.9927822753971302,687,1.612335779438102,6484,At/below median,1.0
+Northern Forests,GPP,Stream order,1,1.1183626105560256,3326,1.612335779438102,6484,At/below median,1.1
+Northern Forests,GPP,Stream order,2,2.25492127421524,1567,1.612335779438102,6484,Above median,2.3
+Northern Forests,GPP,Stream order,3,2.7013440238159117,1012,1.612335779438102,6484,Above median,2.7
+Northern Forests,GPP,Stream order,4,2.1476345840115796,458,1.612335779438102,6484,Above median,2.1
+Northern Forests,GPP,Stream order,5,2.3106331256504387,121,1.612335779438102,6484,Above median,2.3
+Northwestern Forested Mountains,ER,Drainage area,"(100,316]",3.5993845393379424,2914,3.368955569668314,13893,Above median,3.6
+Northwestern Forested Mountains,ER,Drainage area,"(1e+03,3.16e+03]",4.06739697572646,1372,3.368955569668314,13893,Above median,4.1
+Northwestern Forested Mountains,ER,Drainage area,"(1e+04,3.16e+04]",6.273325956178431,279,3.368955569668314,13893,Above median,6.3
+Northwestern Forested Mountains,ER,Drainage area,"(1e+05,3.16e+05]",8.705866974306836,29,3.368955569668314,13893,Above median,8.7
+Northwestern Forested Mountains,ER,Drainage area,"(3.16e+03,1e+04]",4.61732127649341,654,3.368955569668314,13893,Above median,4.6
+Northwestern Forested Mountains,ER,Drainage area,"(3.16e+04,1e+05]",7.372490245583195,97,3.368955569668314,13893,Above median,7.4
+Northwestern Forested Mountains,ER,Drainage area,"(3.16e+05,1e+06]",7.846985200732887,23,3.368955569668314,13893,Above median,7.8
+Northwestern Forested Mountains,ER,Drainage area,"(31.6,100]",2.8950077643740704,5265,3.368955569668314,13893,At/below median,2.9
+Northwestern Forested Mountains,ER,Drainage area,"(316,1e+03]",3.9221773777422273,1705,3.368955569668314,13893,Above median,3.9
+Northwestern Forested Mountains,ER,Drainage area,"[10,31.6]",2.712808608313008,1555,3.368955569668314,13893,At/below median,2.7
+Northwestern Forested Mountains,ER,Stream order,1,2.869565259329331,7150,3.368955569668314,13893,At/below median,2.9
+Northwestern Forested Mountains,ER,Stream order,2,3.742630203623404,3193,3.368955569668314,13893,Above median,3.7
+Northwestern Forested Mountains,ER,Stream order,3,4.058822520351299,2054,3.368955569668314,13893,Above median,4.1
+Northwestern Forested Mountains,ER,Stream order,4,4.269349722380198,1040,3.368955569668314,13893,Above median,4.3
+Northwestern Forested Mountains,ER,Stream order,5,6.321835093990381,360,3.368955569668314,13893,Above median,6.3
+Northwestern Forested Mountains,ER,Stream order,6,8.226930684533245,73,3.368955569668314,13893,Above median,8.2
+Northwestern Forested Mountains,ER,Stream order,8,7.846985200732887,23,3.368955569668314,13893,Above median,7.8
+Northwestern Forested Mountains,GPP,Drainage area,"(100,316]",3.6785695784980437,2914,3.1925245869213654,13893,Above median,3.7
+Northwestern Forested Mountains,GPP,Drainage area,"(1e+03,3.16e+03]",3.4267586526814777,1372,3.1925245869213654,13893,Above median,3.4
+Northwestern Forested Mountains,GPP,Drainage area,"(1e+04,3.16e+04]",3.393833850362177,279,3.1925245869213654,13893,Above median,3.4
+Northwestern Forested Mountains,GPP,Drainage area,"(1e+05,3.16e+05]",8.63074062740801,29,3.1925245869213654,13893,Above median,8.6
+Northwestern Forested Mountains,GPP,Drainage area,"(3.16e+03,1e+04]",2.6668035364775795,654,3.1925245869213654,13893,At/below median,2.7
+Northwestern Forested Mountains,GPP,Drainage area,"(3.16e+04,1e+05]",0.8197713124352431,97,3.1925245869213654,13893,At/below median,0.8
+Northwestern Forested Mountains,GPP,Drainage area,"(3.16e+05,1e+06]",0.5075330562076312,23,3.1925245869213654,13893,At/below median,0.5
+Northwestern Forested Mountains,GPP,Drainage area,"(31.6,100]",2.9621743363851447,5265,3.1925245869213654,13893,At/below median,3.0
+Northwestern Forested Mountains,GPP,Drainage area,"(316,1e+03]",3.657718986534928,1705,3.1925245869213654,13893,Above median,3.7
+Northwestern Forested Mountains,GPP,Drainage area,"[10,31.6]",2.726412189092001,1555,3.1925245869213654,13893,At/below median,2.7
+Northwestern Forested Mountains,GPP,Stream order,1,2.9248242161319298,7150,3.1925245869213654,13893,At/below median,2.9
+Northwestern Forested Mountains,GPP,Stream order,2,3.6910301532279983,3193,3.1925245869213654,13893,Above median,3.7
+Northwestern Forested Mountains,GPP,Stream order,3,3.4908685743837573,2054,3.1925245869213654,13893,Above median,3.5
+Northwestern Forested Mountains,GPP,Stream order,4,3.119219134791604,1040,3.1925245869213654,13893,At/below median,3.1
+Northwestern Forested Mountains,GPP,Stream order,5,2.2643421147767056,360,3.1925245869213654,13893,At/below median,2.3
+Northwestern Forested Mountains,GPP,Stream order,6,1.109915773554439,73,3.1925245869213654,13893,At/below median,1.1
+Northwestern Forested Mountains,GPP,Stream order,8,0.5075330562076312,23,3.1925245869213654,13893,At/below median,0.5
+Southern Semi-Arid Highlands,ER,Drainage area,"(100,316]",6.6778992787198,109,5.317564012837643,665,Above median,6.7
+Southern Semi-Arid Highlands,ER,Drainage area,"(1e+03,3.16e+03]",29.914819583763965,54,5.317564012837643,665,Above median,29.9
+Southern Semi-Arid Highlands,ER,Drainage area,"(1e+04,3.16e+04]",6.955027307104005,37,5.317564012837643,665,Above median,7.0
+Southern Semi-Arid Highlands,ER,Drainage area,"(3.16e+03,1e+04]",8.177125544681136,64,5.317564012837643,665,Above median,8.2
+Southern Semi-Arid Highlands,ER,Drainage area,"(3.16e+04,1e+05]",6.400830815165008,2,5.317564012837643,665,Above median,6.4
+Southern Semi-Arid Highlands,ER,Drainage area,"(31.6,100]",4.420755753241137,261,5.317564012837643,665,At/below median,4.4
+Southern Semi-Arid Highlands,ER,Drainage area,"(316,1e+03]",6.5973284340653295,53,5.317564012837643,665,Above median,6.6
+Southern Semi-Arid Highlands,ER,Drainage area,"[10,31.6]",4.545767861946002,85,5.317564012837643,665,At/below median,4.5
+Southern Semi-Arid Highlands,ER,Stream order,1,4.316121876559001,335,5.317564012837643,665,At/below median,4.3
+Southern Semi-Arid Highlands,ER,Stream order,2,7.490045908785676,130,5.317564012837643,665,Above median,7.5
+Southern Semi-Arid Highlands,ER,Stream order,3,20.807307489629046,80,5.317564012837643,665,Above median,20.8
+Southern Semi-Arid Highlands,ER,Stream order,4,9.051243806388701,82,5.317564012837643,665,Above median,9.1
+Southern Semi-Arid Highlands,ER,Stream order,5,7.13893707799201,38,5.317564012837643,665,Above median,7.1
+Southern Semi-Arid Highlands,GPP,Drainage area,"(100,316]",8.654462055275996,109,7.143728774615994,665,Above median,8.7
+Southern Semi-Arid Highlands,GPP,Drainage area,"(1e+03,3.16e+03]",11.734272370036011,54,7.143728774615994,665,Above median,11.7
+Southern Semi-Arid Highlands,GPP,Drainage area,"(1e+04,3.16e+04]",9.169424765909984,37,7.143728774615994,665,Above median,9.2
+Southern Semi-Arid Highlands,GPP,Drainage area,"(3.16e+03,1e+04]",6.904359478788687,64,7.143728774615994,665,At/below median,6.9
+Southern Semi-Arid Highlands,GPP,Drainage area,"(3.16e+04,1e+05]",21.150777703029952,2,7.143728774615994,665,Above median,21.2
+Southern Semi-Arid Highlands,GPP,Drainage area,"(31.6,100]",6.855535902579992,261,7.143728774615994,665,At/below median,6.9
+Southern Semi-Arid Highlands,GPP,Drainage area,"(316,1e+03]",9.683670581380012,53,7.143728774615994,665,Above median,9.7
+Southern Semi-Arid Highlands,GPP,Drainage area,"[10,31.6]",6.785666818459991,85,7.143728774615994,665,At/below median,6.8
+Southern Semi-Arid Highlands,GPP,Stream order,1,6.749596445659997,335,7.143728774615994,665,At/below median,6.7
+Southern Semi-Arid Highlands,GPP,Stream order,2,9.344160528453003,130,7.143728774615994,665,Above median,9.3
+Southern Semi-Arid Highlands,GPP,Stream order,3,12.19204936540401,80,7.143728774615994,665,Above median,12.2
+Southern Semi-Arid Highlands,GPP,Stream order,4,7.553586440581473,82,7.143728774615994,665,Above median,7.6
+Southern Semi-Arid Highlands,GPP,Stream order,5,9.792531298937,38,7.143728774615994,665,Above median,9.8
+Temperate Sierras,ER,Drainage area,"(100,316]",4.048700772409741,341,4.237400399407858,1668,At/below median,4.0
+Temperate Sierras,ER,Drainage area,"(1e+03,3.16e+03]",5.322252805828132,110,4.237400399407858,1668,Above median,5.3
+Temperate Sierras,ER,Drainage area,"(1e+04,3.16e+04]",8.624414612602958,48,4.237400399407858,1668,Above median,8.6
+Temperate Sierras,ER,Drainage area,"(3.16e+03,1e+04]",5.956044614019446,101,4.237400399407858,1668,Above median,6.0
+Temperate Sierras,ER,Drainage area,"(3.16e+04,1e+05]",5.970103936676445,23,4.237400399407858,1668,Above median,6.0
+Temperate Sierras,ER,Drainage area,"(31.6,100]",3.5908766669225374,608,4.237400399407858,1668,At/below median,3.6
+Temperate Sierras,ER,Drainage area,"(316,1e+03]",4.7919052763551155,211,4.237400399407858,1668,Above median,4.8
+Temperate Sierras,ER,Drainage area,"[10,31.6]",3.8291759386744375,226,4.237400399407858,1668,At/below median,3.8
+Temperate Sierras,ER,Stream order,1,3.632751464356197,873,4.237400399407858,1668,At/below median,3.6
+Temperate Sierras,ER,Stream order,2,4.349168809911981,385,4.237400399407858,1668,Above median,4.3
+Temperate Sierras,ER,Stream order,3,5.080385236671371,192,4.237400399407858,1668,Above median,5.1
+Temperate Sierras,ER,Stream order,4,6.57270021794093,167,4.237400399407858,1668,Above median,6.6
+Temperate Sierras,ER,Stream order,5,6.45485850689513,51,4.237400399407858,1668,Above median,6.5
+Temperate Sierras,GPP,Drainage area,"(100,316]",3.1793873271883117,341,3.55311156136065,1668,At/below median,3.2
+Temperate Sierras,GPP,Drainage area,"(1e+03,3.16e+03]",4.6457363508688685,110,3.55311156136065,1668,Above median,4.6
+Temperate Sierras,GPP,Drainage area,"(1e+04,3.16e+04]",5.549106033671006,48,3.55311156136065,1668,Above median,5.5
+Temperate Sierras,GPP,Drainage area,"(3.16e+03,1e+04]",6.079169064597119,101,3.55311156136065,1668,Above median,6.1
+Temperate Sierras,GPP,Drainage area,"(3.16e+04,1e+05]",8.257439544394012,23,3.55311156136065,1668,Above median,8.3
+Temperate Sierras,GPP,Drainage area,"(31.6,100]",2.6536529296433313,608,3.55311156136065,1668,At/below median,2.7
+Temperate Sierras,GPP,Drainage area,"(316,1e+03]",3.9658149524959994,211,3.55311156136065,1668,Above median,4.0
+Temperate Sierras,GPP,Drainage area,"[10,31.6]",2.785256615709272,226,3.55311156136065,1668,At/below median,2.8
+Temperate Sierras,GPP,Stream order,1,2.697845708536005,873,3.55311156136065,1668,At/below median,2.7
+Temperate Sierras,GPP,Stream order,2,3.4903161120338546,385,3.55311156136065,1668,At/below median,3.5
+Temperate Sierras,GPP,Stream order,3,4.058593225884286,192,3.55311156136065,1668,Above median,4.1
+Temperate Sierras,GPP,Stream order,4,6.410356136366298,167,3.55311156136065,1668,Above median,6.4
+Temperate Sierras,GPP,Stream order,5,7.838391900486002,51,3.55311156136065,1668,Above median,7.8
+Tropical Humid Forests,ER,Drainage area,"(100,316]",6.761282955918006,101,6.9024481169300005,494,At/below median,6.8
+Tropical Humid Forests,ER,Drainage area,"(1e+03,3.16e+03]",8.031322666739298,49,6.9024481169300005,494,Above median,8.0
+Tropical Humid Forests,ER,Drainage area,"(1e+04,3.16e+04]",16.351865594812168,30,6.9024481169300005,494,Above median,16.4
+Tropical Humid Forests,ER,Drainage area,"(3.16e+03,1e+04]",20.106249912378956,10,6.9024481169300005,494,Above median,20.1
+Tropical Humid Forests,ER,Drainage area,"(31.6,100]",5.836507958731008,183,6.9024481169300005,494,At/below median,5.8
+Tropical Humid Forests,ER,Drainage area,"(316,1e+03]",7.4146777525624,58,6.9024481169300005,494,Above median,7.4
+Tropical Humid Forests,ER,Drainage area,"[10,31.6]",5.642041764702337,63,6.9024481169300005,494,At/below median,5.6
+Tropical Humid Forests,ER,Stream order,1,5.798680134470003,253,6.9024481169300005,494,At/below median,5.8
+Tropical Humid Forests,ER,Stream order,2,6.98280973537333,116,6.9024481169300005,494,Above median,7.0
+Tropical Humid Forests,ER,Stream order,3,8.022630767931984,64,6.9024481169300005,494,Above median,8.0
+Tropical Humid Forests,ER,Stream order,4,15.36133719247599,31,6.9024481169300005,494,Above median,15.4
+Tropical Humid Forests,ER,Stream order,5,16.351865594812168,30,6.9024481169300005,494,Above median,16.4
+Tropical Humid Forests,GPP,Drainage area,"(100,316]",4.361565009460641,101,4.412003674558389,494,At/below median,4.4
+Tropical Humid Forests,GPP,Drainage area,"(1e+03,3.16e+03]",6.306066495593444,49,4.412003674558389,494,Above median,6.3
+Tropical Humid Forests,GPP,Drainage area,"(1e+04,3.16e+04]",2.937044023754382,30,4.412003674558389,494,At/below median,2.9
+Tropical Humid Forests,GPP,Drainage area,"(3.16e+03,1e+04]",13.331133595983518,10,4.412003674558389,494,Above median,13.3
+Tropical Humid Forests,GPP,Drainage area,"(31.6,100]",4.159058685005999,183,4.412003674558389,494,At/below median,4.2
+Tropical Humid Forests,GPP,Drainage area,"(316,1e+03]",4.609795741630773,58,4.412003674558389,494,Above median,4.6
+Tropical Humid Forests,GPP,Drainage area,"[10,31.6]",3.952039707604016,63,4.412003674558389,494,At/below median,4.0
+Tropical Humid Forests,GPP,Stream order,1,3.991176016963629,253,4.412003674558389,494,At/below median,4.0
+Tropical Humid Forests,GPP,Stream order,2,4.3844537184566885,116,4.412003674558389,494,At/below median,4.4
+Tropical Humid Forests,GPP,Stream order,3,5.396582686951824,64,4.412003674558389,494,Above median,5.4
+Tropical Humid Forests,GPP,Stream order,4,7.687765288304003,31,4.412003674558389,494,Above median,7.7
+Tropical Humid Forests,GPP,Stream order,5,2.937044023754382,30,4.412003674558389,494,At/below median,2.9

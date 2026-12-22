@@ -1,0 +1,8 @@
+stage,n_huc8
+All mapped HUC8 polygons,1894
+Mapped local catchments,1894
+≥90% local catchment area with positive July GPP,1890
+≤10% upstream catchment area missing at every reach,1804
+Intact single-outlet routed network,533
+Positive GPP at every reach,453
+Fitted GPP networks,453

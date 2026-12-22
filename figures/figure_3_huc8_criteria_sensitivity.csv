@@ -1,0 +1,15 @@
+scenario,ER,GPP,Both,Either,ER_change,GPP_change,Either_change
+Baseline,607,1014,553,1068,0,0,0
+Internal area >=95%,549,1013,496,1066,-58,-1,-2
+Internal area >=80%,633,1017,582,1068,26,3,0
+Internal area >=70%,635,1017,584,1068,28,3,0
+Upstream missing <=2%,602,1009,549,1062,-5,-5,-6
+Upstream missing <=10%,608,1017,554,1071,1,3,3
+Upstream missing <=20%,613,1023,559,1077,6,9,9
+Single HUC8 outlet,200,454,164,490,-407,-560,-578
+Allow external upstream input,835,1569,741,1663,228,555,595
+Allow missing downstream link,607,1014,553,1068,0,0,0
+All outlet trees intact,384,717,338,763,-223,-297,-305
+Minimum 10 reaches per tree,428,854,376,906,-179,-160,-162
+Minimum 20 reaches per tree,361,786,313,834,-246,-228,-234
+Complete-year annual rates,200,744,177,767,-407,-270,-301

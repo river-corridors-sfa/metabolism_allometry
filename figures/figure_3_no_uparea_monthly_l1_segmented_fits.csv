@@ -1,0 +1,241 @@
+month,metabolism,ecoregion,n,breakpoint_km2,slope_above,status
+1,GPP,Great Plains,45713,61.3775344658292,1.2413,ok
+1,ER,Great Plains,36062,65.9064497144598,1.2249,ok
+2,GPP,Great Plains,46340,59.7430797355228,1.2343,ok
+2,ER,Great Plains,35919,69.3013866947188,1.2196,ok
+3,GPP,Great Plains,46481,54.7214941376608,1.2291,ok
+3,ER,Great Plains,37010,59.7860057611343,1.2205,ok
+4,GPP,Great Plains,46480,59.3477893841726,1.2245,ok
+4,ER,Great Plains,37961,59.743080940065,1.2206,ok
+5,GPP,Great Plains,46472,57.3663555926402,1.2295,ok
+5,ER,Great Plains,38936,58.7048725271634,1.2287,ok
+6,GPP,Great Plains,46457,55.9493598729105,1.2346,ok
+6,ER,Great Plains,39967,59.8391197236197,1.2363,ok
+7,GPP,Great Plains,46476,60.1565445802873,1.2469,ok
+7,ER,Great Plains,39855,60.8880822986146,1.2486,ok
+8,GPP,Great Plains,46464,65.9940708525671,1.2538,ok
+8,ER,Great Plains,39470,59.3462285992511,1.2487,ok
+9,GPP,Great Plains,46480,62.2717661000165,1.25,ok
+9,ER,Great Plains,39946,58.1023804448921,1.2406,ok
+10,GPP,Great Plains,46477,61.2055591456674,1.2437,ok
+10,ER,Great Plains,38511,61.4570170745044,1.2247,ok
+11,GPP,Great Plains,46477,61.1092180311615,1.2511,ok
+11,ER,Great Plains,37186,62.0816380560221,1.2266,ok
+12,GPP,Great Plains,46480,61.5874599525486,1.2591,ok
+12,ER,Great Plains,35762,65.5336613423236,1.2285,ok
+1,GPP,Northern Forests,6579,48.9083199399428,1.3329,ok
+1,ER,Northern Forests,5630,41.860483301259,1.384,ok
+2,GPP,Northern Forests,6578,47.8408357971133,1.3171,ok
+2,ER,Northern Forests,5574,40.6569486441902,1.4259,ok
+3,GPP,Northern Forests,6577,44.8080040702486,1.3039,ok
+3,ER,Northern Forests,5622,40.8973173437513,1.4273,ok
+4,GPP,Northern Forests,6580,47.9169325981549,1.3303,ok
+4,ER,Northern Forests,5584,37.7382581978012,1.3823,ok
+5,GPP,Northern Forests,6566,61.9772286584176,1.3134,ok
+5,ER,Northern Forests,5856,41.9332955481215,1.3713,ok
+6,GPP,Northern Forests,6566,80.202635229126,1.2883,ok
+6,ER,Northern Forests,5961,42.6974758145626,1.4013,ok
+7,GPP,Northern Forests,6516,67.1346562832426,1.3684,ok
+7,ER,Northern Forests,6344,48.5660903643332,1.3793,ok
+8,GPP,Northern Forests,6472,49.8682110847142,1.4436,ok
+8,ER,Northern Forests,6364,48.9795535682091,1.3741,ok
+9,GPP,Northern Forests,6572,48.5852837006494,1.406,ok
+9,ER,Northern Forests,6504,42.275601347743,1.3422,ok
+10,GPP,Northern Forests,6578,59.4978233889967,1.3693,ok
+10,ER,Northern Forests,6188,42.3329381410999,1.3124,ok
+11,GPP,Northern Forests,6579,60.8655877046022,1.3385,ok
+11,ER,Northern Forests,6043,42.6862029419691,1.3124,ok
+12,GPP,Northern Forests,6574,60.9038940222345,1.3388,ok
+12,ER,Northern Forests,6004,47.4888084417666,1.3094,ok
+1,GPP,Eastern Temperate Forests,52595,53.7574378275922,1.2084,ok
+1,ER,Eastern Temperate Forests,41569,57.3657280288566,1.269,ok
+2,GPP,Eastern Temperate Forests,52626,53.8782901414313,1.1929,ok
+2,ER,Eastern Temperate Forests,41916,52.3725195698659,1.2765,ok
+3,GPP,Eastern Temperate Forests,52639,55.1670705285572,1.1884,ok
+3,ER,Eastern Temperate Forests,42776,51.7586248702782,1.2824,ok
+4,GPP,Eastern Temperate Forests,52647,63.3488964940132,1.183,ok
+4,ER,Eastern Temperate Forests,46837,57.6124178409906,1.2367,ok
+5,GPP,Eastern Temperate Forests,52570,66.8382248803448,1.21,ok
+5,ER,Eastern Temperate Forests,50553,57.2457293441075,1.2234,ok
+6,GPP,Eastern Temperate Forests,52434,64.6029857798158,1.2367,ok
+6,ER,Eastern Temperate Forests,50966,64.1702416052997,1.2373,ok
+7,GPP,Eastern Temperate Forests,52243,67.2995009044232,1.2638,ok
+7,ER,Eastern Temperate Forests,50640,64.7669285654871,1.2519,ok
+8,GPP,Eastern Temperate Forests,52198,73.0016567491029,1.2717,ok
+8,ER,Eastern Temperate Forests,50308,64.9671763988668,1.2552,ok
+9,GPP,Eastern Temperate Forests,52382,67.1230528478999,1.2634,ok
+9,ER,Eastern Temperate Forests,50488,62.04792209119,1.2451,ok
+10,GPP,Eastern Temperate Forests,52648,65.0492894895844,1.2394,ok
+10,ER,Eastern Temperate Forests,50731,61.0718789719162,1.2223,ok
+11,GPP,Eastern Temperate Forests,52628,58.5402142228329,1.2256,ok
+11,ER,Eastern Temperate Forests,49519,57.3843725061044,1.212,ok
+12,GPP,Eastern Temperate Forests,52626,58.9604144206364,1.2215,ok
+12,ER,Eastern Temperate Forests,44306,51.832917336953,1.2694,ok
+1,GPP,Tropical Humid Forests,472,75.5259080868568,1.0805,ok
+1,ER,Tropical Humid Forests,470,78.9959364639896,1.2052,ok
+2,GPP,Tropical Humid Forests,472,73.7913047672613,1.0804,ok
+2,ER,Tropical Humid Forests,470,78.9478156639508,1.2087,ok
+3,GPP,Tropical Humid Forests,472,55.2827189148529,1.1637,ok
+3,ER,Tropical Humid Forests,470,44.1260058203887,1.2724,ok
+4,GPP,Tropical Humid Forests,472,46.2749902312777,1.2111,ok
+4,ER,Tropical Humid Forests,470,44.1260115365131,1.2666,ok
+5,GPP,Tropical Humid Forests,472,42.1533487493642,1.2595,ok
+5,ER,Tropical Humid Forests,471,75.4525751480096,1.2039,ok
+6,GPP,Tropical Humid Forests,472,95.3362357255292,1.1671,ok
+6,ER,Tropical Humid Forests,470,44.1259436407072,1.2702,ok
+7,GPP,Tropical Humid Forests,472,94.248204978784,1.1759,ok
+7,ER,Tropical Humid Forests,470,44.1260099864129,1.2695,ok
+8,GPP,Tropical Humid Forests,472,91.9780116023141,1.1693,ok
+8,ER,Tropical Humid Forests,470,44.1259594520009,1.2585,ok
+9,GPP,Tropical Humid Forests,472,91.6790370355232,1.1855,ok
+9,ER,Tropical Humid Forests,470,74.6543534869413,1.1819,ok
+10,GPP,Tropical Humid Forests,472,79.3543834502251,1.2099,ok
+10,ER,Tropical Humid Forests,471,75.7381608488268,1.1925,ok
+11,GPP,Tropical Humid Forests,472,73.791375250894,1.1621,ok
+11,ER,Tropical Humid Forests,470,43.4390204653044,1.2706,ok
+12,GPP,Tropical Humid Forests,472,73.6187540615087,1.109,ok
+12,ER,Tropical Humid Forests,470,44.126007603865,1.269,ok
+1,GPP,Northwestern Forested Mountains,14651,57.0223482963718,1.2916,ok
+1,ER,Northwestern Forested Mountains,12156,60.7327581765274,1.2828,ok
+2,GPP,Northwestern Forested Mountains,14648,62.6730117479158,1.2676,ok
+2,ER,Northwestern Forested Mountains,12282,59.9423498610735,1.2724,ok
+3,GPP,Northwestern Forested Mountains,14737,61.0243647660495,1.2358,ok
+4,GPP,Northwestern Forested Mountains,14725,62.0141210814126,1.2194,ok
+4,ER,Northwestern Forested Mountains,11515,50.018974564069,1.3024,ok
+5,GPP,Northwestern Forested Mountains,14689,63.6382111707023,1.2368,ok
+6,GPP,Northwestern Forested Mountains,14714,71.2953396758727,1.2389,ok
+7,GPP,Northwestern Forested Mountains,14630,71.6723588918254,1.2776,ok
+7,ER,Northwestern Forested Mountains,13365,61.0243637294686,1.3044,ok
+8,GPP,Northwestern Forested Mountains,14532,72.3931899559725,1.2957,ok
+8,ER,Northwestern Forested Mountains,14202,59.6102334448358,1.2898,ok
+9,GPP,Northwestern Forested Mountains,14698,72.41296240862,1.2912,ok
+9,ER,Northwestern Forested Mountains,14048,61.0243641070589,1.2809,ok
+10,GPP,Northwestern Forested Mountains,14745,69.6858290070963,1.2745,ok
+10,ER,Northwestern Forested Mountains,13614,58.5000497489462,1.2857,ok
+11,GPP,Northwestern Forested Mountains,14737,62.7216304943582,1.2849,ok
+11,ER,Northwestern Forested Mountains,13172,56.1202791362717,1.2949,ok
+12,GPP,Northwestern Forested Mountains,14685,58.1841901195486,1.2915,ok
+12,ER,Northwestern Forested Mountains,12455,57.4386566725626,1.2959,ok
+3,ER,Northwestern Forested Mountains,11671,49.6708980569852,1.2819,ok
+5,ER,Northwestern Forested Mountains,10519,46.0214736670032,1.3579,ok
+6,ER,Northwestern Forested Mountains,11230,59.4756823358265,1.3218,ok
+1,GPP,North American Deserts,35249,58.1887634818674,1.2935,ok
+1,ER,North American Deserts,26565,76.6362871878602,1.3058,ok
+2,GPP,North American Deserts,35257,60.4366698742021,1.2998,ok
+2,ER,North American Deserts,25601,72.9657497942022,1.2996,ok
+3,GPP,North American Deserts,35442,57.5944693295498,1.2987,ok
+3,ER,North American Deserts,25377,62.4964541440983,1.3223,ok
+4,GPP,North American Deserts,35428,56.1788334972809,1.2989,ok
+4,ER,North American Deserts,25938,69.2069922606489,1.3132,ok
+5,GPP,North American Deserts,35416,58.3089847099319,1.3074,ok
+6,GPP,North American Deserts,35426,58.6428694113495,1.3105,ok
+7,GPP,North American Deserts,35417,58.7749106558289,1.3174,ok
+7,ER,North American Deserts,32863,62.5366193644889,1.3389,ok
+8,GPP,North American Deserts,35408,58.800673467821,1.3174,ok
+8,ER,North American Deserts,32732,61.1080901376825,1.3391,ok
+9,GPP,North American Deserts,35435,61.0455981864379,1.3157,ok
+9,ER,North American Deserts,33283,62.689036361304,1.3301,ok
+10,GPP,North American Deserts,35442,60.0891717440222,1.3092,ok
+10,ER,North American Deserts,28191,67.7261381041191,1.3176,ok
+11,GPP,North American Deserts,35442,58.2142747345779,1.3082,ok
+11,ER,North American Deserts,25965,62.0298727534954,1.3354,ok
+12,GPP,North American Deserts,35433,54.6930747766889,1.3077,ok
+12,ER,North American Deserts,25385,72.3591908578904,1.3243,ok
+6,ER,North American Deserts,31313,63.9438848213949,1.3149,ok
+5,ER,North American Deserts,26731,67.2685000263249,1.3139,ok
+1,GPP,Temperate Sierras,1774,62.7388399219958,1.2523,ok
+2,GPP,Temperate Sierras,1774,63.0396723392607,1.243,ok
+3,GPP,Temperate Sierras,1774,62.8742516706602,1.2191,ok
+4,GPP,Temperate Sierras,1774,65.9890559969876,1.2699,ok
+5,GPP,Temperate Sierras,1766,65.9890436309138,1.3174,ok
+5,ER,Temperate Sierras,1649,37.9277034461521,1.3538,ok
+6,GPP,Temperate Sierras,1774,64.33484790378,1.345,ok
+6,ER,Temperate Sierras,1728,62.8742482578001,1.2903,ok
+7,GPP,Temperate Sierras,1769,66.7915114259408,1.3109,ok
+7,ER,Temperate Sierras,1680,66.3866057787336,1.3079,ok
+8,GPP,Temperate Sierras,1774,66.1028227527225,1.2904,ok
+8,ER,Temperate Sierras,1663,63.1692994315712,1.3053,ok
+9,GPP,Temperate Sierras,1768,66.0089677831933,1.2935,ok
+9,ER,Temperate Sierras,1684,63.6270879502018,1.3072,ok
+10,GPP,Temperate Sierras,1774,63.0396758295593,1.3045,ok
+10,ER,Temperate Sierras,1635,60.8619524772294,1.2713,ok
+11,GPP,Temperate Sierras,1774,37.5186074650949,1.3734,ok
+12,GPP,Temperate Sierras,1774,62.8742536368959,1.2755,ok
+1,ER,Temperate Sierras,1223,38.233603340256,1.4469,ok
+2,ER,Temperate Sierras,1213,66.7915167746177,1.3006,ok
+3,ER,Temperate Sierras,1230,37.234951197542,1.4207,ok
+4,ER,Temperate Sierras,1222,37.0912523737009,1.4577,ok
+11,ER,Temperate Sierras,1240,67.1982531522446,1.3417,ok
+12,ER,Temperate Sierras,1218,37.1714613670888,1.4476,ok
+1,GPP,Mediterranean California,3273,100.408175895403,1.25,ok
+1,ER,Mediterranean California,2011,75.4447619201246,1.3235,ok
+2,GPP,Mediterranean California,3276,98.2228378032212,1.2471,ok
+3,GPP,Mediterranean California,3278,86.8314977714108,1.2514,ok
+4,GPP,Mediterranean California,3278,100.938598828781,1.2664,ok
+4,ER,Mediterranean California,2762,78.6507310385567,1.3013,ok
+5,GPP,Mediterranean California,3264,145.52098658509,1.2729,ok
+5,ER,Mediterranean California,3048,75.6273488736098,1.308,ok
+6,GPP,Mediterranean California,3255,186.08771468746,1.2826,ok
+6,ER,Mediterranean California,3069,73.9599543423325,1.3343,ok
+7,GPP,Mediterranean California,3246,187.330774630722,1.3141,ok
+7,ER,Mediterranean California,2899,75.3621697168398,1.3429,ok
+8,GPP,Mediterranean California,3257,190.428760210644,1.3232,ok
+8,ER,Mediterranean California,2893,67.9715280642665,1.3515,ok
+9,GPP,Mediterranean California,3264,200.29466869452,1.3096,ok
+9,ER,Mediterranean California,2947,82.7773685533216,1.3184,ok
+10,GPP,Mediterranean California,3278,183.71049330584,1.2758,ok
+10,ER,Mediterranean California,2841,75.488289537507,1.3024,ok
+11,GPP,Mediterranean California,3278,142.719078777872,1.2834,ok
+11,ER,Mediterranean California,2768,94.9819134036862,1.2989,ok
+12,GPP,Mediterranean California,3270,139.084637214108,1.248,ok
+12,ER,Mediterranean California,2103,81.3412385635492,1.296,ok
+2,ER,Mediterranean California,2197,98.6859438418347,1.3184,ok
+3,ER,Mediterranean California,2303,75.5779135340113,1.3427,ok
+1,GPP,Marine West Coast Forests,928,52.7924936429401,1.2322,ok
+2,GPP,Marine West Coast Forests,933,88.3844101945402,1.1611,ok
+3,GPP,Marine West Coast Forests,933,80.4988064824494,1.1635,ok
+4,GPP,Marine West Coast Forests,933,88.3845256414642,1.1429,ok
+4,ER,Marine West Coast Forests,701,34.0244015587877,1.4779,ok
+5,GPP,Marine West Coast Forests,930,103.873829559604,1.1796,ok
+6,GPP,Marine West Coast Forests,930,118.374592402487,1.1871,ok
+6,ER,Marine West Coast Forests,795,79.7001097039021,1.2743,ok
+7,GPP,Marine West Coast Forests,926,119.333784756658,1.2193,ok
+7,ER,Marine West Coast Forests,841,70.4432779563178,1.284,ok
+8,GPP,Marine West Coast Forests,919,122.180574035701,1.2495,ok
+8,ER,Marine West Coast Forests,911,60.4119535767647,1.2945,ok
+9,GPP,Marine West Coast Forests,933,103.956139876177,1.2406,ok
+9,ER,Marine West Coast Forests,918,71.375442169415,1.2589,ok
+10,GPP,Marine West Coast Forests,933,79.3573375499863,1.2335,ok
+10,ER,Marine West Coast Forests,887,60.2144572911926,1.2379,ok
+11,GPP,Marine West Coast Forests,933,52.8254377115049,1.249,ok
+11,ER,Marine West Coast Forests,771,35.4787021764664,1.3679,ok
+12,GPP,Marine West Coast Forests,933,52.2689576566917,1.2564,ok
+5,ER,Marine West Coast Forests,742,79.7001050502381,1.2951,ok
+12,ER,Marine West Coast Forests,641,51.7854286446783,1.4575,ok
+3,ER,Marine West Coast Forests,678,87.3196024818615,1.3543,ok
+1,ER,Marine West Coast Forests,636,36.932077846414,1.5215,ok
+2,ER,Marine West Coast Forests,667,60.2144438390631,1.4184,ok
+1,GPP,Southern Semi-Arid Highlands,652,48.9983828855979,1.2577,ok
+2,GPP,Southern Semi-Arid Highlands,652,50.2011061699076,1.2566,ok
+3,GPP,Southern Semi-Arid Highlands,652,50.2011063178653,1.2469,ok
+4,GPP,Southern Semi-Arid Highlands,652,48.8390815392902,1.269,ok
+4,ER,Southern Semi-Arid Highlands,633,52.1567677125042,1.3433,ok
+5,GPP,Southern Semi-Arid Highlands,652,48.8335795550667,1.3113,ok
+5,ER,Southern Semi-Arid Highlands,639,52.2584584291134,1.3489,ok
+6,GPP,Southern Semi-Arid Highlands,652,48.8335578581939,1.3093,ok
+6,ER,Southern Semi-Arid Highlands,606,51.0327366510454,1.358,ok
+7,GPP,Southern Semi-Arid Highlands,652,48.8335090929672,1.2953,ok
+7,ER,Southern Semi-Arid Highlands,572,58.0885084574379,1.3479,ok
+8,GPP,Southern Semi-Arid Highlands,652,48.9983798233163,1.2688,ok
+8,ER,Southern Semi-Arid Highlands,579,74.2698708618458,1.3217,ok
+9,GPP,Southern Semi-Arid Highlands,652,48.8335812082307,1.2771,ok
+9,ER,Southern Semi-Arid Highlands,578,52.6977976171162,1.3647,ok
+10,GPP,Southern Semi-Arid Highlands,652,47.828318594943,1.265,ok
+10,ER,Southern Semi-Arid Highlands,606,58.0885306859162,1.3227,ok
+11,GPP,Southern Semi-Arid Highlands,652,47.8283354263959,1.2778,ok
+12,GPP,Southern Semi-Arid Highlands,652,45.7950537885762,1.2695,ok
+1,ER,Southern Semi-Arid Highlands,317,118.119482208614,1.1101,ok
+2,ER,Southern Semi-Arid Highlands,306,95.1996354546429,1.1997,ok
+3,ER,Southern Semi-Arid Highlands,401,90.7089094632797,1.2546,ok
+11,ER,Southern Semi-Arid Highlands,375,79.2956077971013,1.1983,ok
+12,ER,Southern Semi-Arid Highlands,314,115.968340888701,1.0922,ok

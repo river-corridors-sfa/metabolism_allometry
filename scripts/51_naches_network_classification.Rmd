@@ -1,0 +1,280 @@
+---
+title: "Network roles in the Naches River system"
+subtitle: "A MERIT-Hydro proof of concept inspired by NetConUS"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                      fig.width = 8, fig.height = 5, dpi = 140)
+library(tidyverse)
+library(sf)
+library(igraph)
+library(mclust)
+theme_set(theme_minimal(base_size = 12))
+root <- if (file.exists("data/processed/04c_no_uparea_comid_huc08_key.rds")) "." else ".."
+input <- function(...) file.path(root, "data", "processed", ...)
+focal_huc <- "17030002"
+key <- readRDS(input("04c_no_uparea_comid_huc08_key.rds")) |>
+  as_tibble() |> mutate(comid = as.character(comid), huc8 = as.character(huc8))
+focal <- key |> filter(huc8 == focal_huc)
+edges <- readRDS(input("merit_data", "05_edges_downstream.rds")) |>
+  as_tibble() |> mutate(across(everything(), as.character))
+lookup <- readRDS(input("merit_data", "05_upstream_lookup.rds")) |>
+  as_tibble() |> mutate(across(everything(), as.character))
+stopifnot(nrow(focal) > 0, !anyDuplicated(focal$comid))
+upstream_ids <- lookup |>
+  filter(downstream_comid %in% focal$comid) |>
+  pull(upstream_comid) |> unique()
+network_ids <- union(focal$comid, upstream_ids)
+network_edges <- edges |>
+  filter(from_comid %in% network_ids, to_comid %in% network_ids) |>
+  distinct()
+g <- graph_from_data_frame(network_edges, directed = TRUE,
+                           vertices = tibble(name = network_ids))
+stopifnot(is_dag(g))
+g_u <- as_undirected(g, mode = "collapse")
+id <- V(g)$name
+properties <- tibble(
+  comid = id,
+  upstream_degree = degree(g, mode = "in"),
+  total_degree = degree(g_u),
+  confluence = pmax(upstream_degree - 1, 0)
+)
+# The saved transitive lookup gives exact ancestor counts without repeated graph searches.
+ancestor_counts <- lookup |>
+  filter(downstream_comid %in% network_ids) |>
+  dplyr::count(downstream_comid, name = "upstream_reaches") |>
+  mutate(upstream_reaches = upstream_reaches - 1L)
+properties <- properties |>
+  left_join(ancestor_counts, by = c("comid" = "downstream_comid")) |>
+  mutate(upstream_reaches = replace_na(upstream_reaches, 0L),
+         betweenness_10 = betweenness(g_u, directed = FALSE, cutoff = 10),
+         harmonic = harmonic_centrality(g_u, mode = "all", normalized = TRUE))
+reach <- focal |>
+  select(comid, uparea_km2, stream_order) |>
+  left_join(properties, by = "comid")
+stopifnot(!anyNA(reach$betweenness_10), !anyNA(reach$harmonic))
+
+river_path <- input("merit_data", "03_riv_pfaf_7_MERIT_Hydro_v07_Basins_v01_CONUS_filtered.shp")
+river <- st_read(river_path, quiet = TRUE) |>
+  mutate(comid = as.character(comid)) |>
+  filter(comid %in% network_ids) |>
+  select(comid) |>
+  left_join(reach |> select(comid), by = "comid") |>
+  mutate(in_naches = comid %in% focal$comid)
+boundary <- st_read(input("04c_huc08_boundaries.gpkg"), quiet = TRUE) |>
+  mutate(huc8 = as.character(huc8)) |> filter(huc8 == focal_huc)
+stopifnot(nrow(boundary) == 1, all(focal$comid %in% river$comid))
+```
+
+## Introduction
+
+[NetConUS](https://www.nature.com/articles/s41597-026-07199-y) represents streams as connected graphs and uses network metrics with Gaussian mixture models to describe structural stream roles. Connectivity may shape the delivery, mixing, and residence of water and materials relevant to river metabolism. Here we ask a narrower question: can topology distinguish useful reach types within one MERIT-Hydro watershed? No GPP or ER values enter this analysis.
+
+## Network construction
+
+Each reach is a node; a directed edge connects it to its immediate downstream reach. The graph contains the `r nrow(focal)` Naches reaches plus `r length(setdiff(network_ids, focal$comid))` upstream reaches outside the HUC8 that feed them. We retain those upstream links to avoid inventing headwaters at the boundary; downstream links outside the HUC8 are excluded, so the outlet is still an artificial endpoint. `r length(setdiff(network_ids, river$comid))` graph reaches lack local line geometry.
+
+```{r network-map, fig.cap="Naches reaches (blue) and contributing reaches outside the HUC8 (gray). Arrows are implicit in the saved downstream routing table."}
+ggplot() +
+  geom_sf(data = boundary, fill = "#f8fafc", color = "#64748b", linewidth = .4) +
+  geom_sf(data = river |> filter(!in_naches), color = "#a0aab4", linewidth = .45) +
+  geom_sf(data = river |> filter(in_naches), color = "#2171b5", linewidth = .85) +
+  coord_sf(datum = NA) + labs(title = "Naches and its upstream network") +
+  theme(panel.grid = element_blank(), axis.text = element_blank())
+```
+
+## Network properties
+
+We use four features for classification. **Upstream reaches** counts all contributing reach nodes. **Confluence** is the number of immediate incoming branches beyond the first (zero on a simple chain). **Harmonic centrality** is larger for reaches that are fewer network steps from many other reaches; it handles disconnected components. **Short-range betweenness** counts shortest paths of at most ten links passing through a reach, approximating a local connector role. Total degree and stream order are retained as diagnostics. All distances are in *reach steps*, not kilometers. In a branching river tree, triangles are nearly absent, so a clustering coefficient would be uninformative; confluence captures local merging instead.
+
+```{r metric-illustration, fig.height=3.6, fig.cap="Conceptual sketch: incoming branches define confluence; a connector lies on many paths; centrality reflects proximity across the network."}
+sketch <- tibble(x = c(1,1,2,2,3,3,4), y = c(1,3,2,4,3,1,2),
+                 label = c("A","B","C","D","E","F","G"))
+links <- tibble(x = c(1,1,2,2,3,3), y = c(1,3,2,4,3,1),
+                xend = c(2,2,3,3,4,4), yend = c(2,2,3,1,2,2))
+ggplot() + geom_segment(data = links, aes(x,y,xend=xend,yend=yend),
+                        arrow = arrow(length = unit(2,"mm")), color = "#94a3b8") +
+  geom_point(data = sketch, aes(x,y), size = 6, color = "#2171b5") +
+  geom_text(data = sketch, aes(x,y,label=label), color = "white", size = 3) +
+  annotate("text", x = 2, y = 2.55, label = "merge", size = 3.5) +
+  annotate("text", x = 3, y = 3.55, label = "connector", size = 3.5) +
+  coord_equal(xlim=c(.7,4.3), ylim=c(.5,4.3), expand=FALSE) +
+  theme_void()
+```
+
+## Classification
+
+We log-transform skewed counts and betweenness, then standardize each metric. We fit Gaussian mixtures with two through five groups and choose the highest BIC among simple spherical or diagonal covariance models. This is a compact exploratory analogue of NetConUS, not a reproduction of its NHD graph, fuzzy labels, or uncertainty model.
+
+```{r classify}
+features <- reach |>
+  transmute(upstream = log1p(upstream_reaches),
+            confluence = confluence,
+            betweenness = log1p(betweenness_10),
+            harmonic = harmonic) |> as.matrix()
+varying <- apply(features, 2, sd) > 0
+features <- scale(features[, varying, drop=FALSE])
+set.seed(51)
+mix <- Mclust(features, G = 2:min(5, nrow(features)-1),
+              modelNames = c("EII", "VII", "EEI", "VVI"), verbose = FALSE)
+reach$class_id <- mix$classification
+centers <- reach |>
+  group_by(class_id) |>
+  summarise(n = n(), median_upstream = median(upstream_reaches),
+            mean_confluence = mean(confluence),
+            median_betweenness = median(betweenness_10),
+            mean_harmonic = mean(harmonic), .groups = "drop")
+ranked <- centers |> arrange(median_upstream, mean_harmonic, mean_confluence)
+names_by_rank <- c("Peripheral branches", "Branch connectors", "Confluence reaches",
+                   "Central corridors", "Network core")
+labels <- ranked |>
+  mutate(class_name = names_by_rank[seq_len(n())]) |>
+  select(class_id, class_name)
+reach <- reach |> left_join(labels, by="class_id")
+river <- river |> left_join(reach |> select(comid, class_name), by="comid")
+class_levels <- labels$class_name
+reach$class_name <- factor(reach$class_name, levels=class_levels)
+river$class_name <- factor(river$class_name, levels=class_levels)
+```
+
+Selected `r mix$G` groups (`r mix$modelName` covariance), BIC `r round(mix$bic, 1)`. Names are descriptive shorthand ordered by upstream extent; they are not independently verified ecological types.
+
+```{r class-map, fig.cap="Mixture classes for the 51 Naches reaches. Gray lines are contributing reaches outside the HUC8."}
+class_colors <- setNames(c("#66a6b8", "#e8a64d", "#7e6bb0", "#c86463", "#2c6d55")[seq_along(class_levels)], class_levels)
+ggplot() +
+  geom_sf(data=boundary, fill="#f8fafc", color="#94a3b8", linewidth=.3) +
+  geom_sf(data=river |> filter(!in_naches), color="#c5cbd1", linewidth=.4) +
+  geom_sf(data=river |> filter(in_naches), aes(color=class_name), linewidth=1.15) +
+  scale_color_manual(values=class_colors, drop=FALSE) +
+  coord_sf(datum=NA) + labs(title="Network roles within Naches", color="Class") +
+  theme(panel.grid=element_blank(), axis.text=element_blank(), legend.position="bottom")
+```
+
+## Interpretation
+
+```{r class-summary, fig.height=4.4, fig.cap="Class profiles. Points show medians; bars span the middle half of each class. Values are shown in original units."}
+profile <- reach |>
+  select(class_name, upstream_reaches, confluence, betweenness_10, harmonic) |>
+  pivot_longer(-class_name, names_to="metric", values_to="value") |>
+  group_by(class_name, metric) |>
+  summarise(mid=median(value), lo=quantile(value,.25), hi=quantile(value,.75), .groups="drop") |>
+  mutate(metric=recode(metric, upstream_reaches="Upstream reaches",
+                       confluence="Confluence", betweenness_10="Betweenness (10 steps)",
+                       harmonic="Harmonic centrality"))
+ggplot(profile, aes(mid, class_name, color=class_name)) +
+  geom_segment(aes(x=lo, xend=hi, yend=class_name), linewidth=1.5) +
+  geom_point(size=2.6) + facet_wrap(~metric, scales="free_x", nrow=2) +
+  scale_color_manual(values=class_colors) +
+  labs(x="Median and interquartile range", y=NULL) +
+  theme(legend.position="none", panel.grid.minor=element_blank())
+```
+
+```{r diagnostics, fig.height=4.1, fig.cap="Drainage area and stream order by network class. Strong separation here would suggest the classes largely reproduce river size."}
+diagnostic <- reach |> filter(is.finite(uparea_km2), uparea_km2 > 0) |>
+  pivot_longer(c(uparea_km2, stream_order), names_to="metric", values_to="value") |>
+  mutate(metric=recode(metric, uparea_km2="Drainage area (km²)", stream_order="Stream order"))
+ggplot(diagnostic, aes(class_name, value, color=class_name)) +
+  geom_boxplot(outlier.shape=NA, width=.55) +
+  geom_jitter(width=.1, height=0, alpha=.5, size=1.5) +
+  coord_flip() + facet_wrap(~metric, scales="free_x") +
+  scale_color_manual(values=class_colors) +
+  labs(x=NULL, y=NULL) + theme(legend.position="none")
+```
+
+```{r diagnostic-text, include=FALSE}
+class_sizes <- reach |> dplyr::count(class_name) |> arrange(n)
+area_assoc <- suppressWarnings(cor(log1p(reach$uparea_km2), reach$upstream_reaches,
+                                    use="complete.obs", method="spearman"))
+neighbor_same <- network_edges |>
+  filter(from_comid %in% focal$comid, to_comid %in% focal$comid) |>
+  left_join(reach |> select(from_comid=comid, from_class=class_name), by="from_comid") |>
+  left_join(reach |> select(to_comid=comid, to_class=class_name), by="to_comid")
+same_share <- if (nrow(neighbor_same)) mean(neighbor_same$from_class == neighbor_same$to_class) else NA_real_
+```
+
+Class sizes range from `r min(class_sizes$n)` to `r max(class_sizes$n)` reaches. `r round(100*same_share)`% of adjacent Naches reach pairs share a class, a simple spatial-coherence check. Upstream reach count and drainage area have Spearman correlation `r round(area_assoc, 2)`. Here the classes have limited neighbor agreement and strongly follow the size gradient. A class is ecologically promising only if it highlights network situations not already captured by drainage area or order.
+
+## Do network classes tell us more than stream size?
+
+If drainage area or stream order alone can recover these labels, the classification adds little information beyond stream size. The plot shows overlap directly: points at similar sizes can have different network classes, but that does not tell us how often a simple size-based rule makes a useful prediction.
+
+```{r size-overlap, fig.height=4.2, fig.cap="Each point is one Naches reach. Horizontal jitter separates reaches with the same stream order; color denotes the existing network class."}
+size_data <- reach |>
+  filter(is.finite(uparea_km2), uparea_km2 > 0, is.finite(stream_order)) |>
+  mutate(log_area = log10(uparea_km2))
+ggplot(size_data, aes(stream_order, uparea_km2, color=class_name)) +
+  geom_point(position=position_jitter(width=.12, height=0, seed=51),
+             size=2.5, alpha=.85) +
+  scale_y_log10() + scale_color_manual(values=class_colors) +
+  scale_x_continuous(breaks=sort(unique(size_data$stream_order))) +
+  labs(x="Stream order", y="Drainage area (km², log scale)", color="Network class") +
+  theme(legend.position="bottom", panel.grid.minor=element_blank())
+```
+
+For each reach, we fit a shallow decision tree to the other reaches and predict the held-out label. Trees have at most two splits along any path; their tuning is fixed in advance. The majority-class baseline is also recalculated from each training fold. This leave-one-out test measures how recoverable the **existing labels** are from size, not how ecologically valid those labels are.
+
+```{r size-prediction}
+library(rpart)
+size_data <- size_data |>
+  mutate(class_name=factor(class_name, levels=class_levels)) |>
+  select(class_name, log_area, stream_order)
+predictors <- list("Drainage area"="log_area", "Stream order"="stream_order",
+                   "Area + order"=c("log_area", "stream_order"))
+truth <- as.character(size_data$class_name)
+majority <- function(x) names(sort(table(x), decreasing=TRUE))[1]
+loocv <- function(vars) {
+  vapply(seq_len(nrow(size_data)), function(i) {
+    train <- size_data[-i, , drop=FALSE]
+    fit <- rpart(reformulate(vars, response="class_name"), data=train,
+                 method="class",
+                 control=rpart.control(maxdepth=2, minsplit=6, minbucket=3,
+                                       cp=0, xval=0))
+    as.character(predict(fit, size_data[i, , drop=FALSE], type="class"))
+  }, character(1))
+}
+predictions <- c(list("Most common class"=vapply(seq_along(truth), function(i)
+  majority(truth[-i]), character(1))), lapply(predictors, loocv))
+accuracy <- tibble(model=names(predictions),
+                   correct=vapply(predictions, function(x) sum(x==truth), integer(1)),
+                   n=length(truth)) |>
+  mutate(accuracy=correct/n)
+best_name <- accuracy |>
+  filter(model != "Most common class") |>
+  arrange(desc(accuracy), match(model, c("Drainage area", "Stream order", "Area + order"))) |>
+  pull(model) |> first()
+best_accuracy <- accuracy$accuracy[match(best_name, accuracy$model)]
+baseline_accuracy <- accuracy$accuracy[match("Most common class", accuracy$model)]
+confusion <- tibble(actual=factor(truth, levels=class_levels),
+                    predicted=factor(predictions[[best_name]], levels=class_levels)) |>
+  dplyr::count(actual, predicted, .drop=FALSE)
+```
+
+```{r accuracy-table}
+accuracy |>
+  mutate(`Correct / total`=paste0(correct, " / ", n),
+         `LOO accuracy`=scales::percent(accuracy, accuracy=1)) |>
+  select(Model=model, `Correct / total`, `LOO accuracy`) |>
+  knitr::kable(caption="Leave-one-out accuracy for fixed, shallow trees and the training-fold majority baseline.")
+```
+
+```{r confusion-figure, fig.height=5, fig.cap="Leave-one-out confusion matrix for the best size-based tree. Diagonal cells are correct predictions."}
+ggplot(confusion, aes(predicted, actual, fill=n)) +
+  geom_tile(color="white", linewidth=.5) +
+  geom_text(aes(label=ifelse(n>0, n, "")), size=3.5) +
+  scale_fill_gradient(low="#f3f7f9", high="#2171b5") +
+  coord_equal() + labs(x="Predicted class", y="Actual class", fill="Reaches",
+                       title=paste("Best size-based model:", best_name)) +
+  theme(axis.text.x=element_text(angle=35, hjust=1), panel.grid=element_blank())
+```
+
+The best size-based tree is **`r best_name`**, with `r scales::percent(best_accuracy, accuracy=1)` held-out accuracy versus `r scales::percent(baseline_accuracy, accuracy=1)` for the most-common-class baseline. `r if (best_accuracy > baseline_accuracy + .1) "Size recovers a substantial share of the labels, so this classification is largely redundant with stream size in Naches." else if (best_accuracy > baseline_accuracy) "Size predicts somewhat better than the baseline, but much of the classification remains unrecovered; the network metrics may add structural information beyond size." else "Size does not outperform the baseline, so the network labels retain structural information that these simple size rules do not recover."` With only `r nrow(size_data)` reaches and class counts of `r paste(sort(class_sizes$n), collapse=", ")`, these accuracies are noisy and sensitive to individual reaches. Any remaining structural information is **not demonstrated ecological relevance**; that requires independent ecological tests.
+
+## Conclusions
+
+For Naches, the network classes are **largely redundant with stream size**: the best shallow size-based tree (`r best_name`) recovers `r scales::percent(best_accuracy, accuracy=1)` of held-out labels. The confusion matrix still shows distinctions that size does not recover, but these are structural differences, not established ecological categories. Before national use, test stability across watersheds and HUC boundaries, sensitivity to routing gaps and reach segmentation, and whether network metrics improve predictions beyond area and order against independent ecological observations. Short-range betweenness and the limited upstream extension are practical choices for this proof of concept, not universal definitions of river position.

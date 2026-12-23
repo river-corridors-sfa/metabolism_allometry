@@ -30,13 +30,14 @@ Scientific gates: characterize training distributions (Gate 1 passed) → justif
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: B1.4a benchmarked the original seven-predictor forests on the same five site folds as B1.4. Paired daily and monthly comparisons are complete. Gate 4 remains open and no candidate has been rejected.
+Last work: Revised Gate 4 to compare OG, A, B and C on Maavara’s original random partition. Archived the spatial transfer investigation as manuscript limitations evidence.
 
-Next step: Review limited GPP transfer and the tradeoff between area-dependent bias and direct circularity with Chat. Discuss ER separately before any Gate 5 work.
+Next step: Review performance and area-specific bias with Chat before selecting candidates. No candidate has been rejected. Stop before Gate 5 or continental prediction.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-23 | Use Maavara’s original random split for Gate 4. | Compare changes to the published framework on the same daily observations. | All 355 sites occur in both partitions. This does not establish spatial transferability. |
 | 2026-12-23 (status) | Give GPP and ER equal priority. Deprioritize ecoregion analyses for the main manuscript. | Both hypotheses concern stream size and watershed scale. | Final panels and numbering remain open. |
 | 2026-10-29 (migration record) | Use six predictors without `uparea` for both processes. | Reduces direct circularity with drainage-area scaling. Retain area for routing checks and allometry. | Other predictors may still encode stream size. |
 | Undated | Revised eligibility implemented separately in script 50. | Step 01a checks finiteness and negates ER without filtering by sign. Script 50 then keeps only positive responses before splitting, meaning raw ER < 0 and GPP > 0. | Step 01b reads the step 17 directory. Verify which runs supplied saved results before treating script 50 as primary. |
@@ -68,7 +69,7 @@ Paths are relative to the repository root. Local processed data may be absent fr
 
 ### B1.3 — Candidate models and Gate 3 approval
 
-Read `data/raw/dryad_data/random_forest_CONUS_GPP.ipynb` and `random_forest_CONUS_ER.ipynb` in the same directory (response definitions and reduced-model cells 18–20, zero-based). Counts below use the original CSV order and scikit-learn 1.4.2. Each cell gives **full eligible / training after the proposed split**. All positives remain eligible. Neither response has exact zeros.
+Read `data/raw/dryad_data/random_forest_CONUS_GPP.ipynb` and `random_forest_CONUS_ER.ipynb` in the same directory (response definitions and reduced-model cells 18–20, zero-based). Counts below use the original CSV order and scikit-learn 1.4.2. Each cell gives **full eligible / training after the original split**. All positives remain eligible. Neither response has exact zeros.
 
 | Candidate and rationale | GPP | Sign-adjusted ER |
 |---|---:|---:|
@@ -82,7 +83,6 @@ Read `data/raw/dryad_data/random_forest_CONUS_GPP.ipynb` and `random_forest_CONU
 
 - 01a reproduces the final forest settings directly, skipping exploratory tuning and optional scenarios. A preserves eligibility only. All candidates omit `uparea` to reduce circularity, keeping `doy`, `temp.water`, `discharge`, `shortwave`, `TCC_mean` and `uparea_prop_shrubs` (GPP) or `uparea_prop_wet` (ER). Five features per split now means five of six. The GPP notebook fits a lowercase target from an earlier identical split despite assigning an uppercase variable. Bind targets to row IDs explicitly.
 - Script 50 reuses 01a but filters before splitting. Its scores cannot be compared directly. Split original row IDs once (30% test, seed 24), then apply A/B/C separately to copies of each process’s training targets and matching rows. Reuse 01a’s random forest (500 trees, depth 30, five features, bootstrap fraction 0.4, seed 24, OOB enabled). Absolute sample sizes vary by design.
-- Gate 4 uses both the original random split (147,108 held out) and five-fold site-held-out validation. Freeze row IDs and site folds before applying training rules. Score A/B/C on identical, unmodified observations per split, including negatives, with no clipping. Compare MAE, RMSE, bias and predictive R² alongside notebook Pearson r². OOB populations differ.
 
 ### B1.3a — Original seven-predictor replication baseline
 
@@ -106,19 +106,24 @@ Run `bash scripts/01ab_replay_macos.sh` from the root on Apple Silicon with the 
 - Summer: 148 reaches draining 1–<1.5 million km² accounted for 97% of the largest class’s net July GPP deficit and 77% in August. Only three source sites cover ≥1 million km². Sparse support may amplify sensitivity, but the compiler comparison isolates the cause of the prediction difference.
 - Gate 3 passed. Use the verified non-contracted criterion build for all candidates. For future Maavara scaling use day 45 for February and native missing-value routing. Check the seven-feature reference before regenerating six-feature products separately. Preserve prior runs for provenance.
 
-### B1.4 — Gate 4 performance (review pending)
+### B1.4 — Maavara-aligned Gate 4 (selection pending)
 
-- [Script](../scripts/01ac_gate4.py) · [Performance and differences from A](../figures/01ac_gate4_performance.csv) · [Fold and area diagnostic](../figures/01ac_gate4.png). On Apple Silicon run `bash scripts/01ab_replay_macos.sh --build-only`, then set `PYTHONPATH` to the printed off directory for `.venv-maavara/bin/python -B scripts/01ac_gate4.py`. Plotting uses matplotlib 3.8.3. Use `--report-only` with the local held-out checkpoints in `data/processed/01ac_gate4/`.
-- Original random split and GroupKFold (71 sites per fold) frozen before eligibility. Each of 490,358 observations scored once in site validation. Pooled metrics weight rows equally. Site-balanced metrics weight each row by inverse site count within the evaluation set. Upstream area is diagnostic only for the six-feature candidates. As in B1.3b, tree batches omit unused OOB scoring.
-- Predictive R² in A/B/C order: random pooled GPP 0.825/0.808/0.818 and ER 0.776/0.645/0.684. Site-held-out pooled GPP −0.044/0.011/−0.002 and ER 0.155/0.127/0.145. Equal-site GPP −0.082/−0.002/−0.025 and ER 0.149/0.103/0.131.
-- Equal-site GPP RMSE improved over A in 4/5 folds for B and 5/5 for C. All three underpredict at 10⁴–<10⁶ km² despite C’s near-zero overall bias. ER A had the lowest overall RMSE and MAE. B and C raised signed ER bias in every fold, though both reduced underprediction at 10⁵–<10⁶ km². Only 10 and 3 sites support the two largest bands. No candidate accepted yet.
+- [Script](../scripts/01ac_gate4.py) · [Test metrics and area-band bias](../figures/01ac_gate4_performance.csv) · [Comparison](../figures/01ac_gate4.png). On Apple Silicon run `bash scripts/01ab_replay_macos.sh --build-only`, then set `PYTHONPATH` to the printed off directory for `.venv-maavara/bin/python -B scripts/01ac_gate4.py`. Plotting uses matplotlib 3.8.3.
+- Preserve CSV order and split once (seed 24, 343,250 training rows). Apply eligibility only within training. Score all four forests on the same 147,108 daily observations including negatives, with equal weight per row. OG includes upstream area. A/B/C use it only to group errors. As in B1.3b, batches preserve the 500 tree seeds and omit unused OOB scoring.
+- OG reproduced notebook Pearson r² to 12 decimal places (GPP 0.827830, ER 0.778495). Predictive R² in OG/A/B/C order was 0.8275/0.8252/0.8081/0.8183 for GPP and 0.7777/0.7761/0.6447/0.6841 for ER. A increased RMSE by 0.65% and 0.37% respectively versus OG. B and C overpredicted both processes in every area band. ER bias reached +1.026 and +0.606 g O₂ m⁻² d⁻¹ at 10⁴–<10⁵ km², versus +0.001 OG and −0.003 A.
 
-### B1.4a — Spatial transferability
+#### Archived manuscript limitation — spatial transfer
 
-- [Script](../scripts/01ad_spatial_transfer.py) · [Performance and area-band bias](../figures/01ad_spatial_transfer.csv) · [Equal-site comparison](../figures/01ad_spatial_transfer.png). Use the B1.4 environment and checkpoints. Ten new fits restored only `uparea` to A. All 30 A/B/C test row arrays matched. Use `--report-only` with `data/processed/01ad_spatial_transfer/` to reuse the benchmark.
-- Average paired held-out daily rates within site, year and calendar month (490,358 days, 20,578 site-months, 355 sites). Retain partial months (1–31 days, median 27). This evaluates averaging daily predictions, not applying a forest to monthly inputs.
-- Equal-site predictive R², daily → monthly, in Seven/A/B/C order: GPP 0.050 → 0.039, −0.082 → −0.107, −0.002 → −0.007, −0.025 → −0.040. ER 0.123 → 0.163, 0.149 → 0.192, 0.103 → 0.144, 0.131 → 0.175. RMSE and MAE fell for all models. Removing area raised GPP RMSE 6.7% daily and 7.3% monthly (worse in 4/5 and 3/5 folds), but lowered ER RMSE 1.5% and 1.7% with mixed fold results.
-- Averaging left most size patterns intact. At 10⁴–<10⁵ km² (55 sites), restoring area reduced monthly GPP bias from −2.07 to −0.27 g O₂ m⁻² d⁻¹. At 10⁵–<10⁶ km² (10 sites), it reversed the sign (−3.86 to +0.52 equal-site, −2.37 to +2.48 pooled). Only three sites represent ≥10⁶ km². ER effects vary across bands. The seven-feature benchmark also transfers weakly, so area removal explains only part of the GPP limitation.
+Commit `6f7c734` preserves the previous 01ac and 01ad code, tables and figures. Five folds held out 71 sites each. OG pooled daily Pearson r² fell to 0.199 GPP and 0.182 ER. Pooled predictive R² in OG/A/B/C order was 0.058/−0.044/0.011/−0.002 for GPP and 0.111/0.155/0.127/0.145 for ER.
+
+| Equal-site predictive R² | OG | A | B | C |
+|---|---:|---:|---:|---:|
+| GPP daily | 0.050 | −0.082 | −0.002 | −0.025 |
+| GPP monthly | 0.039 | −0.107 | −0.007 | −0.040 |
+| ER daily | 0.123 | 0.149 | 0.103 | 0.131 |
+| ER monthly | 0.163 | 0.192 | 0.144 | 0.175 |
+
+Paired monthly means (20,578 site-year-months) reduced absolute errors but left weak GPP transfer. Removing area raised equal-site GPP RMSE 6.7% daily and 7.3% monthly, and lowered ER RMSE 1.5% and 1.7%. Monthly GPP bias at 10⁴–<10⁵ km² was −0.27 for OG and −2.07 for A. At 10⁵–<10⁶ km² it was +0.52 and −3.86 (10 sites). Only three sites represented ≥10⁶ km².
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 
@@ -155,5 +160,6 @@ Median represented routing components increase from 1 to 3 to 44. Allowing separ
 | 2026-12-23 | Resume scientific work immediately after verification or synchronization succeeds. | The state check led directly into B1.1. | Candidate, not adopted |
 | 2026-12-23 | Match review depth to methodological ownership and researcher confidence. | B1 pairs targeted Python review with manual R reconstruction. | Candidate, not adopted |
 | 2026-12-23 | Use flowcharts to avoid repeating workflows in tables and prose. | One arrow sequence captures the five B1 stages. | Candidate, not adopted |
+| 2026-12-23 | Preserve superseded investigations in Git history and prune obsolete scripts from the active workflow. | Commit `6f7c734` retains Gate 4 spatial diagnostics. | Candidate, not adopted |
 
 Merge meaningful milestones and decisions into this file. Keep routine interactions, unpublished prose, sensitive interpretations and confidential material out of this public record.

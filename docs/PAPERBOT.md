@@ -30,9 +30,9 @@ Scientific gates: characterize training distributions (Gate 1 passed) → justif
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: B1.3 verified candidate counts. The bounded B1.3a replication check found a size-dependent GPP discrepancy. No refits or corrections were made.
+Last work: B1.3b isolated training arithmetic, February day of year and missing-input handling in the seven-predictor replication. Production scripts and predictions remain unchanged.
 
-Next step: Return to Chat for Gate 3 review of large-river GPP, Model C and the shared split before Gate 4. Trace chosen predictions through assembly and step 07 before network analysis.
+Next step: Return to Chat for final Gate 3 assessment of replication and Model C before starting Gate 4. Trace chosen predictions through assembly and step 07 before network analysis.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
@@ -82,10 +82,9 @@ Read `data/raw/dryad_data/random_forest_CONUS_GPP.ipynb` and `random_forest_CONU
 
 - 01a reproduces the final forest settings directly, skipping exploratory tuning and optional scenarios. A preserves eligibility only. All candidates omit `uparea` to reduce circularity, keeping `doy`, `temp.water`, `discharge`, `shortwave`, `TCC_mean` and `uparea_prop_shrubs` (GPP) or `uparea_prop_wet` (ER). Five features per split now means five of six. The GPP notebook fits a lowercase target from an earlier identical split despite assigning an uppercase variable. Bind targets to row IDs explicitly.
 - Script 50 reuses 01a but filters before splitting. Its scores cannot be compared directly. Split original row IDs once (30% test, seed 24), then apply A/B/C separately to copies of each process’s training targets and matching rows. Reuse 01a’s random forest (500 trees, depth 30, five features, bootstrap fraction 0.4, seed 24, OOB enabled). Absolute sample sizes vary by design.
-- Gate 4 compares raw predictions on the same 147,108 rows per process, including negatives, without clipping or recoding. Use 01a’s MAE, RMSE, bias and predictive R² alongside notebook Pearson r² to detect calibration errors. OOB populations differ. Random rows can share sites, so discuss a common site-held-out check for transfer to new sites.
-- Separate scaling issue: 01a automates monthly inputs and preserves five incomplete reaches per month as NA to avoid undocumented imputation. Seven-feature predictions differ from downloaded values even on complete rows (monthly r 0.9976–0.9992, `data/processed/17_maavara_refits/replication_against_downloaded.csv`). Cause unresolved. Verify provenance before scaling.
+- Gate 4 will use both the original random split (147,108 held out) and five-fold site-held-out validation. Freeze row IDs and site folds before applying training rules. Score A/B/C on identical, unmodified observations per split, including negatives, with no clipping. Compare MAE, RMSE, bias and predictive R² alongside notebook Pearson r². OOB populations differ.
 
-### B1.3a — Bounded seven-predictor replication check (closed pending Chat review)
+### B1.3a — Original seven-predictor replication baseline
 
 Run `.venv-maavara/bin/python scripts/01aa_check_maavara_replication.py` from the root. All 24 COMID-matched comparisons reproduced the saved audit (175,111 complete reaches/month). Pooled refit minus download, with equal reach-month weight and percent difference relative to the downloaded sum of rates, not routed flux:
 
@@ -94,8 +93,18 @@ Run `.venv-maavara/bin/python scripts/01aa_check_maavara_replication.py` from th
 | GPP | 0.99858 | 0.1739 | +0.01186 | +0.384% | −0.018 |
 | ER | 0.99897 | 0.1956 | +0.00278 | +0.057% | −0.022 |
 
-- No clear mismatch in response preparation, source order as coded, split, seeds, predictor order, forest settings or documented package versions. Historical script 17 matches 01a. June and December notebook examples agree with downloaded predictions at displayed precision for COMID 74051216. Full historical row order and all manual monthly inputs remain unverified. Saved notebook test correlations already differ slightly from refit metrics before scaling. No specific correction warranted testing (0 of 2 attempts).
-- Exact replication failed. ER looks provisionally acceptable by pooled area bands (all changes within ±0.4%). GPP changes from −1.11% at 100,000–<1 million km² to −5.06% at ≥1 million km² (298 reaches, r 0.9887). The latter is lower in 11 months, including July (−14.05%) and August (−11.67%). Hold GPP acceptance for Chat. Effects on scaling exponents and on six-predictor candidates are unknown.
+- GPP changed by −1.11% at 100,000–<1 million km² and −5.06% at ≥1 million km² (298 reaches, r 0.9887). ER changes stayed within ±0.4% by area band.
+
+### B1.3b — Resolved, branch closed
+
+All 4,202,784 published predictions (175,116 reaches × 12 months × 2 processes) matched within 1.5 × 10⁻¹³. On the original complete pairs, GPP/ER RMSE fell to 4.67/6.23 × 10⁻¹⁵. Largest-river GPP bias fell from −14.05% in July and −11.67% in August to effectively zero. No residual replication discrepancy warrants an allometric sensitivity test. Existing six-feature outputs have not been regenerated or verified under the corrected build.
+
+Run `bash scripts/01ab_replay_macos.sh` from the root on Apple Silicon with the pinned environment. It builds isolated copies of scikit-learn 1.4.2 and runs `scripts/01ab_replication_probe.py` without saving models or predictions. The replay uses batches of 50 trees with one continuous seed stream (500 trees total).
+
+- Training: identical tree criterion source and Apple Clang 17, varying only floating-point contraction. With `-ffp-contract=on`, GPP reproduced the old refit on a panel including all 298 large reaches (RMSE 3.95 × 10⁻¹⁵ against the refit). With `off`, held-out r matched the notebooks (GPP 0.9098517793, ER 0.8823234999). Fusing multiplication and addition changes rounding during split selection. No change to training order, seeds or hyperparameters was needed despite mixed notebook execution counts.
+- Prediction: February day 45 reproduced the downloads (GPP RMSE 3.91 × 10⁻¹⁵ versus 0.02123 for 01a’s day 46). Native forest handling of missing predictors recovered all five reaches per month skipped by 01a. All 100 displayed June/December predictions agree with the downloads at printed precision.
+- Summer: 148 reaches draining 1–<1.5 million km² accounted for 97% of the largest class’s net July GPP deficit and 77% in August. Only three source sites cover ≥1 million km². Sparse support may amplify sensitivity, but the compiler comparison isolates the cause of the prediction difference.
+- Production recommendation pending Chat: pin and record the verified non-contracted criterion build for all candidates, use day 45 for February and retain native missing-value routing for Maavara replication. Check the seven-feature reference before regenerating six-feature products separately. Preserve prior runs for provenance.
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 

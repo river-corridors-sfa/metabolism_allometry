@@ -1,8 +1,54 @@
-# PaperBot v0.1
+# PaperBot state
+Core: v0.1 | Updated: 2026-12-23 | Repository/branch: river-corridors-sfa/metabolism_allometry/main
 
-This is the canonical public record of figure generation. Keep private drafts, interpretation and confidential material outside this repository.
+## Roadmap
+Research question(s): Does river metabolism show consistent organization across stream sizes, and does that organization differ between gross primary production (GPP) and ecosystem respiration (ER)?
 
-## Figure 3 — CONUS HUC8 maps and distributions
+- H1 predicts superlinear continental scaling (exponent > 1) for each process.
+- H2 predicts increasingly consistent exponents (narrower interquartile ranges) from HUC8 to HUC4 to HUC2.
+
+### Writing workstream
+- [done] Exploratory figures are substantially complete. Additional H2 fits and sensitivity checks are available below.
+- [current] Manuscript drafting has begun. The working sequence is watershed examples → continental allometry → watershed-scale variability → stream-size contributions.
+- [next] Map each hypothesis to panels for both processes and decide where H2 fits before numbering figures.
+
+Last work: The H2 analysis extended the watershed comparison across three scales and examined precision and network structure.
+
+Next step: Check the draft outline against the working sequence and flag panels needing revision. Figure numbers below identify existing exports and remain provisional.
+
+### Code review and rewrite workstream
+- [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
+- [current] B1 — Scope metabolism estimates and model refits. No rewrite has begun.
+- [next] B2 — Check spatial keys and network routing, including cross-boundary paths.
+- [next] B3 — Review cumulative metabolism and completeness criteria.
+- [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
+- [next] B5 — Regenerate figures from verified inputs and review repository hygiene.
+
+Last work: Defined five proposed blocks. Each follows understand → challenge → manually rewrite → verify, with all results open to revision.
+
+Next step: Define B1 checks by tracing both training populations through prediction, monthly assembly and step 07 to saved fits. Reconcile manifests and counts before choosing eligibility rules or rewriting code.
+
+## Decisions
+| Date | Decision | Rationale/evidence | Unresolved uncertainty |
+|---|---|---|---|
+| 2026-12-23 (status) | Give GPP and ER equal priority. Deprioritize ecoregion analyses for the main manuscript. | Both hypotheses concern stream size and watershed scale. | Final panels and numbering remain open. |
+| 2026-10-29 (migration record) | Use six predictors without `uparea` for both processes. | Reduces direct circularity with drainage-area scaling. Retain area for routing checks and allometry. | Other predictors may still encode stream size. |
+| Undated | Revised eligibility implemented separately in script 50. | Step 01a checks finiteness and negates ER without filtering by sign. Script 50 then keeps only positive responses before splitting, meaning raw ER < 0 and GPP > 0. | Step 01b reads the step 17 directory. Verify which runs supplied saved results before treating script 50 as primary. |
+| Undated | Keep current completeness filters provisional. | Step 07 screens upstream area and metabolism separately. | Compare ER coverage gains against changes in retained watersheds, stream sizes and slopes for both processes before relaxing thresholds. |
+
+## Research assets
+Paths are relative to the repository root. Local processed data may be absent from a fresh checkout.
+
+| Dataset/script/figure | Verified path | Purpose/status |
+|---|---|---|
+| Migration record | [no_uparea_migration.md](paperbot/no_uparea_migration.md) | Dependencies, baseline provenance gaps and checks. Its implementation status is historical. |
+| Refits and assembly | `scripts/01a_refit_maavara_with_without_uparea.py`, `data/processed/17_maavara_refits/run_manifest.json`, `scripts/01b_assemble_metabolism.R` | Trace monthly COMID predictions from `without_uparea` into assembly. |
+| Eligibility comparison | `scripts/50_positive_only_maavara.py`, `data/processed/50_positive_only_no_uparea/training_counts.csv` | Of 490,358 rows per process, retained 447,348 ER and 439,897 GPP. |
+| Spatial and routing checks | `scripts/04c_build_huc08_index.R`, `scripts/05_build_routing_network.R`, `scripts/06_routing_network_checks.rmd` | Audit COMID–HUC alignment and upstream connectivity. |
+| Cumulative observations | `scripts/07_calculate_huc8_allometric_scaling.Rmd`, `data/processed/07_no_uparea_huc08_allometry_input.rds` | Check exclusions against `data/processed/07_no_uparea_screen_attrition.csv`. |
+| Fit diagnostics | `scripts/08_huc8_fit_stability.R`, `scripts/261217_score_breakpoints.R` | Starting points for B4. |
+
+### Figure 3 — CONUS HUC8 maps and distributions
 
 Run `Rscript scripts/261222_figure_3.R` from the repository root. The script writes [PNG](../figures/figure_3_huc8_maps_densities.png) and [PDF](../figures/figure_3_huc8_maps_densities.pdf) versions of one composite. Earlier exports remain separate.
 
@@ -13,9 +59,9 @@ The three rows show breakpoint area (km²), below-breakpoint slope and above-bre
 - Follow `261202_no_uparea_huc8_three_row_maps.R` for map scales. Breakpoint colors span the observed range on a log10 scale. Slope colors saturate at the pooled 5th and 95th percentiles within each row.
 - Follow `261206_conus_huc8_fit_densities.R` for densities, including log10 breakpoint area and bandwidth adjustment 1.05. The slope panels zoom after density estimation. All successful fits contribute to densities and medians. The monthly ecoregion fits in `261202_no_uparea_six_panel.R` describe a different population.
 
-## H2 — Variation in allometric exponents across watershed scales
+### H2 — Variation in allometric exponents across watershed scales
 
-Run [261222_h2.R](../scripts/261222_h2.R) from the project root after step 07 with the six-predictor no-uparea inputs. Outputs are one composite ([PNG](../figures/h2.png), [PDF](../figures/h2.pdf)) and [fit diagnostics](../figures/h2_fits.csv). Read IDs as text.
+Run `Rscript scripts/261222_h2.R` from the project root after step 07 with the six-predictor no-uparea inputs. Outputs are one composite ([PNG](../figures/h2.png), [PDF](../figures/h2.pdf)) and [fit diagnostics](../figures/h2_fits.csv). Read IDs as text.
 
 Pool months for one OLS slope of log10 cumulative daily flux against log10 cumulative drainage area per process and HUC. Regroup focal reaches by code prefix and refit from observations at each level. Preserve step 07 upstream paths across boundaries, positive values and under 10% missing area and metabolism each. Require 20 distinct drainage areas spanning at least one decade. Use step 04c WBD areas and USGS WBD MapServer layers 2 and 1 for full parent areas. Legacy 0415 lacks a current HUC4 area and is omitted only at HUC4.
 
@@ -29,3 +75,10 @@ Resample 18 HUC2 blocks with descendants in 2,000 paired draws. Both endpoint di
 Median reach counts rise from 74 to 8,470 for GPP and 71 to 8,292 for ER. Median reach-clustered slope SE falls from 0.047 and 0.051 to about 0.006. Shared upstream reaches can still induce dependence. Restricting SE to 0.05 or less reduces HUC8 IQR to 0.154 and 0.134. The decline also persists with at least 100 reaches, equal reach weighting, or at least 85% retained reach-month coverage and 75% area representation. Area representation is summed available local catchment area divided by WBD area, an approximate ratio that can exceed one. The two percentage columns summarize median upstream coverage among included observations.
 
 Median represented routing components increase from 1 to 3 to 44. Allowing separate intercepts by connected component yields endpoint IQRs of 0.185 to 0.081 for GPP and 0.188 to 0.084 for ER. The comparison measures spatial aggregation across sampled networks. It cannot isolate hydrologic integration or remove differences in estimation precision.
+
+## Candidate transferable lessons
+| Date | Proposed paper-agnostic rule | Evidence | Status |
+|---|---|---|---|
+| 2026-12-23 | Separate project progress and decisions from figure reproduction notes. | The previous record reproduced two figures but omitted drafting status and the review entry point. | Candidate, not adopted |
+
+Merge meaningful milestones and decisions into this file. Keep routine interactions, unpublished prose, sensitive interpretations and confidential material out of this public record.

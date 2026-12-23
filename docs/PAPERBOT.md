@@ -30,9 +30,9 @@ Scientific gates: characterize training distributions (Gate 1 passed) → justif
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: Gate 3 passed. B1.4 verified both seven-feature notebook correlations and completed 36 six-feature fits. Gate 4 awaits Chat assessment.
+Last work: B1.4a benchmarked the original seven-predictor forests on the same five site folds as B1.4. Paired daily and monthly comparisons are complete. Gate 4 remains open and no candidate has been rejected.
 
-Next step: Discuss weak GPP transfer and size-dependent bias for both processes before deciding which candidates, if any, advance to Gate 5. No continental predictions or allometry were run for Gate 4.
+Next step: Review limited GPP transfer and the tradeoff between area-dependent bias and direct circularity with Chat. Discuss ER separately before any Gate 5 work.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
@@ -112,6 +112,13 @@ Run `bash scripts/01ab_replay_macos.sh` from the root on Apple Silicon with the 
 - Original random split and GroupKFold (71 sites per fold) frozen before eligibility. Each of 490,358 observations scored once in site validation. Pooled metrics weight rows equally. Site-balanced metrics weight each row by inverse site count within the evaluation set. Upstream area is diagnostic only for the six-feature candidates. As in B1.3b, tree batches omit unused OOB scoring.
 - Predictive R² in A/B/C order: random pooled GPP 0.825/0.808/0.818 and ER 0.776/0.645/0.684. Site-held-out pooled GPP −0.044/0.011/−0.002 and ER 0.155/0.127/0.145. Equal-site GPP −0.082/−0.002/−0.025 and ER 0.149/0.103/0.131.
 - Equal-site GPP RMSE improved over A in 4/5 folds for B and 5/5 for C. All three underpredict at 10⁴–<10⁶ km² despite C’s near-zero overall bias. ER A had the lowest overall RMSE and MAE. B and C raised signed ER bias in every fold, though both reduced underprediction at 10⁵–<10⁶ km². Only 10 and 3 sites support the two largest bands. No candidate accepted yet.
+
+### B1.4a — Spatial transferability
+
+- [Script](../scripts/01ad_spatial_transfer.py) · [Performance and area-band bias](../figures/01ad_spatial_transfer.csv) · [Equal-site comparison](../figures/01ad_spatial_transfer.png). Use the B1.4 environment and checkpoints. Ten new fits restored only `uparea` to A. All 30 A/B/C test row arrays matched. Use `--report-only` with `data/processed/01ad_spatial_transfer/` to reuse the benchmark.
+- Average paired held-out daily rates within site, year and calendar month (490,358 days, 20,578 site-months, 355 sites). Retain partial months (1–31 days, median 27). This evaluates averaging daily predictions, not applying a forest to monthly inputs.
+- Equal-site predictive R², daily → monthly, in Seven/A/B/C order: GPP 0.050 → 0.039, −0.082 → −0.107, −0.002 → −0.007, −0.025 → −0.040. ER 0.123 → 0.163, 0.149 → 0.192, 0.103 → 0.144, 0.131 → 0.175. RMSE and MAE fell for all models. Removing area raised GPP RMSE 6.7% daily and 7.3% monthly (worse in 4/5 and 3/5 folds), but lowered ER RMSE 1.5% and 1.7% with mixed fold results.
+- Averaging left most size patterns intact. At 10⁴–<10⁵ km² (55 sites), restoring area reduced monthly GPP bias from −2.07 to −0.27 g O₂ m⁻² d⁻¹. At 10⁵–<10⁶ km² (10 sites), it reversed the sign (−3.86 to +0.52 equal-site, −2.37 to +2.48 pooled). Only three sites represent ≥10⁶ km². ER effects vary across bands. The seven-feature benchmark also transfers weakly, so area removal explains only part of the GPP limitation.
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 

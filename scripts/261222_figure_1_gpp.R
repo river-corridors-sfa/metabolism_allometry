@@ -10,10 +10,20 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
+source("scripts/261222_gpp_break.R")
 # Run with --headwater to save a separate anchored comparison.
-anchor <- "--headwater" %in% commandArgs(trailingOnly = TRUE)
-prefix <- if (anchor) "figures/figure_1_headwater" else "figures/figure_1_three_huc8_gpp_scaling_examples"
+# --classes uses examples from 261222_screen_gpp.R with unscaled cumulative flux.
+classes <- "--classes" %in% commandArgs(trailingOnly = TRUE)
+compare <- "--compare" %in% commandArgs(trailingOnly = TRUE)
+anchor <- compare || "--headwater" %in% commandArgs(trailingOnly = TRUE)
+prefix <- if (compare) "figures/figure_1_headwater_segments" else if (anchor) "figures/figure_1_headwater" else "figures/figure_1_three_huc8_gpp_scaling_examples"
 ids <- c("10080012", "18010202", "14040102")
+if (classes) {
+  compare <- TRUE
+  anchor <- FALSE
+  prefix <- "figures/figure_1_gpp_classes_v2"
+  ids <- c("03050102", "05050009", "02050101")
+}
 # 261113_huc8_selected_networks_hex.R sums July rate × reach area upstream.
 point_path <- "figures/figure_3_huc8_selected_networks_flux_hex_points.csv"
 audit_path <- "figures/figure_3_huc8_network_allometry.csv"
@@ -27,7 +37,7 @@ audit <- read_csv(audit_path, col_types = cols(huc = col_character(), .default =
   filter(huc %in% ids, process == "GPP")
 stopifnot(nrow(audit) == 3, all(audit$status == "fit"), all(audit$period == "July"),
           all(audit$n_reaches_positive == audit$n_reaches_total),
-          all(audit$completeness_pct == 100))
+          all(near(audit$completeness_pct, 100)))
 
 boundary <- st_read(boundary_path, quiet = TRUE) |>
   mutate(huc8 = as.character(huc8)) |>
@@ -40,11 +50,12 @@ river <- st_read(river_path, quiet = TRUE) |>
 rates <- readRDS(rate_path) |>
   as_tibble() |>
   transmute(comid = as.character(comid), month = as.integer(month),
-            gpp = as.numeric(gpp_g_o2_m2_d)) |>
+            er = er_g_o2_m2_d, gpp = as.numeric(gpp_g_o2_m2_d)) |>
   filter(month == 7, comid %in% river$comid)
 stopifnot(nrow(river) == sum(audit$n_reaches_total),
           nrow(rates) == nrow(river), !anyDuplicated(rates$comid),
           all(is.finite(rates$gpp) & rates$gpp > 0))
+if (classes) stopifnot(all(is.finite(rates$er) & rates$er > 0))
 areas <- read_csv("data/raw/dryad_data/scaling_dataset_Qmonth_06082024.csv",
                   col_select = c(COMID, lengthkm, merit_width),
                   col_types = cols(COMID = col_character(), .default = col_double()),
@@ -110,16 +121,47 @@ for (i in seq_along(ids)) {
           plot.margin = margin(5, 10, 5, 10))
 
   xlim <- range(x) + c(-.08, .08)
-  ylim <- range(y, if (anchor) c(x, fitted(fit))) + c(-.08, .08)
+  ylim <- range(y, if (anchor) x, fitted(fit)) + c(-.08, .08)
   line <- tibble(x = range(x), y = predict(fit, newdata = data.frame(x = range(x))))
+  overlays <- NULL
+  annotations <- geom_label(data = tibble(
+      x = xlim[1] + .05 * diff(xlim), y = ylim[2] - .05 * diff(ylim),
+      label = sprintf("Slope = %.2f", coef(fit)[2])),
+      aes(x, y, label = label), inherit.aes = FALSE,
+      hjust = 0, vjust = 1, size = 3.3, linewidth = 0,
+      fill = alpha("white", .88), color = "#1B303A")
+  if (compare) {
+    segmented <- fit_break(x,y,fit)
+    k <- segmented$k
+    b <- segmented$b
+    below <- segmented$below
+    slopes <- segmented$slopes
+    scores <- segmented$scores
+    fit_rows[[i]] <- mutate(fit_rows[[i]], breakpoint_km2=10^k,
+      n_below=sum(below), n_above=sum(!below), slope_below=slopes[2],
+      r2_below=scores[2], slope_above=slopes[3], r2_above=scores[3])
+    bend <- tibble(x=c(min(x), k, max(x)), y=b[1]+b[2]*x+b[3]*pmax(0,x-k))
+    accent <- "#BE145B"
+    overlays <- list(
+      geom_vline(xintercept=k, color=accent, linetype="dotted", linewidth=.75),
+      geom_line(data=bend, color="white", linewidth=1.85),
+      geom_line(data=bend, color=accent, linewidth=.95))
+    labels <- c(sprintf("%s slope = %.2f, R² = %s", c("Overall","Below","Above"), slopes, ifelse(scores >= .995, sprintf("%.3f", scores), sprintf("%.2f", scores))),
+                sprintf("Breakpoint = %.0f km²", 10^k))
+    annotations <- lapply(1:4, function(j) annotate("label",
+      x=xlim[1]+.025*diff(xlim), y=ylim[2]-(.025+.052*(j-1))*diff(ylim),
+      label=labels[j], color=if(j==1) "#162D3A" else accent, fill="white",
+      linewidth=0, size=3.15, hjust=0, vjust=1))
+  }
   scale_panels[[i]] <- ggplot(tibble(x = x, y = y), aes(x, y)) +
     geom_hex(aes(fill = after_stat(count)), bins = 24) +
     geom_abline(intercept = reference, slope = 1, linetype = "dashed",
                 color = "#BB521B", linewidth = .85) +
     geom_line(data = line, aes(x, y), color = "white", linewidth = 2.3) +
     geom_line(data = line, aes(x, y), color = "#162D3A", linewidth = 1.1) +
+    overlays +
     scale_fill_viridis_c(option = "D", trans = "sqrt", limits = c(1, hex_count_limit),
-                         oob = scales::squish,
+                         oob = scales::squish, breaks = seq_len(hex_count_limit),
                          name = "Reaches per hexagon",
                          guide = guide_colorbar(direction = "vertical", title.position = "top",
                                                 barheight = grid::unit(38, "mm"),
@@ -129,12 +171,7 @@ for (i in seq_along(ids)) {
     scale_y_continuous(labels = function(v) label_number(scale_cut = cut_short_scale())(10^v),
                        breaks = pretty(y, 4)) +
     coord_cartesian(xlim = xlim, ylim = ylim, expand = FALSE) +
-    geom_label(data = tibble(
-      x = xlim[1] + .05 * diff(xlim), y = ylim[2] - .05 * diff(ylim),
-      label = sprintf("Slope = %.2f", coef(fit)[2])),
-      aes(x, y, label = label), inherit.aes = FALSE,
-      hjust = 0, vjust = 1, size = 3.3, linewidth = 0,
-      fill = alpha("white", .88), color = "#1B303A") +
+    annotations +
     labs(x = "Cumulative upstream watershed area (km²)",
          y = if (i == 1 && anchor) "Cumulative GPP in equivalent watershed area (km²)" else if (i == 1) expression("Cumulative upstream GPP (g O"[2]*" d"^{-1}*")") else NULL) +
     theme_minimal(base_size = 11) +
@@ -151,7 +188,7 @@ write_csv(fits, paste0(prefix, "_fits.csv"))
 
 fig <- wrap_plots(c(map_panels, scale_panels), ncol = 3,
                   heights = c(1, 1.15), guides = "collect") +
-  plot_annotation(caption = if (anchor) "Cumulative GPP is divided by mean headwater GPP per watershed area within each HUC8. Dashed lines show 1:1 scaling. Solid lines show log–log fits." else "Solid lines show log–log regressions across all reaches. Dashed lines show proportional scaling (slope = 1).")
+  plot_annotation(caption = if (classes) "Dashed orange lines show proportional scaling (slope = 1). Dotted lines mark the breakpoints of the continuous log–log fits." else if (compare) "Dashed orange lines show 1:1 scaling relative to mean headwater GPP per watershed area. Dotted lines mark the breakpoints of the continuous log–log fits." else if (anchor) "Cumulative GPP is divided by mean headwater GPP per watershed area within each HUC8. Dashed lines show 1:1 scaling. Solid lines show log–log fits." else "Solid lines show log–log regressions across all reaches. Dashed lines show proportional scaling (slope = 1).")
 
 ggsave(paste0(prefix, ".png"), fig,
        width = 15, height = 9.5, dpi = 300, bg = "white")

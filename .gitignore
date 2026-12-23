@@ -43,6 +43,7 @@ vignettes/*.pdf
 docs/
 !docs/
 docs/*
+!docs/PAPERBOT.md
 !docs/paperbot/
 docs/paperbot/*
 !docs/paperbot/no_uparea_migration.md

@@ -1,5 +1,6 @@
 # 00_setup.R
-# Monthly metabolism scaling: proof-of-concept setup
+## Monthly metabolism scaling - a lightweight script to call at the beginning of
+## other scripts for a consistent starting workplace
 
 ## Start with a clean environment
 rm(list = ls())

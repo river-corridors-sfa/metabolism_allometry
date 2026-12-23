@@ -26,17 +26,19 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 B1 sequence: scientific foundations → model comparison → network coverage → completeness sensitivity → final model selection.
 
-Scientific gates: characterize training distributions (Gate 1 passed) → justify eligibility (Gate 2 conditionally passed, A/B/C advance) → justify model modifications (Gate 3 passed) → validate predictive performance on common, unmodified held-out observations (Gate 4 current) → establish prediction plausibility. Only scientifically defensible models advance to network coverage and analytical feasibility tests.
+Scientific gates: characterize training distributions (Gate 1 passed) → justify eligibility (Gate 2 conditionally passed, A/B/C initially advanced) → justify model modifications (Gate 3 passed) → validate predictive performance on common, unmodified held-out observations (Gate 4 current) → establish prediction plausibility. Only scientifically defensible models advance to network coverage and analytical feasibility tests.
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: Revised Gate 4 to compare OG, A, B and C on Maavara’s original random partition. Archived the spatial transfer investigation as manuscript limitations evidence.
+Last work: Rejected B and compared OG, A, C and D on Maavara’s original random split. D sets negative A predictions to zero after ensemble averaging.
 
-Next step: Review performance and area-specific bias with Chat before selecting candidates. No candidate has been rejected. Stop before Gate 5 or continental prediction.
+Next step: Review D’s increase in bias, especially for ER, against C and unconstrained A with Chat. No replacement candidate has been selected. Stop before Gate 5 or continental prediction.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-23 | Reject B (positive-only training). | In commit `83f231e`, B raised RMSE vs A from 1.945 to 2.038 for GPP and 2.615 to 3.293 for ER. Bias was positive in all six area bands for both processes. | Retain as historical evidence only. |
+| 2026-12-23 | Test D = max(0, A prediction). | Enforce nonnegative output while retaining the full training population. | The constraint shifts predictions upward. An imposed zero does not establish biological inactivity. |
 | 2026-12-23 | Use Maavara’s original random split for Gate 4. | Compare changes to the published framework on the same daily observations. | All 355 sites occur in both partitions. This does not establish spatial transferability. |
 | 2026-12-23 (status) | Give GPP and ER equal priority. Deprioritize ecoregion analyses for the main manuscript. | Both hypotheses concern stream size and watershed scale. | Final panels and numbering remain open. |
 | 2026-10-29 (migration record) | Use six predictors without `uparea` for both processes. | Reduces direct circularity with drainage-area scaling. Retain area for routing checks and allometry. | Other predictors may still encode stream size. |
@@ -82,7 +84,7 @@ Read `data/raw/dryad_data/random_forest_CONUS_GPP.ipynb` and `random_forest_CONU
 **Audit and comparison design**
 
 - 01a reproduces the final forest settings directly, skipping exploratory tuning and optional scenarios. A preserves eligibility only. All candidates omit `uparea` to reduce circularity, keeping `doy`, `temp.water`, `discharge`, `shortwave`, `TCC_mean` and `uparea_prop_shrubs` (GPP) or `uparea_prop_wet` (ER). Five features per split now means five of six. The GPP notebook fits a lowercase target from an earlier identical split despite assigning an uppercase variable. Bind targets to row IDs explicitly.
-- Script 50 reuses 01a but filters before splitting. Its scores cannot be compared directly. Split original row IDs once (30% test, seed 24), then apply A/B/C separately to copies of each process’s training targets and matching rows. Reuse 01a’s random forest (500 trees, depth 30, five features, bootstrap fraction 0.4, seed 24, OOB enabled). Absolute sample sizes vary by design.
+- Script 50 reuses 01a but filters before splitting. Its scores cannot be compared directly. Split original row IDs once (30% test, seed 24), then apply each training rule separately to copies of each process’s training targets and matching rows. Reuse 01a’s random forest (500 trees, depth 30, five features, bootstrap fraction 0.4, seed 24, OOB enabled). Absolute sample sizes vary by design.
 
 ### B1.3a — Original seven-predictor replication baseline
 
@@ -109,8 +111,10 @@ Run `bash scripts/01ab_replay_macos.sh` from the root on Apple Silicon with the 
 ### B1.4 — Maavara-aligned Gate 4 (selection pending)
 
 - [Script](../scripts/01ac_gate4.py) · [Test metrics and area-band bias](../figures/01ac_gate4_performance.csv) · [Comparison](../figures/01ac_gate4.png). On Apple Silicon run `bash scripts/01ab_replay_macos.sh --build-only`, then set `PYTHONPATH` to the printed off directory for `.venv-maavara/bin/python -B scripts/01ac_gate4.py`. Plotting uses matplotlib 3.8.3.
-- Preserve CSV order and split once (seed 24, 343,250 training rows). Apply eligibility only within training. Score all four forests on the same 147,108 daily observations including negatives, with equal weight per row. OG includes upstream area. A/B/C use it only to group errors. As in B1.3b, batches preserve the 500 tree seeds and omit unused OOB scoring.
-- OG reproduced notebook Pearson r² to 12 decimal places (GPP 0.827830, ER 0.778495). Predictive R² in OG/A/B/C order was 0.8275/0.8252/0.8081/0.8183 for GPP and 0.7777/0.7761/0.6447/0.6841 for ER. A increased RMSE by 0.65% and 0.37% respectively versus OG. B and C overpredicted both processes in every area band. ER bias reached +1.026 and +0.606 g O₂ m⁻² d⁻¹ at 10⁴–<10⁵ km², versus +0.001 OG and −0.003 A.
+- Preserve CSV order and split once (seed 24, 343,250 training rows). Score all four treatments on the same 147,108 unchanged test observations per process, including negatives. OG includes upstream area. A and C omit it. D uses A’s fitted forest without retraining. As in B1.3b, batches preserve 500 tree seeds and omit unused OOB scoring.
+- The first eight rows summarize the full test set. Remaining rows use upstream-area bands in km². For D, percentages and mean increase across all predictions use the full row or band denominator. Other correction magnitudes use changed predictions only. Blank magnitudes indicate no changes or an inapplicable treatment.
+- D changed 4,929 GPP predictions (3.35%) and 8,825 ER predictions (6.00%). Mean increases among changed predictions were 0.404 and 2.981 g O₂ m⁻² d⁻¹. ER changes peaked in frequency at 10⁴–<10⁵ km² (7.96%, mean increase 4.49 among changed rows, 55 sites). The highest GPP frequency (5.95%) occurred in the largest band (three sites).
+- Pooled bias in A/D/C order was +0.029/+0.042/+0.122 for GPP and +0.010/+0.188/+0.434 for ER. D had smaller absolute bias than C across all bands and both processes, with a larger penalty relative to A for ER than GPP. This comparison concerns recorded estimates, including negative values.
 
 #### Archived manuscript limitation — spatial transfer
 

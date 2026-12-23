@@ -30,9 +30,9 @@ Scientific gates: characterize training distributions (Gate 1 passed) → justif
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: B1.1 found 10.29% negative GPP and 8.77% negative sign-adjusted ER. B1.2 quantified selection effects. B1.3 audited the notebooks and refits and verified candidate counts without fitting models.
+Last work: B1.3 verified candidate counts. The bounded B1.3a replication check found a size-dependent GPP discrepancy. No refits or corrections were made.
 
-Next step: Review Model C, the shared split and the intended prediction target with Chat. Before network analysis, trace the chosen predictions through assembly and step 07 to saved fits.
+Next step: Return to Chat for Gate 3 review of large-river GPP, Model C and the shared split before Gate 4. Trace chosen predictions through assembly and step 07 before network analysis.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
@@ -51,7 +51,7 @@ Paths are relative to the repository root. Local processed data may be absent fr
 
 | Dataset/script/figure | Verified path | Purpose/status |
 |---|---|---|
-| B1.1 training data | `data/raw/dryad_data/appling_data_06202024.csv`, adjacent `README.md` and Maavara notebooks | All 490,358 rows before splitting. GPP and −ER in g O₂ m⁻² d⁻¹. Negative counts 50,461 and 43,010 respectively, no exact zeros. |
+| B1.1 training data | `data/raw/dryad_data/appling_data_06202024.csv`, adjacent `README.md` and Maavara notebooks | All 490,358 rows before splitting. GPP and −ER in g O₂ m⁻² d⁻¹. Negative counts 50,461 (10.29%) and 43,010 (8.77%) respectively, no exact zeros. |
 | Migration record | [no_uparea_migration.md](paperbot/no_uparea_migration.md) | Dependencies, baseline provenance gaps and checks. Its implementation status is historical. |
 | Refits and assembly | `scripts/01a_refit_maavara_with_without_uparea.py`, `data/processed/17_maavara_refits/run_manifest.json`, `scripts/01b_assemble_metabolism.R` | Trace monthly COMID predictions from `without_uparea` into assembly. |
 | Training diagnostics | [00a](../scripts/00a_inspect_training_data.R) and [figure](../figures/00a_training_distributions.png), [00b](../scripts/00b_inspect_negative_training_rates.R) | B1.2 results below. No eligibility rule adopted. |
@@ -84,6 +84,18 @@ Read `data/raw/dryad_data/random_forest_CONUS_GPP.ipynb` and `random_forest_CONU
 - Script 50 reuses 01a but filters before splitting. Its scores cannot be compared directly. Split original row IDs once (30% test, seed 24), then apply A/B/C separately to copies of each process’s training targets and matching rows. Reuse 01a’s random forest (500 trees, depth 30, five features, bootstrap fraction 0.4, seed 24, OOB enabled). Absolute sample sizes vary by design.
 - Gate 4 compares raw predictions on the same 147,108 rows per process, including negatives, without clipping or recoding. Use 01a’s MAE, RMSE, bias and predictive R² alongside notebook Pearson r² to detect calibration errors. OOB populations differ. Random rows can share sites, so discuss a common site-held-out check for transfer to new sites.
 - Separate scaling issue: 01a automates monthly inputs and preserves five incomplete reaches per month as NA to avoid undocumented imputation. Seven-feature predictions differ from downloaded values even on complete rows (monthly r 0.9976–0.9992, `data/processed/17_maavara_refits/replication_against_downloaded.csv`). Cause unresolved. Verify provenance before scaling.
+
+### B1.3a — Bounded seven-predictor replication check (closed pending Chat review)
+
+Run `.venv-maavara/bin/python scripts/01aa_check_maavara_replication.py` from the root. All 24 COMID-matched comparisons reproduced the saved audit (175,111 complete reaches/month). Pooled refit minus download, with equal reach-month weight and percent difference relative to the downloaded sum of rates, not routed flux:
+
+| Process | Pearson r | RMSE (g O₂ m⁻² d⁻¹) | Bias (same units) | Sum change | Residual r with log10 area |
+|---|---:|---:|---:|---:|---:|
+| GPP | 0.99858 | 0.1739 | +0.01186 | +0.384% | −0.018 |
+| ER | 0.99897 | 0.1956 | +0.00278 | +0.057% | −0.022 |
+
+- No clear mismatch in response preparation, source order as coded, split, seeds, predictor order, forest settings or documented package versions. Historical script 17 matches 01a. June and December notebook examples agree with downloaded predictions at displayed precision for COMID 74051216. Full historical row order and all manual monthly inputs remain unverified. Saved notebook test correlations already differ slightly from refit metrics before scaling. No specific correction warranted testing (0 of 2 attempts).
+- Exact replication failed. ER looks provisionally acceptable by pooled area bands (all changes within ±0.4%). GPP changes from −1.11% at 100,000–<1 million km² to −5.06% at ≥1 million km² (298 reaches, r 0.9887). The latter is lower in 11 months, including July (−14.05%) and August (−11.67%). Hold GPP acceptance for Chat. Effects on scaling exponents and on six-predictor candidates are unknown.
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 

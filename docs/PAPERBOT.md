@@ -18,7 +18,7 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 ### Code review and rewrite workstream
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
-- [current] B1 — Scientific foundations. B1.1 training distributions are ready for interpretation. No rewrite has begun.
+- [current] B1 — Scientific foundations. Gate 2 is open — establish scientific justification for training eligibility. No rewrite has begun.
 - [next] B2 — Check spatial keys and network routing, including cross-boundary paths.
 - [next] B3 — Review cumulative metabolism and completeness criteria.
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
@@ -26,11 +26,13 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 B1 sequence: scientific foundations → model comparison → network coverage → completeness sensitivity → final model selection.
 
+Scientific gates: characterize training distributions (Gate 1 passed) → justify eligibility (Gate 2 current) → justify model modifications → validate predictive performance → establish prediction plausibility. Only scientifically defensible models advance to network coverage and analytical feasibility tests.
+
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: Ran `scripts/00a_inspect_training_data.R` and verified the sign counts in [the diagnostic](../figures/00a_training_distributions.png) against the original CSV and script 50 counts.
+Last work: B1.1 characterized negative rates (GPP 10.29%, sign-adjusted ER 8.77%). B1.2 reconciled counts and compared uncertainty, site weights and six predictor distributions per process.
 
-Next step: Interpret the training distributions with Chat before proceeding. Then trace both training populations through prediction, monthly assembly and step 07 to saved fits. Reconcile manifests and counts before choosing eligibility rules or rewriting code.
+Next step: Review B1.2 with Chat. Investigate interval provenance and site-specific patterns before deciding whether exclusion is justified. Then trace both training populations through prediction, monthly assembly and step 07 to saved fits. Reconcile manifests and counts before choosing eligibility rules or rewriting code.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
@@ -52,10 +54,17 @@ Paths are relative to the repository root. Local processed data may be absent fr
 | B1.1 training data | `data/raw/dryad_data/appling_data_06202024.csv`, adjacent `README.md` and Maavara notebooks | All 490,358 rows before splitting. GPP and −ER in g O₂ m⁻² d⁻¹. Negative counts 50,461 and 43,010 respectively, no exact zeros. |
 | Migration record | [no_uparea_migration.md](paperbot/no_uparea_migration.md) | Dependencies, baseline provenance gaps and checks. Its implementation status is historical. |
 | Refits and assembly | `scripts/01a_refit_maavara_with_without_uparea.py`, `data/processed/17_maavara_refits/run_manifest.json`, `scripts/01b_assemble_metabolism.R` | Trace monthly COMID predictions from `without_uparea` into assembly. |
+| Training diagnostics | [00a](../scripts/00a_inspect_training_data.R) and [figure](../figures/00a_training_distributions.png), [00b](../scripts/00b_inspect_negative_training_rates.R) | B1.2 results below. No eligibility rule adopted. |
 | Eligibility comparison | `scripts/50_positive_only_maavara.py`, `data/processed/50_positive_only_no_uparea/training_counts.csv` | Of 490,358 rows per process, retained 447,348 ER and 439,897 GPP. |
 | Spatial and routing checks | `scripts/04c_build_huc08_index.R`, `scripts/05_build_routing_network.R`, `scripts/06_routing_network_checks.rmd` | Audit COMID–HUC alignment and upstream connectivity. |
 | Cumulative observations | `scripts/07_calculate_huc8_allometric_scaling.Rmd`, `data/processed/07_no_uparea_huc08_allometry_input.rds` | Check exclusions against `data/processed/07_no_uparea_screen_attrition.csv`. |
 | Fit diagnostics | `scripts/08_huc8_fit_stability.R`, `scripts/261217_score_breakpoints.R` | Starting points for B4. |
+
+### B1.2 — Negative training rates
+
+- [Uncertainty](../figures/00b_uncertainty.png) — Reported bounds include zero for 39,935/50,461 negative GPP estimates (79.1%) and 17,414/43,010 negative sign-adjusted ER estimates (40.5%). Median absolute estimate divided by distance to the upper endpoint, computed per row, is 0.37 and 1.29 respectively. Exact training interval coverage remains unverified.
+- [Sites](../figures/00b_sites.png) — Across 355 sites, median within-site negative fractions are 6.93% and 2.17%. Positive-only selection removes no GPP sites and two ER sites. Total variation in site weights is 4.46% and 5.57% respectively.
+- [Predictors](../figures/00b_predictors.png) — Largest absolute cumulative distribution shifts are 2.20 percentage points for GPP discharge and 2.72 for ER water temperature. Marginal shifts cannot establish causes, joint effects or predictive bias.
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 

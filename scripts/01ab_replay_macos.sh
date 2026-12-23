@@ -26,6 +26,12 @@ curl -fsSL https://raw.githubusercontent.com/scikit-learn/scikit-learn/1.4.2/skl
   done
 )
 
+# Gate 4 needs only the build, with no continental predictions.
+if [[ ${1:-} == --build-only ]]; then
+  echo "Non-contracted build: $work/off"
+  exit 0
+fi
+
 # Control panel includes every large river. Replay both processes nationally.
 PYTHONPATH="$work/on" "$python" -Bu scripts/01ab_replication_probe.py GPP --panel
 for process in GPP ER; do

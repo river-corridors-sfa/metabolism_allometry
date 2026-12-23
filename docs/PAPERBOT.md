@@ -18,7 +18,7 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 ### Code review and rewrite workstream
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
-- [current] B1 — Scientific foundations. Gate 3 awaits Chat review of candidate models and the comparison design. No rewrite has begun.
+- [current] B1 — Gate 4 predictive performance. Gate 3 passed and the replication branch is closed.
 - [next] B2 — Check spatial keys and network routing, including cross-boundary paths.
 - [next] B3 — Review cumulative metabolism and completeness criteria.
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
@@ -26,13 +26,13 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 B1 sequence: scientific foundations → model comparison → network coverage → completeness sensitivity → final model selection.
 
-Scientific gates: characterize training distributions (Gate 1 passed) → justify eligibility (Gate 2 conditionally passed, A/B/C advance) → justify model modifications (Gate 3 current) → validate predictive performance on common, unmodified held-out observations (Gate 4) → establish prediction plausibility. Only scientifically defensible models advance to network coverage and analytical feasibility tests.
+Scientific gates: characterize training distributions (Gate 1 passed) → justify eligibility (Gate 2 conditionally passed, A/B/C advance) → justify model modifications (Gate 3 passed) → validate predictive performance on common, unmodified held-out observations (Gate 4 current) → establish prediction plausibility. Only scientifically defensible models advance to network coverage and analytical feasibility tests.
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: B1.3b isolated training arithmetic, February day of year and missing-input handling in the seven-predictor replication. Production scripts and predictions remain unchanged.
+Last work: Gate 3 passed. B1.4 verified both seven-feature notebook correlations and completed 36 six-feature fits. Gate 4 awaits Chat assessment.
 
-Next step: Return to Chat for final Gate 3 assessment of replication and Model C before starting Gate 4. Trace chosen predictions through assembly and step 07 before network analysis.
+Next step: Discuss weak GPP transfer and size-dependent bias for both processes before deciding which candidates, if any, advance to Gate 5. No continental predictions or allometry were run for Gate 4.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
@@ -66,7 +66,7 @@ Paths are relative to the repository root. Local processed data may be absent fr
 - [Sites](../figures/00b_sites.png) — Across 355 sites, median within-site negative fractions are 6.93% and 2.17%. Positive-only selection removes no GPP sites and two ER sites. Total variation in site weights is 4.46% and 5.57% respectively.
 - [Predictors](../figures/00b_predictors.png) — Largest absolute cumulative distribution shifts are 2.20 percentage points for GPP discharge and 2.72 for ER water temperature. Marginal shifts cannot establish causes, joint effects or predictive bias.
 
-### B1.3 — Candidate models and Gate 3 review
+### B1.3 — Candidate models and Gate 3 approval
 
 Read `data/raw/dryad_data/random_forest_CONUS_GPP.ipynb` and `random_forest_CONUS_ER.ipynb` in the same directory (response definitions and reduced-model cells 18–20, zero-based). Counts below use the original CSV order and scikit-learn 1.4.2. Each cell gives **full eligible / training after the proposed split**. All positives remain eligible. Neither response has exact zeros.
 
@@ -78,11 +78,11 @@ Read `data/raw/dryad_data/random_forest_CONUS_GPP.ipynb` and `random_forest_CONU
 
 **C is experimental.** [Appling et al., Preparation of model outputs](https://www.nature.com/articles/sdata2018292) report posterior medians and central 95% credible intervals. The Dryad README and notebook comments support this interpretation, though individual rows have not been traced back to the release. For ER use `−ER` and bounds `[−ER.upper, −ER.lower]`. The notebook negates both endpoints without swapping labels and its commented ER alternatives assign to GPP. Neither affects the active point estimates. For negative training targets only, recode to zero if lower ≤ 0 ≤ upper (27,935 GPP and 12,206 ER), otherwise exclude (7,427 and 18,032). Interval overlap does not establish a true zero. Recoding adds a point mass and changes the target.
 
-**Audit and proposed comparison**
+**Audit and comparison design**
 
 - 01a reproduces the final forest settings directly, skipping exploratory tuning and optional scenarios. A preserves eligibility only. All candidates omit `uparea` to reduce circularity, keeping `doy`, `temp.water`, `discharge`, `shortwave`, `TCC_mean` and `uparea_prop_shrubs` (GPP) or `uparea_prop_wet` (ER). Five features per split now means five of six. The GPP notebook fits a lowercase target from an earlier identical split despite assigning an uppercase variable. Bind targets to row IDs explicitly.
 - Script 50 reuses 01a but filters before splitting. Its scores cannot be compared directly. Split original row IDs once (30% test, seed 24), then apply A/B/C separately to copies of each process’s training targets and matching rows. Reuse 01a’s random forest (500 trees, depth 30, five features, bootstrap fraction 0.4, seed 24, OOB enabled). Absolute sample sizes vary by design.
-- Gate 4 will use both the original random split (147,108 held out) and five-fold site-held-out validation. Freeze row IDs and site folds before applying training rules. Score A/B/C on identical, unmodified observations per split, including negatives, with no clipping. Compare MAE, RMSE, bias and predictive R² alongside notebook Pearson r². OOB populations differ.
+- Gate 4 uses both the original random split (147,108 held out) and five-fold site-held-out validation. Freeze row IDs and site folds before applying training rules. Score A/B/C on identical, unmodified observations per split, including negatives, with no clipping. Compare MAE, RMSE, bias and predictive R² alongside notebook Pearson r². OOB populations differ.
 
 ### B1.3a — Original seven-predictor replication baseline
 
@@ -104,7 +104,14 @@ Run `bash scripts/01ab_replay_macos.sh` from the root on Apple Silicon with the 
 - Training: identical tree criterion source and Apple Clang 17, varying only floating-point contraction. With `-ffp-contract=on`, GPP reproduced the old refit on a panel including all 298 large reaches (RMSE 3.95 × 10⁻¹⁵ against the refit). With `off`, held-out r matched the notebooks (GPP 0.9098517793, ER 0.8823234999). Fusing multiplication and addition changes rounding during split selection. No change to training order, seeds or hyperparameters was needed despite mixed notebook execution counts.
 - Prediction: February day 45 reproduced the downloads (GPP RMSE 3.91 × 10⁻¹⁵ versus 0.02123 for 01a’s day 46). Native forest handling of missing predictors recovered all five reaches per month skipped by 01a. All 100 displayed June/December predictions agree with the downloads at printed precision.
 - Summer: 148 reaches draining 1–<1.5 million km² accounted for 97% of the largest class’s net July GPP deficit and 77% in August. Only three source sites cover ≥1 million km². Sparse support may amplify sensitivity, but the compiler comparison isolates the cause of the prediction difference.
-- Production recommendation pending Chat: pin and record the verified non-contracted criterion build for all candidates, use day 45 for February and retain native missing-value routing for Maavara replication. Check the seven-feature reference before regenerating six-feature products separately. Preserve prior runs for provenance.
+- Gate 3 passed. Use the verified non-contracted criterion build for all candidates. For future Maavara scaling use day 45 for February and native missing-value routing. Check the seven-feature reference before regenerating six-feature products separately. Preserve prior runs for provenance.
+
+### B1.4 — Gate 4 performance (review pending)
+
+- [Script](../scripts/01ac_gate4.py) · [Performance and differences from A](../figures/01ac_gate4_performance.csv) · [Fold and area diagnostic](../figures/01ac_gate4.png). On Apple Silicon run `bash scripts/01ab_replay_macos.sh --build-only`, then set `PYTHONPATH` to the printed off directory for `.venv-maavara/bin/python -B scripts/01ac_gate4.py`. Plotting uses matplotlib 3.8.3. Use `--report-only` with the local held-out checkpoints in `data/processed/01ac_gate4/`.
+- Original random split and GroupKFold (71 sites per fold) frozen before eligibility. Each of 490,358 observations scored once in site validation. Pooled metrics weight rows equally. Site-balanced metrics weight each row by inverse site count within the evaluation set. Upstream area is diagnostic only for the six-feature candidates. As in B1.3b, tree batches omit unused OOB scoring.
+- Predictive R² in A/B/C order: random pooled GPP 0.825/0.808/0.818 and ER 0.776/0.645/0.684. Site-held-out pooled GPP −0.044/0.011/−0.002 and ER 0.155/0.127/0.145. Equal-site GPP −0.082/−0.002/−0.025 and ER 0.149/0.103/0.131.
+- Equal-site GPP RMSE improved over A in 4/5 folds for B and 5/5 for C. All three underpredict at 10⁴–<10⁶ km² despite C’s near-zero overall bias. ER A had the lowest overall RMSE and MAE. B and C raised signed ER bias in every fold, though both reduced underprediction at 10⁵–<10⁶ km². Only 10 and 3 sites support the two largest bands. No candidate accepted yet.
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 

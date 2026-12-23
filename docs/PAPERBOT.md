@@ -18,15 +18,19 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 ### Code review and rewrite workstream
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
-- [current] B1 — Scope metabolism estimates and model refits. No rewrite has begun.
+- [current] B1 — Scientific foundations. B1.1 training distributions are ready for interpretation. No rewrite has begun.
 - [next] B2 — Check spatial keys and network routing, including cross-boundary paths.
 - [next] B3 — Review cumulative metabolism and completeness criteria.
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
 - [next] B5 — Regenerate figures from verified inputs and review repository hygiene.
 
-Last work: Defined five proposed blocks. Each follows understand → challenge → manually rewrite → verify, with all results open to revision.
+B1 sequence: scientific foundations → model comparison → network coverage → completeness sensitivity → final model selection.
 
-Next step: Define B1 checks by tracing both training populations through prediction, monthly assembly and step 07 to saved fits. Reconcile manifests and counts before choosing eligibility rules or rewriting code.
+Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
+
+Last work: Ran `scripts/00a_inspect_training_data.R` and verified the sign counts in [the diagnostic](../figures/00a_training_distributions.png) against the original CSV and script 50 counts.
+
+Next step: Interpret the training distributions with Chat before proceeding. Then trace both training populations through prediction, monthly assembly and step 07 to saved fits. Reconcile manifests and counts before choosing eligibility rules or rewriting code.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
@@ -35,12 +39,17 @@ Next step: Define B1 checks by tracing both training populations through predict
 | 2026-10-29 (migration record) | Use six predictors without `uparea` for both processes. | Reduces direct circularity with drainage-area scaling. Retain area for routing checks and allometry. | Other predictors may still encode stream size. |
 | Undated | Revised eligibility implemented separately in script 50. | Step 01a checks finiteness and negates ER without filtering by sign. Script 50 then keeps only positive responses before splitting, meaning raw ER < 0 and GPP > 0. | Step 01b reads the step 17 directory. Verify which runs supplied saved results before treating script 50 as primary. |
 | Undated | Keep current completeness filters provisional. | Step 07 screens upstream area and metabolism separately. | Compare ER coverage gains against changes in retained watersheds, stream sizes and slopes for both processes before relaxing thresholds. |
+| 2026-12-23 | Target the Python audit at our modifications. Manually rewrite R with Codex chunk by chunk. | Trust Maavara’s published framework unless specific concerns arise. Build confidence in our own methodological choices. | Trace changes and verify each chunk. |
+| 2026-12-23 | Negative predictions are invalid for final analysis. | Prediction validity and training eligibility are separate questions. | Whether to retain negative training responses remains open. |
+| 2026-12-23 | Treat 10% upstream missingness as a provisional ceiling for each metric. | Current H2 inputs require strictly less than 10% each. | Test coverage and selection sensitivity before adoption. |
+| 2026-12-23 | Select models independently of support for H1 or H2. | Avoid choosing models for their hypothesis outcomes. | Define comparison criteria before selection. |
 
 ## Research assets
 Paths are relative to the repository root. Local processed data may be absent from a fresh checkout.
 
 | Dataset/script/figure | Verified path | Purpose/status |
 |---|---|---|
+| B1.1 training data | `data/raw/dryad_data/appling_data_06202024.csv`, adjacent `README.md` and Maavara notebooks | All 490,358 rows before splitting. GPP and −ER in g O₂ m⁻² d⁻¹. Negative counts 50,461 and 43,010 respectively, no exact zeros. |
 | Migration record | [no_uparea_migration.md](paperbot/no_uparea_migration.md) | Dependencies, baseline provenance gaps and checks. Its implementation status is historical. |
 | Refits and assembly | `scripts/01a_refit_maavara_with_without_uparea.py`, `data/processed/17_maavara_refits/run_manifest.json`, `scripts/01b_assemble_metabolism.R` | Trace monthly COMID predictions from `without_uparea` into assembly. |
 | Eligibility comparison | `scripts/50_positive_only_maavara.py`, `data/processed/50_positive_only_no_uparea/training_counts.csv` | Of 490,358 rows per process, retained 447,348 ER and 439,897 GPP. |
@@ -80,5 +89,8 @@ Median represented routing components increase from 1 to 3 to 44. Allowing separ
 | Date | Proposed paper-agnostic rule | Evidence | Status |
 |---|---|---|---|
 | 2026-12-23 | Separate project progress and decisions from figure reproduction notes. | The previous record reproduced two figures but omitted drafting status and the review entry point. | Candidate, not adopted |
+| 2026-12-23 | Resume scientific work immediately after verification or synchronization succeeds. | The state check led directly into B1.1. | Candidate, not adopted |
+| 2026-12-23 | Match review depth to methodological ownership and researcher confidence. | B1 pairs targeted Python review with manual R reconstruction. | Candidate, not adopted |
+| 2026-12-23 | Use flowcharts to avoid repeating workflows in tables and prose. | One arrow sequence captures the five B1 stages. | Candidate, not adopted |
 
 Merge meaningful milestones and decisions into this file. Keep routine interactions, unpublished prose, sensitive interpretations and confidential material out of this public record.

@@ -18,7 +18,7 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 ### Code review and rewrite workstream
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
-- [current] B1 — Scientific foundations. Gate 2 is open — establish scientific justification for training eligibility. No rewrite has begun.
+- [current] B1 — Scientific foundations. Gate 3 awaits Chat review of candidate models and the comparison design. No rewrite has begun.
 - [next] B2 — Check spatial keys and network routing, including cross-boundary paths.
 - [next] B3 — Review cumulative metabolism and completeness criteria.
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
@@ -26,13 +26,13 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 B1 sequence: scientific foundations → model comparison → network coverage → completeness sensitivity → final model selection.
 
-Scientific gates: characterize training distributions (Gate 1 passed) → justify eligibility (Gate 2 current) → justify model modifications → validate predictive performance → establish prediction plausibility. Only scientifically defensible models advance to network coverage and analytical feasibility tests.
+Scientific gates: characterize training distributions (Gate 1 passed) → justify eligibility (Gate 2 conditionally passed, A/B/C advance) → justify model modifications (Gate 3 current) → validate predictive performance on common, unmodified held-out observations (Gate 4) → establish prediction plausibility. Only scientifically defensible models advance to network coverage and analytical feasibility tests.
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: B1.1 characterized negative rates (GPP 10.29%, sign-adjusted ER 8.77%). B1.2 reconciled counts and compared uncertainty, site weights and six predictor distributions per process.
+Last work: B1.1 found 10.29% negative GPP and 8.77% negative sign-adjusted ER. B1.2 quantified selection effects. B1.3 audited the notebooks and refits and verified candidate counts without fitting models.
 
-Next step: Review B1.2 with Chat. Investigate interval provenance and site-specific patterns before deciding whether exclusion is justified. Then trace both training populations through prediction, monthly assembly and step 07 to saved fits. Reconcile manifests and counts before choosing eligibility rules or rewriting code.
+Next step: Review Model C, the shared split and the intended prediction target with Chat. Before network analysis, trace the chosen predictions through assembly and step 07 to saved fits.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
@@ -62,9 +62,28 @@ Paths are relative to the repository root. Local processed data may be absent fr
 
 ### B1.2 — Negative training rates
 
-- [Uncertainty](../figures/00b_uncertainty.png) — Reported bounds include zero for 39,935/50,461 negative GPP estimates (79.1%) and 17,414/43,010 negative sign-adjusted ER estimates (40.5%). Median absolute estimate divided by distance to the upper endpoint, computed per row, is 0.37 and 1.29 respectively. Exact training interval coverage remains unverified.
+- [Uncertainty](../figures/00b_uncertainty.png) — Reported bounds include zero for 39,935/50,461 negative GPP estimates (79.1%) and 17,414/43,010 negative sign-adjusted ER estimates (40.5%). Median absolute estimate divided by distance to the upper endpoint, computed per row, is 0.37 and 1.29 respectively. See B1.3 for interval provenance.
 - [Sites](../figures/00b_sites.png) — Across 355 sites, median within-site negative fractions are 6.93% and 2.17%. Positive-only selection removes no GPP sites and two ER sites. Total variation in site weights is 4.46% and 5.57% respectively.
 - [Predictors](../figures/00b_predictors.png) — Largest absolute cumulative distribution shifts are 2.20 percentage points for GPP discharge and 2.72 for ER water temperature. Marginal shifts cannot establish causes, joint effects or predictive bias.
+
+### B1.3 — Candidate models and Gate 3 review
+
+Read `data/raw/dryad_data/random_forest_CONUS_GPP.ipynb` and `random_forest_CONUS_ER.ipynb` in the same directory (response definitions and reduced-model cells 18–20, zero-based). Counts below use the original CSV order and scikit-learn 1.4.2. Each cell gives **full eligible / training after the proposed split**. All positives remain eligible. Neither response has exact zeros.
+
+| Candidate and rationale | GPP | Sign-adjusted ER |
+|---|---:|---:|
+| A — Retain all responses as the eligibility baseline | 490,358 / 343,250 | 490,358 / 343,250 |
+| B — Keep positives to test the cost of enforcing positive targets | 439,897 / 307,888 | 447,348 / 313,012 |
+| C — Retain uncertain negatives at zero to test partial retention, exclude other negatives | 479,832 / 335,823 | 464,762 / 325,218 |
+
+**C is experimental.** [Appling et al., Preparation of model outputs](https://www.nature.com/articles/sdata2018292) report posterior medians and central 95% credible intervals. The Dryad README and notebook comments support this interpretation, though individual rows have not been traced back to the release. For ER use `−ER` and bounds `[−ER.upper, −ER.lower]`. The notebook negates both endpoints without swapping labels and its commented ER alternatives assign to GPP. Neither affects the active point estimates. For negative training targets only, recode to zero if lower ≤ 0 ≤ upper (27,935 GPP and 12,206 ER), otherwise exclude (7,427 and 18,032). Interval overlap does not establish a true zero. Recoding adds a point mass and changes the target.
+
+**Audit and proposed comparison**
+
+- 01a reproduces the final forest settings directly, skipping exploratory tuning and optional scenarios. A preserves eligibility only. All candidates omit `uparea` to reduce circularity, keeping `doy`, `temp.water`, `discharge`, `shortwave`, `TCC_mean` and `uparea_prop_shrubs` (GPP) or `uparea_prop_wet` (ER). Five features per split now means five of six. The GPP notebook fits a lowercase target from an earlier identical split despite assigning an uppercase variable. Bind targets to row IDs explicitly.
+- Script 50 reuses 01a but filters before splitting. Its scores cannot be compared directly. Split original row IDs once (30% test, seed 24), then apply A/B/C separately to copies of each process’s training targets and matching rows. Reuse 01a’s random forest (500 trees, depth 30, five features, bootstrap fraction 0.4, seed 24, OOB enabled). Absolute sample sizes vary by design.
+- Gate 4 compares raw predictions on the same 147,108 rows per process, including negatives, without clipping or recoding. Use 01a’s MAE, RMSE, bias and predictive R² alongside notebook Pearson r² to detect calibration errors. OOB populations differ. Random rows can share sites, so discuss a common site-held-out check for transfer to new sites.
+- Separate scaling issue: 01a automates monthly inputs and preserves five incomplete reaches per month as NA to avoid undocumented imputation. Seven-feature predictions differ from downloaded values even on complete rows (monthly r 0.9976–0.9992, `data/processed/17_maavara_refits/replication_against_downloaded.csv`). Cause unresolved. Verify provenance before scaling.
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 

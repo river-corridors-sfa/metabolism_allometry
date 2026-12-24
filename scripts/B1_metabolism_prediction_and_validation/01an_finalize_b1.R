@@ -13,7 +13,7 @@ to <- match(edges$to_comid, net$COMID)
 stopifnot(nrow(net) == 163956, !anyDuplicated(net$COMID), !anyNA(net$COMID),
           all(grepl("^[0-9]{8}$", net$huc8)), !anyNA(net$huc8),
           length(from) == 162677, !anyDuplicated(from), !anyNA(from), !anyNA(to),
-          sum(net$huc8[from] != net$huc8[to]) == 2737,
+          sum(net$point_huc8[from] != net$point_huc8[to]) == 2737,
           nrow(routed) == 2*nrow(net), !anyDuplicated(routed[c("COMID","process")]),
           nrow(annual) == 350232, !anyDuplicated(annual[c("COMID","process")]))
 days <- c(31,28,31,30,31,30,31,31,30,31,30,31)
@@ -28,6 +28,10 @@ stopifnot(nrow(sites) == 175116, !anyDuplicated(sites$COMID), !anyNA(sites),
           !anyDuplicated(key$comid), setequal(key$comid, as.character(net$COMID)),
           all(net$huc8 == key$huc8[match(net$COMID, key$comid)]),
           all(net$huc2 == substr(net$huc8, 1, 2)), sum(is.na(net$legacy)) == 66)
+key <- key[match(net$COMID, key$comid), ]
+stopifnot(all(key$point_huc8 == net$point_huc8),
+          all(key$outside_retained == !key$huc8 %in% key$point_huc8),
+          all(key$huc8_changed == (key$point_huc8 != key$huc8)))
 raw <- sites[match(net$COMID, sites$COMID), ]
 stopifnot(max(abs(net$unitarea - raw$unitarea)) < 1e-7,
           max(abs(net$uparea - raw$uparea)) < 0.001,
@@ -53,7 +57,7 @@ verify <- function(p, path) {
   d <- filter(routed, process == p)
   d <- d[match(net$COMID, d$COMID), ]
   stopifnot(all(a$COMID == net$COMID), all(d$COMID == net$COMID),
-            all(d$huc8 == net$huc8), all(d$uparea == net$uparea),
+            all(d$huc8 == net$huc8), all(d$huc2 == net$huc2), all(d$uparea == net$uparea),
             identical(a$D_final, net[[p]]), identical(d$local_valid, !is.na(a$D_final)))
 
   # At every node, cumulative totals equal local values plus immediate parents.
@@ -69,6 +73,10 @@ verify <- function(p, path) {
             same(d$terrestrial, 100*(1-d$valid_land/d$land)),
             same(d$aquatic, 100*(1-d$valid_water/d$water)))
   d |> transmute(COMID, process, huc8, huc2, downstream_COMID = downstream,
+                 point_huc8 = key$point_huc8, huc8_changed = key$huc8_changed,
+                 length_share = key$length_share, length_tie = key$length_tie,
+                 ambiguous = key$ambiguous, outside_retained = key$outside_retained,
+                 disjoint = key$disjoint, catchment_gap_m = key$catchment_gap_m,
                  annual_rate_g_o2_m2_d = a$D_final, zero_months = a$zero_months,
                  missing_months = a$missing_months, local_area_km2 = net$unitarea,
                  local_surface_m2 = surface, supplemented = is.na(net$legacy),
@@ -80,13 +88,16 @@ verify <- function(p, path) {
 }
 b1 <- map2_dfr(c("GPP","ER"), monthly, verify)
 check <- b1 |> filter(eligible) |> group_by(process) |>
-  summarise(reaches = n(), huc8_any = n_distinct(huc8))
+  summarise(reaches = n(), huc8_any = n_distinct(huc8),
+            original_hucs = n_distinct(point_huc8), changed = sum(huc8_changed))
 gate8 <- read_csv("figures/B1_metabolism_prediction_and_validation/01al_gate8.csv", show_col_types = FALSE) |>
   filter(threshold == 10) |> arrange(process)
 stopifnot(identical(check$process, gate8$process), all(check$reaches == gate8$reaches),
-          all(check$huc8_any == gate8$huc8_any), all(check$reaches == c(156649,163131)),
+          # The Gate 8 report may predate length assignment. Reach eligibility is invariant.
+          all(check$original_hucs == 1894), all(check$reaches == c(156649,163131)),
           all(b1$represented_area_km2[b1$eligible] > 0),
           all(b1$cumulative_flux_g_o2_d[b1$eligible] > 0))
+attr(b1, "attribution") <- "Greatest WBD HUC8 length, EPSG:5070"
 attr(b1, "method") <- "B1 annual D v1"
 attr(b1, "source_md5") <- tools::md5sum(c(scaling, key_path, monthly, inputs, "figures/B1_metabolism_prediction_and_validation/01al_gate8.csv"))
 out <- file.path(root, "01an_b1_metabolism.rds")

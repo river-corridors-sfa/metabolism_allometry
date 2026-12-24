@@ -227,7 +227,12 @@ huc08_conus <- nhdplusTools::get_huc(
   type = "huc08",
   t_srs = st_crs(conus)
 ) %>%
-  clean_names() %>%
+  clean_names()
+
+# Preserve all detailed polygons for 04c before domain selection or simplification.
+saveRDS(select(huc08_conus, huc8, name, states, areasqkm),
+        file.path(dir_processed, "03_wbd_huc8.rds"), compress = FALSE)
+huc08_conus <- huc08_conus %>%
   rename(huc = huc8) %>%
   mutate(huc = as.character(huc)) %>%
   st_make_valid()
@@ -389,7 +394,7 @@ merit_cat_huc <- merit_cat_v1 %>%
   st_drop_geometry() %>%
   dplyr::select(comid, huc)
 
-# assign MERIT flowlines to HUC8
+# Point labels define the historical selection domain only. 04c assigns analysis HUC8s.
 merit_riv_huc <- merit_riv_v1 %>%
   st_point_on_surface() %>%
   st_join(huc08_merit %>% select(huc), join = st_within) %>%

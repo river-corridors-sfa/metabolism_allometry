@@ -3,8 +3,7 @@
 ## B1 uses only the spatial fields. Monthly coverage columns are historical.
 ## PURPOSE
 ## Build small, durable HUC8 resources for downstream filtering and mapping.
-## The spatial assignment already exists on the filtered MERIT data (`huc`),
-## so this script does not repeat a COMID-to-HUC spatial join.
+## Preserve the 03 network. Assign each intact reach by length in detailed WBD polygons.
 
 
 # 0. Setup ---------------------------------------------------------------------
@@ -13,11 +12,9 @@ rm(list = ls())
 
 source("scripts/00_setup.R")
 
-pacman::p_load(nhdplusTools)
 
 tic("run 04c")
 
-refresh_huc08_boundaries <- FALSE
 boundary_simplification_m <- 500
 
 dir_processed <- "data/processed"
@@ -58,66 +55,74 @@ flowlines <- read_sf(path_flowlines) %>%
     huc8 = str_pad(as.character(huc), 8, pad = "0")
   )
 
-catchments <- read_sf(path_catchments) %>%
-  clean_names() %>%
-  mutate(
-    comid = as.character(comid),
-    huc8 = str_pad(as.character(huc), 8, pad = "0")
-  )
+catchments <- read_sf(path_catchments) |>
+  st_drop_geometry() |>
+  transmute(comid = as.character(comid), unitarea, catchment_huc8 = as.character(huc))
+original_hucs <- unique(flowlines$huc8)
+stopifnot(!anyDuplicated(flowlines$comid), !anyDuplicated(catchments$comid))
 
-retained_huc8 <- flowlines %>%
-  st_drop_geometry() %>%
-  filter(!is.na(huc8)) %>%
-  distinct(huc8)
+# 2. Compare lengths in CONUS Albers. Intersect only lines crossing a boundary.
+wbd <- readRDS(file.path(dir_processed, "03_wbd_huc8.rds")) |>
+  transmute(huc8 = as.character(huc8), huc8_name = name, states,
+            wbd_area_km2 = as.numeric(areasqkm)) |>
+  st_transform(5070)
+bad <- !st_is_valid(wbd)
+if (any(bad)) st_geometry(wbd)[bad] <- st_make_valid(st_geometry(wbd)[bad])
+stopifnot(!anyDuplicated(wbd$huc8), all(original_hucs %in% wbd$huc8))
+lines <- st_transform(select(flowlines, comid), 5070)
+length_m <- as.numeric(st_length(lines))
+inside <- st_contains(wbd, lines)
+idx <- unlist(inside)
+stopifnot(!anyDuplicated(idx), all(length_m > 0))
+whole <- tibble(comid = lines$comid[idx], huc8 = rep(wbd$huc8, lengths(inside)),
+                metres = length_m[idx])
+pieces <- st_intersection(lines[setdiff(seq_len(nrow(lines)), idx), ], select(wbd, huc8)) |>
+  mutate(metres = as.numeric(st_length(geometry))) |>
+  st_drop_geometry() |>
+  filter(metres > 0) |>
+  summarise(metres = sum(metres), .by = c(comid, huc8))
 
+# Exact ties go to the lowest eight-digit code. A plurality is retained and flagged.
+winner <- bind_rows(whole, pieces) |>
+  arrange(comid, desc(metres), huc8) |>
+  summarise(huc8 = first(huc8), best = first(metres), runner_up = nth(metres, 2, default = 0),
+            total = sum(metres), n_hucs = n(), .by = comid)
+winner <- winner[match(lines$comid, winner$comid), ]
+stopifnot(all(winner$comid == lines$comid), all(abs(winner$total / length_m - 1) < 1e-6))
 
-# 2. Cache HUC8 polygons -------------------------------------------------------
-##
-## The USGS request is only needed for the first build (or an explicit refresh).
-## All downstream scripts should read the saved GeoPackage.
-
-if (!file.exists(path_boundaries) || refresh_huc08_boundaries) {
-  conus_aoi <- st_as_sfc(st_bbox(flowlines)) %>%
-    st_as_sf()
-
-  huc08_boundaries <- get_huc(
-    AOI = conus_aoi,
-    type = "huc08",
-    t_srs = st_crs(flowlines),
-    buffer = 0
-  ) %>%
-    clean_names() %>%
-    transmute(
-      huc8 = str_pad(as.character(huc8), 8, pad = "0"),
-      huc8_name = name,
-      states = states,
-      wbd_area_km2 = as.numeric(areasqkm),
-      geometry
-    ) %>%
-    semi_join(retained_huc8, by = "huc8") %>%
-    arrange(huc8)
-
-  # The source WBD geometry is unnecessarily detailed for CONUS and HUC8 maps.
-  # Simplification keeps this reusable cache small; authoritative area remains
-  # available in `wbd_area_km2` and is not recalculated from simplified shapes.
-  huc08_boundaries <- huc08_boundaries %>%
-    st_transform(5070) %>%
-    st_simplify(
-      dTolerance = boundary_simplification_m,
-      preserveTopology = TRUE
-    ) %>%
-    st_transform(st_crs(flowlines))
-
-  st_write(
-    huc08_boundaries,
-    path_boundaries,
-    delete_dsn = TRUE,
-    quiet = TRUE
-  )
-} else {
-  huc08_boundaries <- read_sf(path_boundaries)
+# Check same-COMID contact against step 02, including the 66 missing step 03 polygons.
+# Batches avoid building an all-pairs distance matrix. Repair only suspect copies.
+raw_cat <- read_sf(file.path(dir_merit, "cat_pfaf_7_MERIT_Hydro_v07_Basins_v01_CONUS.shp"))
+stopifnot(!anyDuplicated(raw_cat$comid), all(lines$comid %in% raw_cat$comid))
+polygons <- st_geometry(raw_cat)[match(lines$comid, raw_cat$comid)]
+rm(raw_cat)
+gap_m <- numeric(nrow(lines))
+rows <- seq_len(nrow(lines))
+for (i in split(rows, ceiling(rows / 2000))) {
+  poly <- st_transform(polygons[i], 5070)
+  hits <- st_intersects(st_geometry(lines)[i], poly, prepared = FALSE)
+  miss <- which(!mapply(function(j, h) j %in% h, seq_along(hits), hits))
+  if (length(miss)) {
+    gap_m[i[miss]] <- as.numeric(st_distance(st_geometry(lines)[i[miss]],
+                                             st_make_valid(poly[miss]), by_element = TRUE))
+  }
 }
+stopifnot(all(is.finite(gap_m)))
+rm(polygons)
+flowlines <- flowlines |>
+  mutate(point_huc8 = huc8, huc8 = winner$huc8, huc8_changed = point_huc8 != huc8,
+         n_hucs = winner$n_hucs, length_share = winner$best / length_m,
+         length_tie = winner$best == winner$runner_up,
+         ambiguous = length_tie | length_share <= 0.5,
+         outside_retained = !huc8 %in% original_hucs,
+         catchment_gap_m = gap_m, disjoint = gap_m > 0)
 
+# Simplification is for display only. Include all destinations, even partial HUCs.
+huc08_boundaries <- wbd |>
+  filter(huc8 %in% flowlines$huc8) |>
+  arrange(huc8) |>
+  st_simplify(dTolerance = boundary_simplification_m, preserveTopology = TRUE) |>
+  st_transform(st_crs(flowlines))
 
 # 3. Summarize reach-level metabolism availability ----------------------------
 
@@ -169,15 +174,15 @@ comid_huc08_key <- flowlines %>%
   transmute(
     comid,
     huc8,
+    point_huc8, huc8_changed, n_hucs, length_share, length_tie,
+    ambiguous, outside_retained, catchment_gap_m, disjoint,
     uparea_km2 = uparea,
     stream_order = order,
     is_headwater_merit = maxup == 0,
     is_headwater_retained = !comid %in% edges_downstream$to_comid
   ) %>%
   left_join(
-    catchments %>%
-      st_drop_geometry() %>%
-      transmute(comid, unitarea_km2 = unitarea),
+    rename(catchments, unitarea_km2 = unitarea),
     by = "comid"
   ) %>%
   left_join(metabolism_coverage, by = "comid") %>%
@@ -222,6 +227,8 @@ huc08_summary <- comid_huc08_key %>%
   group_by(huc8) %>%
   summarise(
     n_flowlines = n(),
+    outside_retained = first(outside_retained),
+    n_changed = sum(huc8_changed), n_ambiguous = sum(ambiguous), n_disjoint = sum(disjoint),
     n_flowlines_any_metabolism = sum(n_good_both_months > 0),
     n_complete_flowlines = sum(n_good_both_months == 12),
     n_headwaters = sum(is_headwater_retained),
@@ -248,7 +255,7 @@ huc08_summary <- comid_huc08_key %>%
     retained_catchment_area_km2,
     pct_area_covered,
     n_catchments,
-    n_flowlines,
+    n_flowlines, outside_retained, n_changed, n_ambiguous, n_disjoint,
     n_flowlines_any_metabolism,
     n_complete_flowlines,
     n_headwaters,
@@ -269,6 +276,11 @@ stopifnot(
   n_distinct(huc08_summary$huc8) == nrow(huc08_summary)
 )
 
+# Keep diagnostic labels separate from the original point-based selection domain.
+print(summarise(comid_huc08_key, changed = sum(huc8_changed), ambiguous = sum(ambiguous),
+                ties = sum(length_tie), outside = sum(outside_retained), disjoint = sum(disjoint)))
+st_write(huc08_boundaries, path_boundaries, layer = "04c_huc08_boundaries_simplified",
+         delete_layer = TRUE, quiet = TRUE)
 saveRDS(comid_huc08_key, path_comid_key)
 write_csv(huc08_summary, path_summary)
 

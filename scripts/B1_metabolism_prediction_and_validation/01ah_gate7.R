@@ -14,7 +14,7 @@ source_area <- read_csv("data/raw/dryad_data/scaling_dataset_Qmonth_06082024.csv
                         col_select = c(COMID, unitarea, lengthkm, merit_width),
                         show_col_types = FALSE)
 key <- readRDS(file.path(root, "04c_no_uparea_comid_huc08_key.rds")) |>
-  transmute(COMID = as.numeric(comid), huc8, uparea = uparea_km2, legacy = unitarea_km2)
+  transmute(COMID = as.numeric(comid), huc8, point_huc8, uparea = uparea_km2, legacy = unitarea_km2)
 read_layer <- function(type) {
   foreign::read.dbf(Sys.glob(file.path(merit, paste0("03_", type, "*.dbf"))), as.is = TRUE)
 }
@@ -38,7 +38,7 @@ gaps <- tabulate(child[is.na(idx) & parents != 0], nbins = length(id))
 z <- tibble(COMID = id, gaps) |> left_join(key, by = "COMID") |>
   left_join(source_area, by = "COMID") |> left_join(rates, by = "COMID") |>
   mutate(huc2 = substr(huc8, 1, 2), decade = floor(log10(uparea)))
-stopifnot(nrow(z) == length(id), all(z$huc8 == riv$huc), isTRUE(all.equal(z$uparea, riv$uparea)),
+stopifnot(nrow(z) == length(id), all(z$point_huc8 == riv$huc), isTRUE(all.equal(z$uparea, riv$uparea)),
           all(z$unitarea > 0), all(z$lengthkm > 0 & z$merit_width > 0),
           max(abs(z$legacy - z$unitarea), na.rm = TRUE) < 1e-7)
 z <- z |> mutate(unitarea = coalesce(legacy, unitarea))
@@ -87,6 +87,8 @@ coverage <- function(data, ...) {
 }
 huc <- coverage(net, huc8)
 saveRDS(huc, file.path(root, "01ah_huc8_coverage.rds"))
+# Rebuild spatial inputs without overwriting the original Gate 7 report and maps.
+if ("--data-only" %in% commandArgs(trailingOnly = TRUE)) quit(save = "no")
 report <- bind_rows(coverage(net) |> mutate(group = "Network"),
                     coverage(net, decade) |> mutate(group = paste0("Area 1e", decade, " to <1e", decade+1)),
                     coverage(net, huc2) |> mutate(group = paste("HUC2", huc2))) |>

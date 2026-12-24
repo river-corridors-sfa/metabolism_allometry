@@ -24,9 +24,9 @@ Next step: Check the draft outline against the working sequence and flag panels 
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
 - [next] B5 — Regenerate figures from verified inputs and review repository hygiene.
 
-Last work: B2.1 traced the spatial joins and checked reach attribution against detailed WBD boundaries. [Findings and figure](#b21--spatial-matching-and-watershed-attribution).
+Last work: B2.1b implemented and verified greatest-length HUC8 assignment. [Results](#b21b--automated-spatial-attribution).
 
-Next step: Chat review of B2.1. Hold production changes and B2.2. Keep the retained graph intact.
+Next step: Chat review of B2.1b before B2.2.
 
 Revise existing files in place and use Git history for superseded work. Retain only diagnostics that inform a decision.
 
@@ -45,6 +45,7 @@ B1 is complete. Update this section whenever an approved method changes, record 
 | 7. Routing | Include the focal reach and all retained upstream reaches across HUC boundaries. Preserve physical areas and connectivity through missing nodes. Accumulate represented land, stream surface and flux only where annual D is valid. | Conditional pass |
 | 8. Completeness | After routing, require ≤10% missingness independently for hydrography, terrestrial metabolism and aquatic metabolism per focal reach and process. No additional HUC-wide filter. Preserve 5% and 15% sensitivity results. | Passed |
 | 9. Downstream analysis | Use annual cumulative flux (g O₂/day) versus represented catchment area (km²). Keep full MERIT upstream area for sensitivity. Use the [B1 reader](#b19--final-methodology-and-b1-closure) and its full graph option for spatial audits. | Passed |
+| B2.1b. Spatial attribution | Keep the step 03 domain. In 04c assign each intact flowline to the detailed WBD HUC8 with the greatest summed intersection length in CONUS Albers (EPSG:5070). Break exact ties by lowest HUC8. Retain and flag ties, no majority, outside destinations and disjoint pairs. Keep COMID joins and cross-boundary routing. | Implemented, awaiting review |
 
 ## Material AI contributions
 
@@ -52,10 +53,12 @@ Maintain this record for publication disclosure when AI assistance materially af
 
 - **B1, December 2026.** OpenAI ChatGPT/Codex assisted with reviewing and writing Python and R, investigating replication differences, running model and network checks, producing diagnostics, comparing completeness criteria and drafting methods notes. The researcher approved the model, annual rules and threshold. Verification and limitations are recorded in B1.1–B1.9.
 - **B2.1, December 2026.** Codex reviewed steps 02–04c, performed COMID and geometry checks, compared attribution rules, generated the paired diagnostic and drafted the recommendation for review. No production changes.
+- **B2.1b, December 2026.** Codex implemented the approved length rule, rebuilt the spatial key and annual input, checked the graph and observations against the saved baseline and updated the diagnostic.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-24 | Use greatest flowline length for focal HUC8 membership after domain selection. | Replaces point placement for analysis while preserving entire reaches and upstream support. | Six destinations have partial coverage. Geometry flags remain for review. |
 | 2026-12-24 | Gates 8 and 9 passed. Use annual D with three inclusive 10% reach-level ceilings and no additional HUC-wide completeness screen. | The intermediate limit recovers 4,888 ER observations over 5%. Relaxing to 15% adds 1,857 with larger coverage deficits. Selection used coverage and spatial representation independently of the hypotheses. | Clustered losses can still affect watershed fits. Retain the 5% and 15% comparisons. |
 | 2026-12-24 | Gate 7 conditionally passed. Keep the retained graph and document spatial exceptions for B2. | Independent upstream counts agree. Carry physical and process-specific coverage through missing nodes. | Dryad area supplementation and HUC assignment remain provisional. |
 | 2026-12-24 | Gate 6 passed. Use day-weighted D with all-zero years missing. | Keep seasonal zeros in the denominator. Twelve imposed zeros provide no positive rate support. | Retain the node and flag missing support downstream. This decision cannot establish true biological inactivity. |
@@ -227,9 +230,9 @@ Run [01ak routing](../scripts/B1_metabolism_prediction_and_validation/01ak_gate8
 
 ### B1.9 — Final methodology and B1 closure
 
-**Authoritative input.** From the repository root, source [read_b1_metabolism.R](../scripts/B1_metabolism_prediction_and_validation/read_b1_metabolism.R) and call `read_b1_metabolism()`. The sole downstream metabolism file is `data/processed/01an_b1_metabolism.rds`. The default reader returns 319,780 eligible annual observations (163,131 GPP and 156,649 ER), with all 1,894 HUC8s represented for each. The 1,871 and 1,861 HUC8s in the Gate 8 fit diagnostic reflect separate sample size and range requirements. They do not filter this input.
+**Authoritative input.** From the repository root, source [read_b1_metabolism.R](../scripts/B1_metabolism_prediction_and_validation/read_b1_metabolism.R) and call `read_b1_metabolism()`. The sole downstream metabolism file is `data/processed/01an_b1_metabolism.rds`. The default reader returns 319,780 eligible annual observations (163,131 GPP and 156,649 ER), with 1,898 HUC8s represented for each after B2.1b. The historical 1,871 and 1,861 HUC8s in the Gate 8 fit diagnostic reflect separate sample size and range requirements. They do not filter this input.
 
-For spatial work use `read_b1_metabolism(all_nodes = TRUE)`. It returns 327,912 rows keyed by COMID and process, including 163,956 distinct nodes, 162,677 retained edges and 2,737 cross-HUC8 edges. Use one row per COMID for topology. A missing downstream_COMID denotes an exit from the retained graph, potentially a truncated path. HUC codes are text. The eligible flag applies to the focal observation only. Never remove nodes before routing.
+For spatial work use `read_b1_metabolism(all_nodes = TRUE)`. It returns 327,912 rows keyed by COMID and process, including 163,956 distinct nodes, 162,677 retained edges and 2,691 cross-HUC8 edges under length assignment (2,737 under point assignment). Use one row per COMID for topology. A missing downstream_COMID denotes an exit from the retained graph, potentially a truncated path. HUC codes are text. The eligible flag applies to the focal observation only. Never remove nodes before routing.
 
 See [Current Approved Methods](#current-approved-methods) for the nine decisions. The primary columns are `represented_area_km2` and `cumulative_flux_g_o2_d`. The matching aquatic support is `represented_surface_m2`. Local rates are `annual_rate_g_o2_m2_d`.
 
@@ -241,7 +244,7 @@ See [Current Approved Methods](#current-approved-methods) for the nine decisions
 
 ### B2.1 — Spatial matching and watershed attribution
 
-**Review only.** Keep the current flowline assignment provisionally. COMID identifies a reach. Its HUC8 groups the focal observation geographically, while the upstream graph determines contributing area and flux. No reclassification, new exclusion, routing edit or fit was made.
+**Historical point-assignment audit, superseded by B2.1b.** COMID identifies a reach. Its HUC8 groups the focal observation geographically, while the upstream graph determines contributing area and flux. No reclassification, new exclusion, routing edit or fit was made.
 
 **Trace.** Step 02 retains MERIT v07 catchments by an interior point and whole flowlines by intersection with the CONUS mask. Step 03 compares same-COMID Dryad and MERIT catchment centroids (1 km limit), restricts flowlines to retained catchment IDs and applies the inherited 75% HUC coverage and ten-flowline criteria. Coverage uses projected catchment points and clipped unions. Final membership uses separate geographic-coordinate point-on-surface joins for lines and polygons. Step 04a is a single-HUC prototype. Step 04b assigns ecoregions from mean catchment point coordinates. Step 04c takes HUC8 from the flowline and joins local area by COMID. Its 500 m simplified layer is for display. B1 joins D by COMID and process independently of historical monthly coverage fields.
 
@@ -253,9 +256,19 @@ See [Current Approved Methods](#current-approved-methods) for the nine decisions
 - Across all flowlines, 3,442 cross HUC8s. Selecting the largest share of length instead of a point would change 115 assignments (0.070%), including 55 outside the 742. Nine lines have no strict majority. Eight proposed destinations are outside the retained set. Holding the graph and approved observations fixed, 111 GPP and 108 ER labels would change. Within the original 1,894 HUCs the existing 20-area, one-decade fit eligibility diagnostic changes by one HUC per process (1,871 to 1,872 GPP and 1,861 to 1,862 ER). No new eligibility rule was applied.
 - **Separate geometry flag.** Of 163,956 lines, 116 miss their same-COMID step 02 polygon (median separation 61 m, five over 1 km, maximum 3.05 km at 77025887). Dryad polygons confirm all 116 gaps and match MERIT centroids. Only 74037104 also belongs to the 742. Check source geometry before interpreting these as mismatches. No IDs were removed.
 
-[Paired diagnostic](../figures/B2_1_watershed_attribution.png). South Fork Ninnescah 74049775 belongs to 11030015 by both points, 58.5% of length and 77.1% of area. Its 7.10 km in 11030014 illustrates a crossing with a defensible assignment. Conversely 77013975 has just 4.3% of length and 10.9% of area in its assigned 18020161. Both majorities favor 18020111.
+[Paired diagnostic](../figures/B2_1_watershed_attribution.png). South Fork Ninnescah 74049775 belongs to 11030015 by both points, 58.5% of length and 77.1% of area. Its 7.10 km in 11030014 illustrates a crossing with a defensible assignment. Conversely 77013975 has just 4.3% of length and 10.9% of area in its formerly assigned 18020161. Both majorities favor 18020111.
 
-**Recommendation for Chat.** Keep single-HUC grouping for focal reaches and preserve the complete lines. Geographic point placement can select a minor portion of a reach. Review the 51 concordant alternatives and the separate disjoint cases before adopting any replacement. A change in grouping alone leaves continental observations intact. Individual watershed estimates may be sensitive. No new method is approved here.
+**Original recommendation, superseded.** Keep single-HUC grouping for focal reaches and preserve the complete lines. Geographic point placement can select a minor portion of a reach. Review the 51 concordant alternatives and the separate disjoint cases before adopting any replacement. A change in grouping alone leaves continental observations intact. Individual watershed estimates may be sensitive. No new method is approved here.
+
+### B2.1b — Automated spatial attribution
+
+**Rebuild.** Step 03 saves the detailed national WBD layer before screening. This run used the same cached wbd08_20201006 polygons for `03_wbd_huc8.rds` without rerunning selection. Run 04c → 01ah with `--data-only` → 01ak → 01an. The 04c key and B1 reader supply current labels. The 03 point fields and archived Gate 7–8 summaries and figures retain historical grouping. Simplified polygons are for display only.
+
+**Checks.** All 163,956 assignments matched the independent B2.1 length calculation. Summed lengths matched whole lines within one part per million. Of 3,442 multi-HUC lines, 115 changed HUC8 (0.070% of all reaches). Membership changed in 188 HUC8s, with net changes from −3 to +2 reaches. All 1,894 original HUC8s remain. Eight reaches add six partially represented HUC8s without 04b ecoregions. Four of those reaches qualify per process. Across all eligible observations 111 GPP and 108 ER labels changed. The original Gate 8 size and range check now gives 1,872 GPP and 1,862 ER watersheds, up one each. No fits were rerun.
+
+**Connectivity.** Compared with the saved B1 file, every existing column except HUC8 and HUC2 was identical, including COMIDs, downstream IDs, rates, routed totals and eligibility. All 162,677 edges remain. The change in cross-HUC counts reflects relabeling alone. The key retained local areas and headwater status.
+
+**Flags and limits.** In the 04c key, `ambiguous` marks nine winners with ≤50% of length, including zero exact ties. `outside_retained` identifies partial destinations. Avoid interpreting these as fully sampled watersheds. The 734 disagreements with available catchment point labels are distinct from the 116 `disjoint` same-COMID pairs checked against step 02 (five gaps over 1 km). Length attribution does not resolve these gaps or the 66 supplemented areas. No flags trigger exclusion. The [paired diagnostic](../figures/B2_1_watershed_attribution.png) shows 74049775 staying in 11030015 and 77013975 moving to 18020111. Stop for Chat review.
 
 ### Historical Figure 3 — CONUS HUC8 maps and distributions
 

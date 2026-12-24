@@ -5,12 +5,12 @@ net <- readRDS("data/processed/01ah_network_coverage.rds") |> filter(huc8 %in% i
 hucs <- read_sf("data/processed/04c_huc08_boundaries.gpkg") |>
   filter(huc8 %in% ids) |> st_transform(5070)
 path <- Sys.glob("data/processed/merit_data/03_riv*shp")
-sql <- sprintf("SELECT * FROM \"%s\" WHERE huc IN ('17020010','11030015')",
-               tools::file_path_sans_ext(basename(path)))
+sql <- sprintf("SELECT * FROM \"%s\" WHERE comid IN (%s)",
+               tools::file_path_sans_ext(basename(path)), paste(sprintf("'%s'", net$COMID), collapse = ","))
 lines <- read_sf(path, query = sql) |> st_transform(5070) |>
   mutate(COMID = as.numeric(comid)) |>
   inner_join(net, by = "COMID", relationship = "one-to-one")
-stopifnot(nrow(lines) == nrow(net), all(lines$huc == lines$huc8), !anyNA(lines$GPP))
+stopifnot(nrow(lines) == nrow(net), all(lines$huc == lines$point_huc8), !anyNA(lines$GPP))
 site <- st_as_sf(tibble(lon = -97.94961490372732, lat = 37.59531457733393),
                  coords = c("lon", "lat"), crs = 4326) |> st_transform(5070)
 stopifnot(st_within(site, filter(hucs, huc8 == "11030015"), sparse = FALSE)[1,1])

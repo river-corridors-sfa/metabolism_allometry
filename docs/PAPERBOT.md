@@ -18,7 +18,7 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 ### Code review and rewrite workstream
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
-- [current] B1 — Gate 7 network completeness, pending Chat review.
+- [current] B1 — Gate 8 completeness sensitivity, pending Chat review.
 - [next] B2 — Check spatial keys and network routing, including cross-boundary paths.
 - [next] B3 — Review cumulative metabolism and completeness criteria.
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
@@ -28,19 +28,20 @@ Scientific gates: Gate 1 training distributions passed → Gate 2 eligibility co
 
 - Gate 5: Continental prediction plausibility conditionally passed without an upper cap.
 - Gate 6: Annual aggregation passed. Keep partial-year zeros. Set all-zero years to NA separately by process.
-- Gate 7: Network completeness pending Chat review.
+- Gate 7: Network completeness conditionally passed.
 - Gate 8: Completeness sensitivity.
 - Gate 9: Final methodology.
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: B1.7 finalized annual D and traced missing support through the retained network.
+Last work: B1.8 compared three completeness screens using annual D and matched cumulative area and flux.
 
-Next step: Review Gate 7 with Chat, especially area sources and HUC attribution, before completeness sensitivity or allometry.
+Next step: Chat review of Gate 8. No final threshold selected. Gate 9 remains open.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-24 | Gate 7 conditionally passed. Keep the retained graph and document spatial exceptions for B2. | Independent upstream counts agree. Carry physical and process-specific coverage through missing nodes. | Dryad area supplementation and HUC assignment remain provisional. |
 | 2026-12-24 | Gate 6 passed. Use day-weighted D with all-zero years missing. | Keep seasonal zeros in the denominator. Twelve imposed zeros provide no positive rate support. | Retain the node and flag missing support downstream. This decision cannot establish true biological inactivity. |
 | 2026-12-24 | Gate 5 conditionally passed with uncapped D preferred. | Complete predictions and no established physiological ceiling. A daily quantile cannot justify censoring rates for monthly conditions. | Weak spatial transfer, elevated southwestern tails and persistent ER zeros remain limitations. |
 | 2026-12-24 | Prediction completeness passed. D remains preferred. Retain A versus D allometric comparisons as internal robustness checks where practical. | All 175,116 modeled reaches have 12 months for both processes. | Disclose material sensitivities in the manuscript and avoid unnecessary supplementary analyses. |
@@ -176,7 +177,7 @@ Local `data/processed/01ag_gate6_annual.rds` has 350,232 unique COMID–process 
 
 **Final rule:** Use `D_final` in `data/processed/01ah_annual_final.rds`. This preserves every 01ag column and row. Keep zeros in the 365-day mean when any month is positive. Set the annual rate to NA for twelve zero months or any missing prediction, independently by process. A remains a sensitivity reference and D* is diagnostic only. All 175,116 GPP rates and 172,033 ER rates remain available. The original D column retains the all-zero years.
 
-### B1.7 — Network completeness (Chat review pending)
+### B1.7 — Network completeness (conditionally passed)
 
 Run [01ah](../scripts/01ah_gate7.R) from the root. [Summary by network, area and HUC2](../figures/01ah_gate7.csv) · [HUC8 maps](../figures/01ah_gate7_huc8.png) · [Area bands](../figures/01ah_gate7_size.png). Local reach and watershed results are `data/processed/01ah_network_coverage.rds` and `data/processed/01ah_huc8_coverage.rds`.
 
@@ -190,6 +191,26 @@ Run [01ah](../scripts/01ah_gate7.R) from the root. [Summary by network, area and
 - GPP has no missing rates on retained reaches. Of 3,083 all-zero ER reaches, 77 lie outside this network. The other 3,006 affect themselves and 19,460 additional downstream reaches with valid local ER. Of 22,466 affected reaches (13.70%), 1,382 lack ER throughout their retained upstream set. Mean missing ER area is 1.746% over all focal reaches and 12.74% among affected reaches. Both hydrographic and ER gaps occur at 1,391 reaches.
 - Of 1,018 affected HUC8s, 173 have only inherited ER gaps. Mean missing ER area peaks regionally in Upper Mississippi (3.71%) and Missouri (3.64%). HUC8 07020008 has the highest reach mean (28.14%).
 - ER gap incidence rises from 1.76% at 10–<100 km² to all 295 reaches at ≥1 million km². In that largest band mean missing ER area is 3.70% of retained area and mean hydrographic shortfall is 3.49% of full area. Hydrographic shortfall peaks one band lower (7.87%). No new coverage screen, flux accumulation or allometric fit was applied.
+
+### B1.8 — Completeness sensitivity (Chat review pending)
+
+Run [01ak routing](../scripts/01ak_gate8_route.R), [01al sensitivity](../scripts/01al_gate8_sensitivity.R) and [01am figures](../scripts/01am_gate8_figures.R) in order. [Summary](../figures/01al_gate8.csv) · [HUC8 exclusions](../figures/01am_gate8_huc8.png) · [Area bands](../figures/01am_gate8_size.png) · [Preliminary fits](../figures/01am_gate8_fits.png). Local caches in `data/processed` are `01ak_gate8_routed.rds` and `01al_gate8_sensitivity.rds` (including HUC8, HUC2 and size counts).
+
+**Support and screening.** For each process independently, route local catchment area (km²), stream surface proxy (length in km × 1,000 × MERIT width in m), their equivalents with valid annual D, and valid D times surface area (g O₂/day). A missing rate contributes zero represented areas and flux and retains both physical areas and connectivity. Route before screening, including each focal reach. A missing local rate can therefore coexist with a usable cumulative value. No extrapolation to missing areas.
+
+- Hydrographic missingness is the positive shortfall of routed physical catchment area relative to MERIT uparea. Terrestrial and aquatic missingness are one minus the represented fraction of routed physical catchment and stream area respectively. These are separate tests with potentially overlapping failures. Aquatic coverage beyond the retained graph is unknown. All three must independently be ≤5%, ≤10% or ≤15% at the focal reach. These are alternative screens, never HUC-wide cutoffs.
+- Retain Gate 7 Dryad unitarea for the 66 unmatched flowlines. Their areas affect 943 upstream sets before screening. Retain focal flowline HUCs, including the 742 polygon disagreements. B2 should compare representative-point, majority-length and catchment membership without clipping the graph. For example, about 7.1 of 17.1 km of COMID 74049775 lie outside 11030015 using aggregated HUC12 boundaries. Treat geographic results as provisional.
+- Verified conservation of all five totals at retained outlets and agreement with Gate 7 drainage and terrestrial missingness. Independent sums from the step 05 lookup matched at 53 focal reaches per process, including area exceptions, missing ER and the largest upstream set.
+
+**Coverage tradeoffs** (5%, 10%, 15% in order). All 1,894 HUC8s and 18 HUC2s retain observations. HUC8 eligibility counts use ≥20 distinct represented areas spanning ≥1 decade, separately from continental fits.
+
+- GPP retains 162,726 / 163,131 / 163,381 reaches and 1,871 eligible HUC8s throughout. Only hydrography limits coverage. ER retains 151,761 / 156,649 / 158,506 reaches and 1,851 / 1,861 / 1,865 eligible HUC8s. Aquatic missingness alone excludes 2,489 / 1,273 / 908 otherwise eligible ER reaches.
+- Missouri (HUC2 10) has the lowest ER retention at 85.7 / 91.0 / 93.5%. At 100,000–<1 million km² GPP retention is 70.6 / 83.3 / 89.6% and ER is 57.9 / 83.3 / 89.6%. All 295 larger reaches pass throughout. Area bands use fixed MERIT uparea.
+- Relaxing 5% to 10% adds 4,888 ER reaches averaging 4.88% terrestrial and 5.34% aquatic missingness. Moving to 15% adds 1,857 averaging 8.31% and 8.99%. Consider the tradeoff between geographic and size representation and incomplete support independently of exponent direction.
+
+**Descriptive continental fits.** Equal weight per retained reach. Regress log10 cumulative daily flux on log10 represented catchment area, then repeat on full MERIT uparea with identical rows and flux. Fit one straight line and one continuous hinge, profiling observed knots over the middle 80% of log area and refining near the best knot. The independent median-start segmented fit agreed within 0.21 km² for all 12 breaks. Shared upstream reaches preclude treating rows as independent replicates.
+
+- Primary GPP exponents are 1.409 / 1.406 / 1.404 and breaks are 61.30 / 61.49 / 61.54 km². ER exponents are 1.436 / 1.415 / 1.411 and breaks are 62.43 / 63.75 / 63.92 km². Switching to full area reduces overall slopes by at most 0.0061 and shifts breaks by at most 1.34 km². See the summary for both segment slopes. These estimates are preliminary. No threshold or hypothesis conclusion adopted.
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 

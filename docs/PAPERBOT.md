@@ -24,9 +24,9 @@ Next step: Check the draft outline against the working sequence and flag panels 
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
 - [next] B5 — Regenerate figures from verified inputs and review repository hygiene.
 
-Last work: B2.1b passed Chat review. [B2.2 physical attribute audit](#b22--physical-area-and-stream-dimensions) complete.
+Last work: B2.2 passed Chat review. [B2.3 routing audit](#b23--network-routing-integrity) complete.
 
-Next step: Chat review of B2.2 before B2.3.
+Next step: Chat review of B2.3 before B2.4.
 
 Revise existing files in place and use Git history for superseded work. Retain only diagnostics that inform a decision.
 
@@ -42,10 +42,11 @@ B1 is complete. Update this section whenever an approved method changes, record 
 | 4. Evaluation and selection | Retain the original 70/30 split and unchanged test targets. Prefer D, retain A for sensitivity and retire B and C. Random-split skill does not establish spatial transfer. | Conditional pass |
 | 5. Continental prediction | Set D to the maximum of zero and the final ensemble mean. Preserve genuine missing predictions. No upper cap. | Conditional pass |
 | 6. Annualization | Weight by days in a 365-day year. Keep seasonal zeros. Twelve zeros or any missing prediction yield an annual NA independently for each process. | Passed |
-| 7. Routing | Include the focal reach and all retained upstream reaches across HUC boundaries. Preserve physical areas and connectivity through missing nodes. Accumulate represented land, stream surface and flux only where annual D is valid. | Conditional pass |
+| 7. Routing | Count the focal reach and each connected upstream reach once. Follow direct retained MERIT links across HUC boundaries. Stop at domain gaps. Preserve physical areas and connectivity through missing nodes. Accumulate represented land, stream surface and flux only where annual D is valid. | Conditional pass |
 | 8. Completeness | After routing, require ≤10% missingness independently for hydrography, terrestrial metabolism and aquatic metabolism per focal reach and process. No additional HUC-wide filter. Preserve 5% and 15% sensitivity results. | Passed |
 | 9. Downstream analysis | Use annual cumulative flux (g O₂/day) versus represented catchment area (km²). Keep full MERIT upstream area for sensitivity. Use the [B1 reader](#b19--final-methodology-and-b1-closure) and its full graph option for spatial audits. | Passed |
 | B2.1b. Spatial attribution | Keep the step 03 domain. In 04c assign each intact flowline to the detailed WBD HUC8 with the greatest summed intersection length in CONUS Albers (EPSG:5070). Break exact ties by lowest HUC8. Retain and flag ties, no majority, outside destinations and disjoint pairs. Keep COMID joins and cross-boundary routing. | Passed |
+| B2.2. Physical dimensions | Retain MERIT local area (km²) with 66 verified Dryad supplements and all 116 disjoint pairs. Compute surface (m²) as Dryad length (km) × 1,000 × width (m). Treat width as a discharge-related proxy with uncertain accuracy, especially on large rivers. | Passed |
 
 ## Material AI contributions
 
@@ -55,10 +56,12 @@ Maintain this record for publication disclosure when AI assistance materially af
 - **B2.1, December 2026.** Codex reviewed steps 02–04c, performed COMID and geometry checks, compared attribution rules, generated the paired diagnostic and drafted the recommendation for review. No production changes.
 - **B2.1b, December 2026.** Codex implemented the approved length rule, rebuilt the spatial key and annual input, checked the graph and observations against the saved baseline and updated the diagnostic.
 - **B2.2, December 2026.** Codex compared source attributes and geometry, routed flagged contributions, audited extreme surface estimates and drafted the assessment. No production changes.
+- **B2.3, December 2026.** Codex checked raw MERIT pointers and exit paths, verified the saved step 05 pairs, independently summed upstream contributions and compared the historical and current screens.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-24 | B2.2 passed Chat review. Retain physical inputs and existing flags without caps or exclusions. | COMID checks and geometry measurements support the source dimensions. | Width uncertainty propagates to stream surface, aquatic coverage and flux. |
 | 2026-12-24 | B2.1b passed Chat review. Use greatest flowline length for focal HUC8 membership after domain selection. | Replaces point placement for analysis while preserving entire reaches and upstream support. | Six destinations have partial coverage. Geometry flags remain for review. |
 | 2026-12-24 | Gates 8 and 9 passed. Use annual D with three inclusive 10% reach-level ceilings and no additional HUC-wide completeness screen. | The intermediate limit recovers 4,888 ER observations over 5%. Relaxing to 15% adds 1,857 with larger coverage deficits. Selection used coverage and spatial representation independently of the hypotheses. | Clustered losses can still affect watershed fits. Retain the 5% and 15% comparisons. |
 | 2026-12-24 | Gate 7 conditionally passed. Keep the retained graph and document spatial exceptions for B2. | Independent upstream counts agree. Carry physical and process-specific coverage through missing nodes. | Dryad area supplementation and HUC assignment remain provisional. |
@@ -288,7 +291,17 @@ See [Current Approved Methods](#current-approved-methods) for the nine decisions
 
 The combined flags exceed 10% of represented land at 52 GPP and 51 ER eligible downstream reaches outside the group. Peak downstream contributions reach 98.2% of land and 84.9% GPP or 70.1% ER flux. All 182 have valid GPP and 181 have valid ER.
 
-**Extremes and recommendation for Chat.** Local land spans 0.00568–769 km², length 0.061–168.06 km and width 0.126–998.66 m. Median surface is 0.0318 km² and p99.9 is 5.90 km². COMID 74072169 combines 168.06 km and 998.66 m for 167.83 km², consistent with the source dimensions. None of the largest 164 carry either flag. Width assumptions matter particularly for ER. Sixteen surface proxies exceed incremental land area (maximum 3.80×, six disjoint). A rectangular water estimate need not fit the local polygon. Together these 16 contribute at most 0.13% of flux at any eligible focal reach. Keep the verified supplements, flags and dimensions. Retain automatic ID and positive-finite checks, flag surface above local land for QA only and avoid caps or exclusions. No changes applied. Await Chat review before B2.3.
+**Extremes and recommendation for Chat.** Local land spans 0.00568–769 km², length 0.061–168.06 km and width 0.126–998.66 m. Median surface is 0.0318 km² and p99.9 is 5.90 km². COMID 74072169 combines 168.06 km and 998.66 m for 167.83 km², consistent with the source dimensions. None of the largest 164 carry either flag. Width assumptions matter particularly for ER. Sixteen surface proxies exceed incremental land area (maximum 3.80×, six disjoint). A rectangular water estimate need not fit the local polygon. Together these 16 contribute at most 0.13% of flux at any eligible focal reach. Keep the verified supplements, flags and dimensions. Retain automatic ID and positive-finite checks, flag surface above local land for QA only and avoid caps or exclusions. B2.2 passed Chat review with existing inputs unchanged.
+
+### B2.3 — Network routing integrity
+
+**Connections.** All 162,677 step 05 edges on 163,956 reaches match raw MERIT v07 `NextDownID` and reciprocal `up1`–`up4` pointers. Both process tables reproduce the edges. No cycles, self-links, duplicates, branching downstream or unintended connections were found. The 1,279 connected components end at 616 MERIT terminals and 663 exits to omitted reaches. Of 472 isolated nodes, 468 pass for GPP and 464 for ER. Four have an upstream cut. An absent downstream link alone does not reduce a focal reach’s upstream coverage.
+
+**Accumulation.** For each contributing COMID, ordered its saved step 05 destinations by upstream count and checked the full sequence against raw downstream pointers through the last retained node. All 29,292,992 pairs matched, including exactly one self-pair per reach. Direct sums over those pairs reproduced physical land and surface, represented land and surface, and flux for each process (maximum error scaled by max(1, absolute total) below 2 × 10⁻¹⁵). All three missingness metrics and every eligibility decision agreed. The check includes 2,691 cross-HUC8 edges. Of 3,006 missing local ER rates, 1,624 receive positive upstream ER flux and 1,617 of those forward it. GPP has no local gaps.
+
+**Truncation.** Raw MERIT identifies 132 omitted incoming links at 101 receiving reaches. Propagated cuts coincide with all 1,881 hydrographic deficits above rounding noise (10⁻⁶ percentage points). Of these, 825 exceed 10% hydrographic loss. The full screen retains 1,056 GPP and 1,052 ER observations among the affected reaches. Following omitted paths from the 663 exits revealed 259 that re-enter at 25 retained reaches. All 25 fail hydrographic coverage (13.86–99.999% missing). Including these receivers, 1,294 reaches inherit the interruption and 799 pass per process as the missing share declines. No contributions jump omitted links. Hydrography measures missing drainage relative to MERIT. Terrestrial and aquatic coverage assess only the routed domain, so unknown surface and flux outside it remain unquantified.
+
+**Recommendation for Chat.** Keep direct links and the approved screen. No routing correction or new exclusion is warranted. Step 06 is historical. Its filtered polygon sum skips the 66 supplements and reproduces `legacy_hydro`, affecting 943 upstream sets and placing 98 additional reaches above the hydrographic ceiling. Use the corrected 01ah → 01ak → 01an fields for current analyses. Stop before B2.4.
 
 ### Historical Figure 3 — CONUS HUC8 maps and distributions
 

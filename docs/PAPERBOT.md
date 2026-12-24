@@ -27,20 +27,21 @@ Next step: Check the draft outline against the working sequence and flag panels 
 Scientific gates: Gate 1 training distributions passed → Gate 2 eligibility conditionally passed → Gate 3 model modifications passed → Gate 4 predictive performance conditionally passed.
 
 - Gate 5: Continental prediction plausibility.
-- Gate 6: Annual aggregation and temporal completeness.
+- Gate 6: Annual aggregation and zero-rate sensitivity. Compare day-weighted annual means under A, D and D excluding zeros (diagnostic only). Evaluate annual correction magnitude, zero persistence, watershed-size dependence and geographic patterns.
 - Gate 7: Network completeness.
 - Gate 8: Completeness sensitivity.
 - Gate 9: Final methodology.
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: Generated monthly A and D predictions and compared correction patterns in B1.5.
+Last work: Compared the upper tails of daily estimates, published OG and D in B1.5a. Prediction completeness passed. Gate 5 remains open.
 
 Next step: Return Gate 5 to Chat for review. Hold annual aggregation, network accumulation and allometry.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-24 | Prediction completeness passed. D remains preferred. Retain A versus D allometric comparisons as internal robustness checks where practical. | All 175,116 modeled reaches have 12 months for both processes. | Disclose material sensitivities in the manuscript and avoid unnecessary supplementary analyses. |
 | 2026-12-24 | Gate 4 conditionally passed. Prefer D and retain A for sensitivity where computationally practical. Retire B and C. | D preserves the training population and imposes nonnegative rates with less pooled bias than C. | Weak spatial transferability remains a manuscript limitation. ER bias increases relative to A. |
 | 2026-12-23 | Reject B (positive-only training). | In commit `83f231e`, B raised RMSE vs A from 1.945 to 2.038 for GPP and 2.615 to 3.293 for ER. Bias was positive in all six area bands for both processes. | Retain as historical evidence only. |
 | 2026-12-23 | Test D = max(0, A prediction). | Enforce nonnegative output while retaining the full training population. | The constraint shifts predictions upward. An imposed zero does not establish biological inactivity. |
@@ -147,6 +148,18 @@ Run 01ad with the B1.4 environment and off build, then `Rscript scripts/01ae_gat
 - D lifts the minima from −3.67 and −18.95 to zero. GPP/ER medians (2.50/3.75), 99th percentiles (27.07/26.70) and maxima (63.37/77.16) are unchanged. GPP exceeds 30 in 13,405 cases (0.64%). No optional upper cap was applied.
 
 **Recommendation for Chat:** Conditional advance only. GPP changes are small overall but size-dependent. ER corrections are locally substantial and persistent. Interpret D as constrained predictions. A zero cannot establish inactivity, and complete predictions cannot establish spatial skill. Retain A sensitivity for size and regional effects, especially ER. Review the upper tails separately from the floor. No annual rates, network sums or allometric fits were generated.
+
+### B1.5a — Upper-tail plausibility (open for Chat review)
+
+Run [01af](../scripts/01af_gate5_upper_tail.R) after B1.5 for the [summary](../figures/01af_gate5_upper_tail.csv) and [figure](../figures/01af_gate5_upper_tail.png). The script uses saved D and published mean-flow OG, matched one-to-one on all 2,101,392 COMID-months per process. It prints paired crossings by month and area and regional extremes. No retraining or upper cap.
+
+Use all 490,358 daily source estimates before splitting, with ER sign reversed. Their 99th percentiles are 23.075 GPP and 23.301 ER in g O₂ m⁻² d⁻¹. Monthly predictions describe rates under monthly conditions. The daily thresholds are descriptive benchmarks, not physiological limits. D and A coincide above zero, so the OG–D upper-tail contrast isolates omission of uparea under the verified replication.
+
+- GPP exceedance increased from 0.184% to 2.048% (41,424 newly above, 2,246 no longer above). ER rose from 0.375% to 1.798% (31,146 newly above, 1,253 no longer above). The 99.9th percentile rose from 27.65 to 42.58 for GPP and 29.73 to 40.35 for ER. Daily equivalents were 49.40 and 38.95.
+- The largest net count increases occurred at 100–<1,000 km² (+21,808 GPP and +14,094 ER). The largest frequency increases occurred at 1,000–<10,000 km² (+3.97 and +3.59 percentage points). At 100,000–<1 million km² frequencies fell by 3.74 and 1.66 points.
+- Net increases peaked in June for GPP (+5.09 points) and July for ER (+3.33). Among 100 km cells with ≥100 reaches, the largest increases for both occurred near 115.34°W, 34.50°N in southeastern California (+28.1 and +26.4 points). Nearby Arizona cells also showed large increases.
+
+**Recommendation:** Keep D uncapped pending targeted review of low-flow conditions and predictor support in southwestern hotspots. The shift extends beyond isolated maxima and merits investigation given weak spatial transfer. Neither the daily percentiles nor the lower OG extremes establish a defensible ceiling. Gate 5 remains open.
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 

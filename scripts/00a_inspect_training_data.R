@@ -1,14 +1,11 @@
 # B1.1 | Inspect Maavara responses before any eligibility rule or train/test split.
 # Run from the repository root with Rscript scripts/00a_inspect_training_data.R
-library(tidyverse)
-library(patchwork)
+source("scripts/00_setup.R")
 
 # Read only the two daily rates. Keep every row, including unusual signs.
-training <- read_csv(
-  "data/raw/dryad_data/appling_data_06202024.csv",
+training <- read_csv("data/raw/dryad_data/appling_data_06202024.csv",
   col_select = c(GPP, ER),
-  col_types = cols(GPP = col_double(), ER = col_double())
-)
+  col_types = cols(GPP = col_double(), ER = col_double()))
 
 # Match 01a: negate ER so oxygen consumption is positive. abs() would hide reversals.
 rates <- training |>

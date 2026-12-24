@@ -16,7 +16,7 @@ pacman::p_load(tidyverse, janitor, # keep it tidy
                here,
                nhdplusTools, # USGS data
                rnaturalearth, # map spatial features
-               cowplot, # combine plots
+               cowplot, patchwork, # combine plots
                tictoc) # time things
 
 

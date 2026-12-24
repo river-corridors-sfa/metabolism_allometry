@@ -1,5 +1,5 @@
 # PaperBot state
-Core: v0.1 | Updated: 2026-12-23 | Repository/branch: river-corridors-sfa/metabolism_allometry/main
+Core: v0.1 | Updated: 2026-12-24 | Repository/branch: river-corridors-sfa/metabolism_allometry/main
 
 ## Roadmap
 Research question(s): Does river metabolism show consistent organization across stream sizes, and does that organization differ between gross primary production (GPP) and ecosystem respiration (ER)?
@@ -18,25 +18,30 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 ### Code review and rewrite workstream
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
-- [current] B1 — Gate 4 predictive performance. Gate 3 passed and the replication branch is closed.
+- [current] B1 — Gate 5 continental prediction plausibility, pending Chat review.
 - [next] B2 — Check spatial keys and network routing, including cross-boundary paths.
 - [next] B3 — Review cumulative metabolism and completeness criteria.
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
 - [next] B5 — Regenerate figures from verified inputs and review repository hygiene.
 
-B1 sequence: scientific foundations → model comparison → network coverage → completeness sensitivity → final model selection.
+Scientific gates: Gate 1 training distributions passed → Gate 2 eligibility conditionally passed → Gate 3 model modifications passed → Gate 4 predictive performance conditionally passed.
 
-Scientific gates: characterize training distributions (Gate 1 passed) → justify eligibility (Gate 2 conditionally passed, A/B/C initially advanced) → justify model modifications (Gate 3 passed) → validate predictive performance on common, unmodified held-out observations (Gate 4 current) → establish prediction plausibility. Only scientifically defensible models advance to network coverage and analytical feasibility tests.
+- Gate 5: Continental prediction plausibility.
+- Gate 6: Annual aggregation and temporal completeness.
+- Gate 7: Network completeness.
+- Gate 8: Completeness sensitivity.
+- Gate 9: Final methodology.
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: Rejected B and compared OG, A, C and D on Maavara’s original random split. D sets negative A predictions to zero after ensemble averaging.
+Last work: Generated monthly A and D predictions and compared correction patterns in B1.5.
 
-Next step: Review D’s increase in bias, especially for ER, against C and unconstrained A with Chat. No replacement candidate has been selected. Stop before Gate 5 or continental prediction.
+Next step: Return Gate 5 to Chat for review. Hold annual aggregation, network accumulation and allometry.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-24 | Gate 4 conditionally passed. Prefer D and retain A for sensitivity where computationally practical. Retire B and C. | D preserves the training population and imposes nonnegative rates with less pooled bias than C. | Weak spatial transferability remains a manuscript limitation. ER bias increases relative to A. |
 | 2026-12-23 | Reject B (positive-only training). | In commit `83f231e`, B raised RMSE vs A from 1.945 to 2.038 for GPP and 2.615 to 3.293 for ER. Bias was positive in all six area bands for both processes. | Retain as historical evidence only. |
 | 2026-12-23 | Test D = max(0, A prediction). | Enforce nonnegative output while retaining the full training population. | The constraint shifts predictions upward. An imposed zero does not establish biological inactivity. |
 | 2026-12-23 | Use Maavara’s original random split for Gate 4. | Compare changes to the published framework on the same daily observations. | All 355 sites occur in both partitions. This does not establish spatial transferability. |
@@ -45,7 +50,7 @@ Next step: Review D’s increase in bias, especially for ER, against C and uncon
 | Undated | Revised eligibility implemented separately in script 50. | Step 01a checks finiteness and negates ER without filtering by sign. Script 50 then keeps only positive responses before splitting, meaning raw ER < 0 and GPP > 0. | Step 01b reads the step 17 directory. Verify which runs supplied saved results before treating script 50 as primary. |
 | Undated | Keep current completeness filters provisional. | Step 07 screens upstream area and metabolism separately. | Compare ER coverage gains against changes in retained watersheds, stream sizes and slopes for both processes before relaxing thresholds. |
 | 2026-12-23 | Target the Python audit at our modifications. Manually rewrite R with Codex chunk by chunk. | Trust Maavara’s published framework unless specific concerns arise. Build confidence in our own methodological choices. | Trace changes and verify each chunk. |
-| 2026-12-23 | Negative predictions are invalid for final analysis. | Prediction validity and training eligibility are separate questions. | Whether to retain negative training responses remains open. |
+| 2026-12-23 | Negative predictions are invalid for final analysis. | Prediction validity and training eligibility are separate questions. | D retains negative training responses. |
 | 2026-12-23 | Treat 10% upstream missingness as a provisional ceiling for each metric. | Current H2 inputs require strictly less than 10% each. | Test coverage and selection sensitivity before adoption. |
 | 2026-12-23 | Select models independently of support for H1 or H2. | Avoid choosing models for their hypothesis outcomes. | Define comparison criteria before selection. |
 
@@ -56,7 +61,7 @@ Paths are relative to the repository root. Local processed data may be absent fr
 |---|---|---|
 | B1.1 training data | `data/raw/dryad_data/appling_data_06202024.csv`, adjacent `README.md` and Maavara notebooks | All 490,358 rows before splitting. GPP and −ER in g O₂ m⁻² d⁻¹. Negative counts 50,461 (10.29%) and 43,010 (8.77%) respectively, no exact zeros. |
 | Migration record | [no_uparea_migration.md](paperbot/no_uparea_migration.md) | Dependencies, baseline provenance gaps and checks. Its implementation status is historical. |
-| Refits and assembly | `scripts/01a_refit_maavara_with_without_uparea.py`, `data/processed/17_maavara_refits/run_manifest.json`, `scripts/01b_assemble_metabolism.R` | Trace monthly COMID predictions from `without_uparea` into assembly. |
+| Refits and assembly | `scripts/01a_refit_maavara_with_without_uparea.py`, `data/processed/17_maavara_refits/run_manifest.json`, `scripts/01b_assemble_metabolism.R` | Historical only. The old assembly reads legacy refits. |
 | Training diagnostics | [00a](../scripts/00a_inspect_training_data.R) and [figure](../figures/00a_training_distributions.png), [00b](../scripts/00b_inspect_negative_training_rates.R) | B1.2 results below. No eligibility rule adopted. |
 | Eligibility comparison | `scripts/50_positive_only_maavara.py`, `data/processed/50_positive_only_no_uparea/training_counts.csv` | Of 490,358 rows per process, retained 447,348 ER and 439,897 GPP. |
 | Spatial and routing checks | `scripts/04c_build_huc08_index.R`, `scripts/05_build_routing_network.R`, `scripts/06_routing_network_checks.rmd` | Audit COMID–HUC alignment and upstream connectivity. |
@@ -79,7 +84,7 @@ Read `data/raw/dryad_data/random_forest_CONUS_GPP.ipynb` and `random_forest_CONU
 | B — Keep positives to test the cost of enforcing positive targets | 439,897 / 307,888 | 447,348 / 313,012 |
 | C — Retain uncertain negatives at zero to test partial retention, exclude other negatives | 479,832 / 335,823 | 464,762 / 325,218 |
 
-**C is experimental.** [Appling et al., Preparation of model outputs](https://www.nature.com/articles/sdata2018292) report posterior medians and central 95% credible intervals. The Dryad README and notebook comments support this interpretation, though individual rows have not been traced back to the release. For ER use `−ER` and bounds `[−ER.upper, −ER.lower]`. The notebook negates both endpoints without swapping labels and its commented ER alternatives assign to GPP. Neither affects the active point estimates. For negative training targets only, recode to zero if lower ≤ 0 ≤ upper (27,935 GPP and 12,206 ER), otherwise exclude (7,427 and 18,032). Interval overlap does not establish a true zero. Recoding adds a point mass and changes the target.
+**C was experimental and is now retired.** [Appling et al., Preparation of model outputs](https://www.nature.com/articles/sdata2018292) report posterior medians and central 95% credible intervals. The Dryad README and notebook comments support this interpretation, though individual rows have not been traced back to the release. For ER use `−ER` and bounds `[−ER.upper, −ER.lower]`. The notebook negates both endpoints without swapping labels and its commented ER alternatives assign to GPP. Neither affects the active point estimates. For negative training targets only, recode to zero if lower ≤ 0 ≤ upper (27,935 GPP and 12,206 ER), otherwise exclude (7,427 and 18,032). Interval overlap does not establish a true zero. Recoding adds a point mass and changes the target.
 
 **Audit and comparison design**
 
@@ -99,7 +104,7 @@ Run `.venv-maavara/bin/python scripts/01aa_check_maavara_replication.py` from th
 
 ### B1.3b — Resolved, branch closed
 
-All 4,202,784 published predictions (175,116 reaches × 12 months × 2 processes) matched within 1.5 × 10⁻¹³. On the original complete pairs, GPP/ER RMSE fell to 4.67/6.23 × 10⁻¹⁵. Largest-river GPP bias fell from −14.05% in July and −11.67% in August to effectively zero. No residual replication discrepancy warrants an allometric sensitivity test. Existing six-feature outputs have not been regenerated or verified under the corrected build.
+All 4,202,784 published predictions (175,116 reaches × 12 months × 2 processes) matched within 1.5 × 10⁻¹³. On the original complete pairs, GPP/ER RMSE fell to 4.67/6.23 × 10⁻¹⁵. Largest-river GPP bias fell from −14.05% in July and −11.67% in August to effectively zero. No residual replication discrepancy warrants an allometric sensitivity test. Legacy step 17 six-feature outputs predate this correction. Use B1.5 for current predictions.
 
 Run `bash scripts/01ab_replay_macos.sh` from the root on Apple Silicon with the pinned environment. It builds isolated copies of scikit-learn 1.4.2 and runs `scripts/01ab_replication_probe.py` without saving models or predictions. The replay uses batches of 50 trees with one continuous seed stream (500 trees total).
 
@@ -108,7 +113,7 @@ Run `bash scripts/01ab_replay_macos.sh` from the root on Apple Silicon with the 
 - Summer: 148 reaches draining 1–<1.5 million km² accounted for 97% of the largest class’s net July GPP deficit and 77% in August. Only three source sites cover ≥1 million km². Sparse support may amplify sensitivity, but the compiler comparison isolates the cause of the prediction difference.
 - Gate 3 passed. Use the verified non-contracted criterion build for all candidates. For future Maavara scaling use day 45 for February and native missing-value routing. Check the seven-feature reference before regenerating six-feature products separately. Preserve prior runs for provenance.
 
-### B1.4 — Maavara-aligned Gate 4 (selection pending)
+### B1.4 — Maavara-aligned Gate 4 (conditionally passed)
 
 - [Script](../scripts/01ac_gate4.py) · [Test metrics and area-band bias](../figures/01ac_gate4_performance.csv) · [Comparison](../figures/01ac_gate4.png). On Apple Silicon run `bash scripts/01ab_replay_macos.sh --build-only`, then set `PYTHONPATH` to the printed off directory for `.venv-maavara/bin/python -B scripts/01ac_gate4.py`. Plotting uses matplotlib 3.8.3.
 - Preserve CSV order and split once (seed 24, 343,250 training rows). Score all four treatments on the same 147,108 unchanged test observations per process, including negatives. OG includes upstream area. A and C omit it. D uses A’s fitted forest without retraining. As in B1.3b, batches preserve 500 tree seeds and omit unused OOB scoring.
@@ -128,6 +133,20 @@ Commit `6f7c734` preserves the previous 01ac and 01ad code, tables and figures. 
 | ER monthly | 0.163 | 0.192 | 0.144 | 0.175 |
 
 Paired monthly means (20,578 site-year-months) reduced absolute errors but left weak GPP transfer. Removing area raised equal-site GPP RMSE 6.7% daily and 7.3% monthly, and lowered ER RMSE 1.5% and 1.7%. Monthly GPP bias at 10⁴–<10⁵ km² was −0.27 for OG and −2.07 for A. At 10⁵–<10⁶ km² it was +0.52 and −3.86 (10 sites). Only three sites represented ≥10⁶ km².
+
+### B1.5 — Gate 5 continental prediction plausibility (Chat review pending)
+
+[Prediction script](../scripts/01ad_gate5.py) · [Diagnostics](../scripts/01ae_gate5.R) · [Summary](../figures/01ae_gate5.csv) · [Spatial patterns](../figures/01ae_gate5_map.png) · [Month and upstream area](../figures/01ae_gate5_season.png)
+
+Run 01ad with the B1.4 environment and off build, then `Rscript scripts/01ae_gate5.R`. The run recompiled the cached criterion with contraction off and recovered both Gate 4 A test Pearson r² values to eight decimals. Same split, six features and forest batches as Gate 4, February day 45 and native routing as verified in B1.3b. Local `data/processed/01ad_gate5/{GPP,ER}.csv` files store COMID, month, missing_input, A and D. Existing files are reused. Move them aside before changing inputs or settings.
+
+- Each process has 175,116 distinct reaches in each of 12 mean-flow months, 2,101,392 unique reach-months. Five reaches have incomplete predictors every month. Native routing yielded predictions for all five. Neither process has missing outputs in any month. D preserves missing values and equals max(0, A) throughout. A had no exact zeros. Rates are GPP and sign-reversed ER in g O₂ m⁻² d⁻¹. Comparisons weight reach-months equally.
+- GPP changed in 8,720 cases (0.415%, 5,014 reaches). Mean increase was 0.286 among changes and 0.00119 overall. Frequency ranged from 0.119% in October to 1.16% in January. It rose from 0.148% at 10–<100 km² to 5.43% at ≥1 million km² (298 reaches, January 13.1%).
+- ER changed in 151,548 cases (7.21%, 30,434 reaches), including all 12 months for 3,083 reaches. Mean increase was 1.839 among changes and 0.133 overall (+2.31% relative to A). Frequency ranged from 3.83% in September to 11.0% in February. It peaked at 10,000–<100,000 km² (8.86%, February 16.2%) and fell to 1.73% at ≥1 million km².
+- Among 100 km grid cells with ≥100 reaches, the highest GPP frequency was 4.10% in western Colorado. ER reached 38.2% in northern Kansas (242 reaches, mean increase 1.33 across all reach-months). Elevated ER corrections also occur in the southern Appalachians and Southwest.
+- D lifts the minima from −3.67 and −18.95 to zero. GPP/ER medians (2.50/3.75), 99th percentiles (27.07/26.70) and maxima (63.37/77.16) are unchanged. GPP exceeds 30 in 13,405 cases (0.64%). No optional upper cap was applied.
+
+**Recommendation for Chat:** Conditional advance only. GPP changes are small overall but size-dependent. ER corrections are locally substantial and persistent. Interpret D as constrained predictions. A zero cannot establish inactivity, and complete predictions cannot establish spatial skill. Retain A sensitivity for size and regional effects, especially ER. Review the upper tails separately from the floor. No annual rates, network sums or allometric fits were generated.
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 

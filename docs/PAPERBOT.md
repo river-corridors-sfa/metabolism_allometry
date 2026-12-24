@@ -19,14 +19,14 @@ Next step: Check the draft outline against the working sequence and flag panels 
 ### Code review and rewrite workstream
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
 - [done] B1 — Gates 8 and 9 passed. Annual Model D and the 10% screen are approved.
-- [current] B2 — Reconcile MERIT and WBD attribution, area provenance and cross-boundary routing. See B1.9.
+- [current] B2 — Attribution, dimensions and network integrity passed. Peter to review the [consolidated workflow](#b24--spatial-workflow-consolidation) before closure.
 - [next] B3 — Review cumulative metabolism and completeness criteria.
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
 - [next] B5 — Regenerate figures from verified inputs and review repository hygiene.
 
-Last work: B2.2 passed Chat review. [B2.3 routing audit](#b23--network-routing-integrity) complete.
+Last work: B2.3 passed Chat review. Consolidated steps 02–06 for manual review.
 
-Next step: Chat review of B2.3 before B2.4.
+Next step: Review B2.4 with Peter and Chat. Keep B2 open until approved. B3 starts from the annual reader.
 
 Revise existing files in place and use Git history for superseded work. Retain only diagnostics that inform a decision.
 
@@ -42,11 +42,12 @@ B1 is complete. Update this section whenever an approved method changes, record 
 | 4. Evaluation and selection | Retain the original 70/30 split and unchanged test targets. Prefer D, retain A for sensitivity and retire B and C. Random-split skill does not establish spatial transfer. | Conditional pass |
 | 5. Continental prediction | Set D to the maximum of zero and the final ensemble mean. Preserve genuine missing predictions. No upper cap. | Conditional pass |
 | 6. Annualization | Weight by days in a 365-day year. Keep seasonal zeros. Twelve zeros or any missing prediction yield an annual NA independently for each process. | Passed |
-| 7. Routing | Count the focal reach and each connected upstream reach once. Follow direct retained MERIT links across HUC boundaries. Stop at domain gaps. Preserve physical areas and connectivity through missing nodes. Accumulate represented land, stream surface and flux only where annual D is valid. | Conditional pass |
+| 7. Routing | Count the focal reach and each connected upstream reach once. Follow direct retained MERIT links across HUC boundaries. Stop at domain gaps. Preserve physical areas and connectivity through missing nodes. Accumulate represented land, stream surface and flux only where annual D is valid. | B1 conditional, B2.3 passed |
 | 8. Completeness | After routing, require ≤10% missingness independently for hydrography, terrestrial metabolism and aquatic metabolism per focal reach and process. No additional HUC-wide filter. Preserve 5% and 15% sensitivity results. | Passed |
 | 9. Downstream analysis | Use annual cumulative flux (g O₂/day) versus represented catchment area (km²). Keep full MERIT upstream area for sensitivity. Use the [B1 reader](#b19--final-methodology-and-b1-closure) and its full graph option for spatial audits. | Passed |
 | B2.1b. Spatial attribution | Keep the step 03 domain. In 04c assign each intact flowline to the detailed WBD HUC8 with the greatest summed intersection length in CONUS Albers (EPSG:5070). Break exact ties by lowest HUC8. Retain and flag ties, no majority, outside destinations and disjoint pairs. Keep COMID joins and cross-boundary routing. | Passed |
 | B2.2. Physical dimensions | Retain MERIT local area (km²) with 66 verified Dryad supplements and all 116 disjoint pairs. Compute surface (m²) as Dryad length (km) × 1,000 × width (m). Treat width as a discharge-related proxy with uncertain accuracy, especially on large rivers. | Passed |
+| B2.3. Network integrity | Use direct MERIT NextDownID edges within the selected domain. Measure truncated upstream drainage against MERIT uparea. A missing downstream edge alone does not disqualify a reach. Apply all three screens after routing. | Passed |
 
 ## Material AI contributions
 
@@ -57,10 +58,12 @@ Maintain this record for publication disclosure when AI assistance materially af
 - **B2.1b, December 2026.** Codex implemented the approved length rule, rebuilt the spatial key and annual input, checked the graph and observations against the saved baseline and updated the diagnostic.
 - **B2.2, December 2026.** Codex compared source attributes and geometry, routed flagged contributions, audited extreme surface estimates and drafted the assessment. No production changes.
 - **B2.3, December 2026.** Codex checked raw MERIT pointers and exit paths, verified the saved step 05 pairs, independently summed upstream contributions and compared the historical and current screens.
+- **B2.4, December 2026.** Codex simplified the production R sequence, removed legacy reports and the single-HUC prototype, and compared rebuilt products with the approved snapshot.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-24 | B2.3 passed Chat review. Retain direct routing and the existing completeness screens. | All edges and upstream pairs verified. No bridging or additional exclusions. | Missing surface and flux beyond a domain cut remain unknown. |
 | 2026-12-24 | B2.2 passed Chat review. Retain physical inputs and existing flags without caps or exclusions. | COMID checks and geometry measurements support the source dimensions. | Width uncertainty propagates to stream surface, aquatic coverage and flux. |
 | 2026-12-24 | B2.1b passed Chat review. Use greatest flowline length for focal HUC8 membership after domain selection. | Replaces point placement for analysis while preserving entire reaches and upstream support. | Six destinations have partial coverage. Geometry flags remain for review. |
 | 2026-12-24 | Gates 8 and 9 passed. Use annual D with three inclusive 10% reach-level ceilings and no additional HUC-wide completeness screen. | The intermediate limit recovers 4,888 ER observations over 5%. Relaxing to 15% adds 1,857 with larger coverage deficits. Selection used coverage and spatial representation independently of the hypotheses. | Clustered losses can still affect watershed fits. Retain the 5% and 15% comparisons. |
@@ -88,7 +91,10 @@ Paths are relative to the repository root. Local processed data may be absent fr
 | Refits and assembly | `scripts/B1_metabolism_prediction_and_validation/01a_refit_maavara_with_without_uparea.py`, `data/processed/17_maavara_refits/run_manifest.json`, `scripts/01b_assemble_metabolism.R` | Historical only. The old assembly reads legacy refits. |
 | Training diagnostics | [00a](../scripts/B1_metabolism_prediction_and_validation/00a_inspect_training_data.R) and [figure](../figures/B1_metabolism_prediction_and_validation/00a_training_distributions.png), [00b](../scripts/B1_metabolism_prediction_and_validation/00b_inspect_negative_training_rates.R) | B1.2 describes the original population retained for D. |
 | Eligibility comparison | `scripts/50_positive_only_maavara.py`, `data/processed/50_positive_only_no_uparea/training_counts.csv` | Of 490,358 rows per process, retained 447,348 ER and 439,897 GPP. |
-| Spatial and routing checks | `scripts/04c_build_huc08_index.R`, `scripts/05_build_routing_network.R`, `scripts/06_routing_network_checks.rmd` | Audit COMID–HUC alignment and upstream connectivity. |
+| B2 spatial inputs | `data/raw/merit_data/`, Dryad CONUS polygons and `scaling_dataset_Qmonth_06082024.csv` in `data/raw/dryad_data/` | Source geometry, pointers and dimensions. See [B2.4](#b24--spatial-workflow-consolidation) for cached inputs and run order. |
+| Spatial key and maps | `data/processed/04c_no_uparea_comid_huc08_key.rds`, `04c_huc08_boundaries.gpkg`, `04c_no_uparea_huc08_summary.csv` in the same directory | One row per COMID in the key. Simplified boundaries for display. Step 03 coverage is a domain diagnostic only. |
+| Directed network | `data/processed/merit_data/05_edges_downstream.rds` | Direct edges. Use the full annual reader for the node universe, including isolated reaches. |
+| B3 annual observations | [read_b1_metabolism.R](../scripts/B1_metabolism_prediction_and_validation/read_b1_metabolism.R) → `data/processed/01an_b1_metabolism.rds` | Authoritative annual COMID × process input. See [B1.9](#b19--final-methodology-and-b1-closure) for units and fields. |
 | Historical monthly observations | `scripts/07_calculate_huc8_allometric_scaling.Rmd`, `data/processed/07_no_uparea_huc08_allometry_input.rds` | Check exclusions against `data/processed/07_no_uparea_screen_attrition.csv`. |
 | Fit diagnostics | `scripts/08_huc8_fit_stability.R`, `scripts/261217_score_breakpoints.R` | Starting points for B4. |
 
@@ -242,7 +248,7 @@ See [Current Approved Methods](#current-approved-methods) for the nine decisions
 
 **Build and checks.** Run `Rscript scripts/B1_metabolism_prediction_and_validation/01an_finalize_b1.R` with saved 01ad monthly A/D, 01ah annual and network data, 01ak routed totals and the 01al report. Rebuild upstream products in order 01ad → 01ag → 01ah → 01ak → 01al when sources change. The finalizer checks monthly clipping and annual weights for every COMID, local dimensions against Dryad, spatial keys against 04c, all five balances at every node, the three percentages and Gate 8 retention. The file stores input checksums in `source_md5`. These identify the verified snapshot. The original model build and training provenance are documented in B1.3b–B1.5.
 
-**Retired paths.** Standalone step 17 refits, positive-only script 50 and monthly 01b → 03 → 07 products are historical. Keep 01a helpers imported by 01ad. The retained 03 spatial layers, 04c spatial key and 05 edges remain dependencies. Rebuilding legacy 03/04c still requires monthly artifacts. Their old coverage columns do not enter annual D. Preserve existing monthly readers and outputs for reproduction, including step 12 and 261222_h2. Migrate their month-specific counts, labels and strict two-metric screens before producing annual manuscript results. The Figure 3 and H2 sections below document historical analyses.
+**Retired paths.** Standalone step 17 refits, positive-only script 50 and monthly 01b → 03 → 07 products are historical. Keep 01a helpers imported by 01ad. The retained 03 spatial layers, 04c spatial key and 05 edges remain dependencies. Steps 03 and 04c no longer read or publish legacy monthly fields. Use Git history for the corresponding monthly builds. Preserve existing monthly readers and outputs for reproduction, including step 12 and 261222_h2. Migrate their month-specific counts, labels and strict two-metric screens before producing annual manuscript results. The Figure 3 and H2 sections below document historical analyses.
 
 **Limitations and B2 handoff.** Preserve A, full-area and 5%/15% comparisons for robustness, with D* diagnostic only. Report material sensitivity, weak spatial transfer, elevated southwestern tails, persistent ER zeros, geographic selection and upstream dependence. Continental robustness cannot establish within-HUC robustness. Start B2 by joining the 03 catchment and flowline records to the full input by COMID. Audit the 742 conflicting HUC assignments, 66 Dryad supplements flagged by `supplemented` and 943 affected upstream sets. Reconcile MERIT–WBD crossings using unsimplified boundaries and compare point, majority-length and catchment assignments, starting with COMID 74049775. Check missing links and exits against source MERIT. Preserve the original graph and distinguish assignment changes from routing changes.
 
@@ -301,7 +307,24 @@ The combined flags exceed 10% of represented land at 52 GPP and 51 ER eligible d
 
 **Truncation.** Raw MERIT identifies 132 omitted incoming links at 101 receiving reaches. Propagated cuts coincide with all 1,881 hydrographic deficits above rounding noise (10⁻⁶ percentage points). Of these, 825 exceed 10% hydrographic loss. The full screen retains 1,056 GPP and 1,052 ER observations among the affected reaches. Following omitted paths from the 663 exits revealed 259 that re-enter at 25 retained reaches. All 25 fail hydrographic coverage (13.86–99.999% missing). Including these receivers, 1,294 reaches inherit the interruption and 799 pass per process as the missing share declines. No contributions jump omitted links. Hydrography measures missing drainage relative to MERIT. Terrestrial and aquatic coverage assess only the routed domain, so unknown surface and flux outside it remain unquantified.
 
-**Recommendation for Chat.** Keep direct links and the approved screen. No routing correction or new exclusion is warranted. Step 06 is historical. Its filtered polygon sum skips the 66 supplements and reproduces `legacy_hydro`, affecting 943 upstream sets and placing 98 additional reaches above the hydrographic ceiling. Use the corrected 01ah → 01ak → 01an fields for current analyses. Stop before B2.4.
+**Passed following Chat review.** Keep direct links and the approved screen. No routing correction or new exclusion is warranted. The former step 06 notebook is historical. Its filtered polygon sum skips the 66 supplements and reproduces `legacy_hydro`, affecting 943 upstream sets and placing 98 additional reaches above the hydrographic ceiling. Use the corrected 01ah → 01ak → 01an fields for current analyses.
+
+### B2.4 — Spatial workflow consolidation
+
+From the repository root run each script with `Rscript` in this order. The numbering preserves references to the original steps.
+
+1. [02](../scripts/02_crop_merit_to_conus.R) selects whole MERIT features using the Natural Earth mask.
+2. [03](../scripts/03_filter_HUC8s.R) reproduces the 1 km centroid comparison and original 75% coverage and ten-flowline domain. Geographic point labels are retained for selection and audit. These screens are never reapplied to the new HUC assignments.
+3. [04b](../scripts/04b_assign_ecoregions.R) checks the original domain’s Level I ecoregions. The six partial destinations remain unclassified.
+4. [04c](../scripts/04c_build_huc08_index.R) assigns the greatest length in detailed WBD polygons, checks same-ID geometry and writes the key, map layer and geographic summary.
+5. [05](../scripts/05_build_routing_network.R) verifies direct pointers against raw MERIT and writes the graph edges. Only legacy pair-based work requires `--lookup`.
+6. [06](../scripts/06_routing_network_checks.R) runs B1 01ah in data-only mode, 01ak and 01an. This uses the saved 01ag annual estimates, 01ad monthly files for verification and 01al Gate 8 CSV for the retention check. It leaves historical reports intact. No refitting.
+
+**Snapshot dependencies.** Preserve `03_wbd_huc8.rds`, `03_no_uparea_huc_spatial_coverage.rds` and `04b_huc08_l1_ecoregion_lookup.csv` in `data/processed/`. Missing files trigger source retrieval or calculation. Use 03 `--rebuild-coverage` for changed spatial inputs and 04b `--refresh` for a changed domain. Fresh external data may differ from the approved snapshot. The retired 04a prototype, old notebooks and HTML outputs remain in Git history.
+
+**Reproduction check.** Ran all six scripts in a separate build directory using the reviewed WBD, coverage and ecoregion snapshots. Steps 02 and 03 reproduced the four geometry files byte for byte and all attribute columns exactly. All retained key and summary columns and the simplified map layer matched. Removed four monthly key counts and two monthly summary counts. The 162,677 edges and routed totals were byte-identical. All columns of the 327,912 annual rows matched, including 163,131 eligible GPP and 156,649 eligible ER observations. Published the reduced key, summary and annual file with refreshed provenance. All nine source checksums verified. External refreshes, optional coverage recomputation and the historical pair export were outside this run.
+
+**B3 handoff.** Use `read_b1_metabolism(all_nodes = TRUE)` for network checks and `read_b1_metabolism()` for eligible observations. Never sum already cumulative observations across nested watersheds. The old `06_upstream_drainage_missing.rds` is superseded.
 
 ### Historical Figure 3 — CONUS HUC8 maps and distributions
 

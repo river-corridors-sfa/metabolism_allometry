@@ -99,7 +99,7 @@ table = pd.DataFrame(records)
 table["n_changed"] = table.n_changed.astype("Int64")
 overall = table[table.area_km2 == "All"]
 by_area = table[table.area_km2 != "All"]
-pd.concat([overall, by_area]).to_csv("figures/01ac_gate4_performance.csv",
+pd.concat([overall, by_area]).to_csv("figures/B1_metabolism_prediction_and_validation/01ac_gate4_performance.csv",
                                     index=False, float_format="%.8f")
 
 # Show fit, signed errors and the fraction of A predictions changed by D.
@@ -150,4 +150,4 @@ fig.legend(axes[0, 1].collections, ["OG   Maavara", "A   Original eligibility",
            loc="upper left", bbox_to_anchor=(.025, .916), ncol=4, frameon=False)
 fig.text(.035, .064, "147,108 daily observations per process. Bias = predicted − observed (g O₂ m⁻² d⁻¹). ER is sign-adjusted. All 355 sites also occur in training.")
 fig.text(.035, .03, "Area labels give the lower edge of each tenfold band. Parentheses show test site counts. Shaded bands contain 10 or fewer sites.")
-fig.savefig("figures/01ac_gate4.png", dpi=160)
+fig.savefig("figures/B1_metabolism_prediction_and_validation/01ac_gate4.png", dpi=160)

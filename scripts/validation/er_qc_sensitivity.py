@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "reports/no_uparea_migration/er_qc_sensitivity"
 SOURCE = ROOT / "data/raw/dryad_data/appling_data_06202024.csv"
 SCALING = ROOT / "data/raw/dryad_data/scaling_dataset_Qmonth_06082024.csv"
-ORIGINAL = ROOT / "scripts/01a_refit_maavara_with_without_uparea.py"
+ORIGINAL = ROOT / "scripts/B1_metabolism_prediction_and_validation/01a_refit_maavara_with_without_uparea.py"
 EXPECTED = {"numpy": "1.26.4", "pandas": "2.2.1", "sklearn": "1.4.2", "scipy": "1.13.0"}
 
 spec = importlib.util.spec_from_file_location("maavara_refit", ORIGINAL)

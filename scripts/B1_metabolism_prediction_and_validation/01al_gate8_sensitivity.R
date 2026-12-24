@@ -70,7 +70,7 @@ res$summary |>
          median_km2, p95_km2, water_only, exponent, breakpoint_km2, below, above,
          full_exponent, full_breakpoint_km2, full_below, full_above) |>
   mutate(across(where(is.double), ~round(.x, 5))) |>
-  write_csv("figures/01al_gate8.csv")
+  write_csv("figures/B1_metabolism_prediction_and_validation/01al_gate8.csv")
 # Inspect support gained at each relaxation, independent of fit outcomes.
 print(d |> filter(worst <= 15) |>
         group_by(process, band = cut(worst, c(-1, limits))) |>

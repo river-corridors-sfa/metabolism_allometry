@@ -33,7 +33,7 @@ if [[ ${1:-} == --build-only ]]; then
 fi
 
 # Control panel includes every large river. Replay both processes nationally.
-PYTHONPATH="$work/on" "$python" -Bu scripts/01ab_replication_probe.py GPP --panel
+PYTHONPATH="$work/on" "$python" -Bu scripts/B1_metabolism_prediction_and_validation/01ab_replication_probe.py GPP --panel
 for process in GPP ER; do
-  PYTHONPATH="$work/off" "$python" -Bu scripts/01ab_replication_probe.py "$process"
+  PYTHONPATH="$work/off" "$python" -Bu scripts/B1_metabolism_prediction_and_validation/01ab_replication_probe.py "$process"
 done

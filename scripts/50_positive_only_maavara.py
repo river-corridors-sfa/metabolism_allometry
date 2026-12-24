@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fit six-predictor Maavara forests using strictly positive training responses."""
+"""Retired Model B reproduction only. Fit six-predictor Maavara forests using strictly positive training responses."""
 import json
 from pathlib import Path
 
@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split
 
 from importlib.machinery import SourceFileLoader
 
-base = SourceFileLoader("maavara", "scripts/01a_refit_maavara_with_without_uparea.py").load_module()
+base = SourceFileLoader("maavara", "scripts/B1_metabolism_prediction_and_validation/01a_refit_maavara_with_without_uparea.py").load_module()
 out = Path("data/processed/50_positive_only_no_uparea")
 out.mkdir(parents=True, exist_ok=True)
 raw = Path("data/raw/dryad_data")

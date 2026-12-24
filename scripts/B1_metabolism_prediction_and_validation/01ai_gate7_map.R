@@ -31,5 +31,5 @@ p <- ggplot(areas) +
   theme(legend.position = "bottom", strip.text = element_text(face = "bold", size = 15),
         plot.title = element_text(face = "bold", size = 19), plot.subtitle = element_text(margin = margin(6,0,16,0)),
         plot.caption = element_text(hjust = 0), plot.margin = margin(20,20,18,20))
-ggsave(paste0("figures/01ai_gate7_above", cutoff, ".png"), p, width = 13, height = 6.4,
+ggsave(paste0("figures/B1_metabolism_prediction_and_validation/01ai_gate7_above", cutoff, ".png"), p, width = 13, height = 6.4,
        dpi = 210, bg = "white", device = ragg::agg_png)

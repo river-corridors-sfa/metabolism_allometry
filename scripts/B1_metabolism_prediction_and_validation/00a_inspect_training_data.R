@@ -1,5 +1,5 @@
 # B1.1 | Inspect Maavara responses before any eligibility rule or train/test split.
-# Run from the repository root with Rscript scripts/00a_inspect_training_data.R
+# Run from the repository root with Rscript scripts/B1_metabolism_prediction_and_validation/00a_inspect_training_data.R
 source("scripts/00_setup.R")
 
 # Read only the two daily rates. Keep every row, including unusual signs.
@@ -68,5 +68,5 @@ diagnostic <- (full | near_zero) +
     subtitle = "Daily rate (g O₂ m⁻² d⁻¹)    •    ER sign reversed    •    Square-root count axes"
   )
 
-ggsave("figures/00a_training_distributions.png", diagnostic,
+ggsave("figures/B1_metabolism_prediction_and_validation/00a_training_distributions.png", diagnostic,
        width = 13, height = 8, dpi = 180, bg = "white")

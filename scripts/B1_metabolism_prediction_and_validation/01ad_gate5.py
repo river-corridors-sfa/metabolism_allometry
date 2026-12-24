@@ -22,7 +22,7 @@ scale = pd.read_csv(raw / "scaling_dataset_Qmonth_06082024.csv")
 assert len(scale) == scale.COMID.nunique() == 175116
 train, test = train_test_split(np.arange(len(data)), test_size=.3, random_state=24)
 assert (len(train), len(test)) == (343250, 147108)
-scores = pd.read_csv("figures/01ac_gate4_performance.csv").query(
+scores = pd.read_csv("figures/B1_metabolism_prediction_and_validation/01ac_gate4_performance.csv").query(
     "model == 'A' and area_km2 == 'All'").set_index("process")
 base.MONTHS["Feb"]["doy"] = 45
 

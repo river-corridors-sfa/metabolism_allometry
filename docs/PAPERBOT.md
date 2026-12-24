@@ -18,29 +18,45 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 ### Code review and rewrite workstream
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
-- [current] B1 — Gate 8 completeness sensitivity, pending Chat review.
-- [next] B2 — Check spatial keys and network routing, including cross-boundary paths.
+- [done] B1 — Gates 8 and 9 passed. Annual Model D and the 10% screen are approved.
+- [current] B2 — Reconcile MERIT and WBD attribution, area provenance and cross-boundary routing. See B1.9.
 - [next] B3 — Review cumulative metabolism and completeness criteria.
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
 - [next] B5 — Regenerate figures from verified inputs and review repository hygiene.
 
-Scientific gates: Gate 1 training distributions passed → Gate 2 eligibility conditionally passed → Gate 3 model modifications passed → Gate 4 predictive performance conditionally passed.
+Last work: B2.1 traced the spatial joins and checked reach attribution against detailed WBD boundaries. [Findings and figure](#b21--spatial-matching-and-watershed-attribution).
 
-- Gate 5: Continental prediction plausibility conditionally passed without an upper cap.
-- Gate 6: Annual aggregation passed. Keep partial-year zeros. Set all-zero years to NA separately by process.
-- Gate 7: Network completeness conditionally passed.
-- Gate 8: Completeness sensitivity.
-- Gate 9: Final methodology.
+Next step: Chat review of B2.1. Hold production changes and B2.2. Keep the retained graph intact.
 
-Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
+Revise existing files in place and use Git history for superseded work. Retain only diagnostics that inform a decision.
 
-Last work: B1.8 compared three completeness screens using annual D and matched cumulative area and flux.
+## Current Approved Methods
 
-Next step: Chat review of Gate 8. No final threshold selected. Gate 9 remains open.
+B1 is complete. Update this section whenever an approved method changes, record the rationale under Decisions and preserve prior versions in Git. Historical figure recipes below describe earlier monthly workflows.
+
+| Gate | Approved method | Status |
+|---|---|---|
+| 1. Training population | Use 490,358 daily estimates from 355 sites in original CSV order. Use GPP and sign-reversed ER in g O₂ m⁻² d⁻¹. | Passed |
+| 2. Eligibility | Keep all original training responses including negatives. No positive-only selection or uncertainty recoding. | Conditional pass |
+| 3. Model specification | Omit upstream area. Use day of year, water temperature, discharge, shortwave, canopy cover and upstream shrub fraction (GPP) or wetland fraction (ER). Use 500 trees, depth 30, five features per split, bootstrap fraction 0.4 and seed 24. Preserve the verified non-contracted build, February day 45 and native missing-predictor routing. | Passed |
+| 4. Evaluation and selection | Retain the original 70/30 split and unchanged test targets. Prefer D, retain A for sensitivity and retire B and C. Random-split skill does not establish spatial transfer. | Conditional pass |
+| 5. Continental prediction | Set D to the maximum of zero and the final ensemble mean. Preserve genuine missing predictions. No upper cap. | Conditional pass |
+| 6. Annualization | Weight by days in a 365-day year. Keep seasonal zeros. Twelve zeros or any missing prediction yield an annual NA independently for each process. | Passed |
+| 7. Routing | Include the focal reach and all retained upstream reaches across HUC boundaries. Preserve physical areas and connectivity through missing nodes. Accumulate represented land, stream surface and flux only where annual D is valid. | Conditional pass |
+| 8. Completeness | After routing, require ≤10% missingness independently for hydrography, terrestrial metabolism and aquatic metabolism per focal reach and process. No additional HUC-wide filter. Preserve 5% and 15% sensitivity results. | Passed |
+| 9. Downstream analysis | Use annual cumulative flux (g O₂/day) versus represented catchment area (km²). Keep full MERIT upstream area for sensitivity. Use the [B1 reader](#b19--final-methodology-and-b1-closure) and its full graph option for spatial audits. | Passed |
+
+## Material AI contributions
+
+Maintain this record for publication disclosure when AI assistance materially affects an analysis, figure or interpretation. Researchers retain responsibility for scientific decisions and review.
+
+- **B1, December 2026.** OpenAI ChatGPT/Codex assisted with reviewing and writing Python and R, investigating replication differences, running model and network checks, producing diagnostics, comparing completeness criteria and drafting methods notes. The researcher approved the model, annual rules and threshold. Verification and limitations are recorded in B1.1–B1.9.
+- **B2.1, December 2026.** Codex reviewed steps 02–04c, performed COMID and geometry checks, compared attribution rules, generated the paired diagnostic and drafted the recommendation for review. No production changes.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-24 | Gates 8 and 9 passed. Use annual D with three inclusive 10% reach-level ceilings and no additional HUC-wide completeness screen. | The intermediate limit recovers 4,888 ER observations over 5%. Relaxing to 15% adds 1,857 with larger coverage deficits. Selection used coverage and spatial representation independently of the hypotheses. | Clustered losses can still affect watershed fits. Retain the 5% and 15% comparisons. |
 | 2026-12-24 | Gate 7 conditionally passed. Keep the retained graph and document spatial exceptions for B2. | Independent upstream counts agree. Carry physical and process-specific coverage through missing nodes. | Dryad area supplementation and HUC assignment remain provisional. |
 | 2026-12-24 | Gate 6 passed. Use day-weighted D with all-zero years missing. | Keep seasonal zeros in the denominator. Twelve imposed zeros provide no positive rate support. | Retain the node and flag missing support downstream. This decision cannot establish true biological inactivity. |
 | 2026-12-24 | Gate 5 conditionally passed with uncapped D preferred. | Complete predictions and no established physiological ceiling. A daily quantile cannot justify censoring rates for monthly conditions. | Weak spatial transfer, elevated southwestern tails and persistent ER zeros remain limitations. |
@@ -51,11 +67,8 @@ Next step: Chat review of Gate 8. No final threshold selected. Gate 9 remains op
 | 2026-12-23 | Use Maavara’s original random split for Gate 4. | Compare changes to the published framework on the same daily observations. | All 355 sites occur in both partitions. This does not establish spatial transferability. |
 | 2026-12-23 (status) | Give GPP and ER equal priority. Deprioritize ecoregion analyses for the main manuscript. | Both hypotheses concern stream size and watershed scale. | Final panels and numbering remain open. |
 | 2026-10-29 (migration record) | Use six predictors without `uparea` for both processes. | Reduces direct circularity with drainage-area scaling. Retain area for routing checks and allometry. | Other predictors may still encode stream size. |
-| Undated | Revised eligibility implemented separately in script 50. | Step 01a checks finiteness and negates ER without filtering by sign. Script 50 then keeps only positive responses before splitting, meaning raw ER < 0 and GPP > 0. | Step 01b reads the step 17 directory. Verify which runs supplied saved results before treating script 50 as primary. |
-| Undated | Keep current completeness filters provisional. | Step 07 screens upstream area and metabolism separately. | Compare ER coverage gains against changes in retained watersheds, stream sizes and slopes for both processes before relaxing thresholds. |
 | 2026-12-23 | Target the Python audit at our modifications. Manually rewrite R with Codex chunk by chunk. | Trust Maavara’s published framework unless specific concerns arise. Build confidence in our own methodological choices. | Trace changes and verify each chunk. |
 | 2026-12-23 | Negative predictions are invalid for final analysis. | Prediction validity and training eligibility are separate questions. | D retains negative training responses. |
-| 2026-12-23 | Treat 10% upstream missingness as a provisional ceiling for each metric. | Current H2 inputs require strictly less than 10% each. | Test coverage and selection sensitivity before adoption. |
 | 2026-12-23 | Select models independently of support for H1 or H2. | Avoid choosing models for their hypothesis outcomes. | Define comparison criteria before selection. |
 
 ## Research assets
@@ -65,18 +78,18 @@ Paths are relative to the repository root. Local processed data may be absent fr
 |---|---|---|
 | B1.1 training data | `data/raw/dryad_data/appling_data_06202024.csv`, adjacent `README.md` and Maavara notebooks | All 490,358 rows before splitting. GPP and −ER in g O₂ m⁻² d⁻¹. Negative counts 50,461 (10.29%) and 43,010 (8.77%) respectively, no exact zeros. |
 | Migration record | [no_uparea_migration.md](paperbot/no_uparea_migration.md) | Dependencies, baseline provenance gaps and checks. Its implementation status is historical. |
-| Refits and assembly | `scripts/01a_refit_maavara_with_without_uparea.py`, `data/processed/17_maavara_refits/run_manifest.json`, `scripts/01b_assemble_metabolism.R` | Historical only. The old assembly reads legacy refits. |
-| Training diagnostics | [00a](../scripts/00a_inspect_training_data.R) and [figure](../figures/00a_training_distributions.png), [00b](../scripts/00b_inspect_negative_training_rates.R) | B1.2 results below. No eligibility rule adopted. |
+| Refits and assembly | `scripts/B1_metabolism_prediction_and_validation/01a_refit_maavara_with_without_uparea.py`, `data/processed/17_maavara_refits/run_manifest.json`, `scripts/01b_assemble_metabolism.R` | Historical only. The old assembly reads legacy refits. |
+| Training diagnostics | [00a](../scripts/B1_metabolism_prediction_and_validation/00a_inspect_training_data.R) and [figure](../figures/B1_metabolism_prediction_and_validation/00a_training_distributions.png), [00b](../scripts/B1_metabolism_prediction_and_validation/00b_inspect_negative_training_rates.R) | B1.2 describes the original population retained for D. |
 | Eligibility comparison | `scripts/50_positive_only_maavara.py`, `data/processed/50_positive_only_no_uparea/training_counts.csv` | Of 490,358 rows per process, retained 447,348 ER and 439,897 GPP. |
 | Spatial and routing checks | `scripts/04c_build_huc08_index.R`, `scripts/05_build_routing_network.R`, `scripts/06_routing_network_checks.rmd` | Audit COMID–HUC alignment and upstream connectivity. |
-| Cumulative observations | `scripts/07_calculate_huc8_allometric_scaling.Rmd`, `data/processed/07_no_uparea_huc08_allometry_input.rds` | Check exclusions against `data/processed/07_no_uparea_screen_attrition.csv`. |
+| Historical monthly observations | `scripts/07_calculate_huc8_allometric_scaling.Rmd`, `data/processed/07_no_uparea_huc08_allometry_input.rds` | Check exclusions against `data/processed/07_no_uparea_screen_attrition.csv`. |
 | Fit diagnostics | `scripts/08_huc8_fit_stability.R`, `scripts/261217_score_breakpoints.R` | Starting points for B4. |
 
 ### B1.2 — Negative training rates
 
-- [Uncertainty](../figures/00b_uncertainty.png) — Reported bounds include zero for 39,935/50,461 negative GPP estimates (79.1%) and 17,414/43,010 negative sign-adjusted ER estimates (40.5%). Median absolute estimate divided by distance to the upper endpoint, computed per row, is 0.37 and 1.29 respectively. See B1.3 for interval provenance.
-- [Sites](../figures/00b_sites.png) — Across 355 sites, median within-site negative fractions are 6.93% and 2.17%. Positive-only selection removes no GPP sites and two ER sites. Total variation in site weights is 4.46% and 5.57% respectively.
-- [Predictors](../figures/00b_predictors.png) — Largest absolute cumulative distribution shifts are 2.20 percentage points for GPP discharge and 2.72 for ER water temperature. Marginal shifts cannot establish causes, joint effects or predictive bias.
+- [Uncertainty](../figures/B1_metabolism_prediction_and_validation/00b_uncertainty.png) — Reported bounds include zero for 39,935/50,461 negative GPP estimates (79.1%) and 17,414/43,010 negative sign-adjusted ER estimates (40.5%). Median absolute estimate divided by distance to the upper endpoint, computed per row, is 0.37 and 1.29 respectively. See B1.3 for interval provenance.
+- [Sites](../figures/B1_metabolism_prediction_and_validation/00b_sites.png) — Across 355 sites, median within-site negative fractions are 6.93% and 2.17%. Positive-only selection removes no GPP sites and two ER sites. Total variation in site weights is 4.46% and 5.57% respectively.
+- [Predictors](../figures/B1_metabolism_prediction_and_validation/00b_predictors.png) — Largest absolute cumulative distribution shifts are 2.20 percentage points for GPP discharge and 2.72 for ER water temperature. Marginal shifts cannot establish causes, joint effects or predictive bias.
 
 ### B1.3 — Candidate models and Gate 3 approval
 
@@ -97,7 +110,7 @@ Read `data/raw/dryad_data/random_forest_CONUS_GPP.ipynb` and `random_forest_CONU
 
 ### B1.3a — Original seven-predictor replication baseline
 
-Run `.venv-maavara/bin/python scripts/01aa_check_maavara_replication.py` from the root. All 24 COMID-matched comparisons reproduced the saved audit (175,111 complete reaches/month). Pooled refit minus download, with equal reach-month weight and percent difference relative to the downloaded sum of rates, not routed flux:
+Run `.venv-maavara/bin/python scripts/B1_metabolism_prediction_and_validation/01aa_check_maavara_replication.py` from the root. All 24 COMID-matched comparisons reproduced the saved audit (175,111 complete reaches/month). Pooled refit minus download, with equal reach-month weight and percent difference relative to the downloaded sum of rates, not routed flux:
 
 | Process | Pearson r | RMSE (g O₂ m⁻² d⁻¹) | Bias (same units) | Sum change | Residual r with log10 area |
 |---|---:|---:|---:|---:|---:|
@@ -110,7 +123,7 @@ Run `.venv-maavara/bin/python scripts/01aa_check_maavara_replication.py` from th
 
 All 4,202,784 published predictions (175,116 reaches × 12 months × 2 processes) matched within 1.5 × 10⁻¹³. On the original complete pairs, GPP/ER RMSE fell to 4.67/6.23 × 10⁻¹⁵. Largest-river GPP bias fell from −14.05% in July and −11.67% in August to effectively zero. No residual replication discrepancy warrants an allometric sensitivity test. Legacy step 17 six-feature outputs predate this correction. Use B1.5 for current predictions.
 
-Run `bash scripts/01ab_replay_macos.sh` from the root on Apple Silicon with the pinned environment. It builds isolated copies of scikit-learn 1.4.2 and runs `scripts/01ab_replication_probe.py` without saving models or predictions. The replay uses batches of 50 trees with one continuous seed stream (500 trees total).
+Run `bash scripts/B1_metabolism_prediction_and_validation/01ab_replay_macos.sh` from the root on Apple Silicon with the pinned environment. It builds isolated copies of scikit-learn 1.4.2 and runs `scripts/B1_metabolism_prediction_and_validation/01ab_replication_probe.py` without saving models or predictions. The replay uses batches of 50 trees with one continuous seed stream (500 trees total).
 
 - Training: identical tree criterion source and Apple Clang 17, varying only floating-point contraction. With `-ffp-contract=on`, GPP reproduced the old refit on a panel including all 298 large reaches (RMSE 3.95 × 10⁻¹⁵ against the refit). With `off`, held-out r matched the notebooks (GPP 0.9098517793, ER 0.8823234999). Fusing multiplication and addition changes rounding during split selection. No change to training order, seeds or hyperparameters was needed despite mixed notebook execution counts.
 - Prediction: February day 45 reproduced the downloads (GPP RMSE 3.91 × 10⁻¹⁵ versus 0.02123 for 01a’s day 46). Native forest handling of missing predictors recovered all five reaches per month skipped by 01a. All 100 displayed June/December predictions agree with the downloads at printed precision.
@@ -119,7 +132,7 @@ Run `bash scripts/01ab_replay_macos.sh` from the root on Apple Silicon with the 
 
 ### B1.4 — Maavara-aligned Gate 4 (conditionally passed)
 
-- [Script](../scripts/01ac_gate4.py) · [Test metrics and area-band bias](../figures/01ac_gate4_performance.csv) · [Comparison](../figures/01ac_gate4.png). On Apple Silicon run `bash scripts/01ab_replay_macos.sh --build-only`, then set `PYTHONPATH` to the printed off directory for `.venv-maavara/bin/python -B scripts/01ac_gate4.py`. Plotting uses matplotlib 3.8.3.
+- [Script](../scripts/B1_metabolism_prediction_and_validation/01ac_gate4.py) · [Test metrics and area-band bias](../figures/B1_metabolism_prediction_and_validation/01ac_gate4_performance.csv) · [Comparison](../figures/B1_metabolism_prediction_and_validation/01ac_gate4.png). On Apple Silicon run `bash scripts/B1_metabolism_prediction_and_validation/01ab_replay_macos.sh --build-only`, then set `PYTHONPATH` to the printed off directory for `.venv-maavara/bin/python -B scripts/B1_metabolism_prediction_and_validation/01ac_gate4.py`. Plotting uses matplotlib 3.8.3.
 - Preserve CSV order and split once (seed 24, 343,250 training rows). Score all four treatments on the same 147,108 unchanged test observations per process, including negatives. OG includes upstream area. A and C omit it. D uses A’s fitted forest without retraining. As in B1.3b, batches preserve 500 tree seeds and omit unused OOB scoring.
 - The first eight rows summarize the full test set. Remaining rows use upstream-area bands in km². For D, percentages and mean increase across all predictions use the full row or band denominator. Other correction magnitudes use changed predictions only. Blank magnitudes indicate no changes or an inapplicable treatment.
 - D changed 4,929 GPP predictions (3.35%) and 8,825 ER predictions (6.00%). Mean increases among changed predictions were 0.404 and 2.981 g O₂ m⁻² d⁻¹. ER changes peaked in frequency at 10⁴–<10⁵ km² (7.96%, mean increase 4.49 among changed rows, 55 sites). The highest GPP frequency (5.95%) occurred in the largest band (three sites).
@@ -140,9 +153,9 @@ Paired monthly means (20,578 site-year-months) reduced absolute errors but left 
 
 ### B1.5 — Gate 5 continental prediction plausibility (conditionally passed)
 
-[Prediction script](../scripts/01ad_gate5.py) · [Diagnostics](../scripts/01ae_gate5.R) · [Summary](../figures/01ae_gate5.csv) · [Spatial patterns](../figures/01ae_gate5_map.png) · [Month and upstream area](../figures/01ae_gate5_season.png)
+[Prediction script](../scripts/B1_metabolism_prediction_and_validation/01ad_gate5.py) · [Diagnostics](../scripts/B1_metabolism_prediction_and_validation/01ae_gate5.R) · [Summary](../figures/B1_metabolism_prediction_and_validation/01ae_gate5.csv) · [Spatial patterns](../figures/B1_metabolism_prediction_and_validation/01ae_gate5_map.png) · [Month and upstream area](../figures/B1_metabolism_prediction_and_validation/01ae_gate5_season.png)
 
-Run 01ad with the B1.4 environment and off build, then `Rscript scripts/01ae_gate5.R`. The run recompiled the cached criterion with contraction off and recovered both Gate 4 A test Pearson r² values to eight decimals. Same split, six features and forest batches as Gate 4, February day 45 and native routing as verified in B1.3b. Local `data/processed/01ad_gate5/{GPP,ER}.csv` files store COMID, month, missing_input, A and D. Existing files are reused. Move them aside before changing inputs or settings.
+Run 01ad with the B1.4 environment and off build, then `Rscript scripts/B1_metabolism_prediction_and_validation/01ae_gate5.R`. The run recompiled the cached criterion with contraction off and recovered both Gate 4 A test Pearson r² values to eight decimals. Same split, six features and forest batches as Gate 4, February day 45 and native routing as verified in B1.3b. Local `data/processed/01ad_gate5/{GPP,ER}.csv` files store COMID, month, missing_input, A and D. Existing files are reused. Move them aside before changing inputs or settings.
 
 - Each process has 175,116 distinct reaches in each of 12 mean-flow months, 2,101,392 unique reach-months. Five reaches have incomplete predictors every month. Native routing yielded predictions for all five. Neither process has missing outputs in any month. D preserves missing values and equals max(0, A) throughout. A had no exact zeros. Rates are GPP and sign-reversed ER in g O₂ m⁻² d⁻¹. Comparisons weight reach-months equally.
 - GPP changed in 8,720 cases (0.415%, 5,014 reaches). Mean increase was 0.286 among changes and 0.00119 overall. Frequency ranged from 0.119% in October to 1.16% in January. It rose from 0.148% at 10–<100 km² to 5.43% at ≥1 million km² (298 reaches, January 13.1%).
@@ -154,7 +167,7 @@ Run 01ad with the B1.4 environment and off build, then `Rscript scripts/01ae_gat
 
 ### B1.5a — Upper-tail plausibility (conditionally passed)
 
-Run [01af](../scripts/01af_gate5_upper_tail.R) after B1.5 for the [summary](../figures/01af_gate5_upper_tail.csv) and [figure](../figures/01af_gate5_upper_tail.png). The script uses saved D and published mean-flow OG, matched one-to-one on all 2,101,392 COMID-months per process. It prints paired crossings by month and area and regional extremes. No retraining or upper cap.
+Run [01af](../scripts/B1_metabolism_prediction_and_validation/01af_gate5_upper_tail.R) after B1.5 for the [summary](../figures/B1_metabolism_prediction_and_validation/01af_gate5_upper_tail.csv) and [figure](../figures/B1_metabolism_prediction_and_validation/01af_gate5_upper_tail.png). The script uses saved D and published mean-flow OG, matched one-to-one on all 2,101,392 COMID-months per process. It prints paired crossings by month and area and regional extremes. No retraining or upper cap.
 
 Use all 490,358 daily source estimates before splitting, with ER sign reversed. Their 99th percentiles are 23.075 GPP and 23.301 ER in g O₂ m⁻² d⁻¹. Monthly predictions describe rates under monthly conditions. The daily thresholds are descriptive benchmarks, not physiological limits. D and A coincide above zero, so the OG–D upper-tail contrast isolates omission of uparea under the verified replication.
 
@@ -166,7 +179,7 @@ Use all 490,358 daily source estimates before splitting, with ER sign reversed. 
 
 ### B1.6 — Annual aggregation and zero-rate sensitivity (passed)
 
-Run [01ag](../scripts/01ag_gate6.R) from the repository root using saved Gate 5 predictions and locations. [Summary](../figures/01ag_gate6.csv) · [Area and persistence](../figures/01ag_gate6_area.png) · [Spatial comparison](../figures/01ag_gate6_map.png).
+Run [01ag](../scripts/B1_metabolism_prediction_and_validation/01ag_gate6.R) from the repository root using saved Gate 5 predictions and locations. [Summary](../figures/B1_metabolism_prediction_and_validation/01ag_gate6.csv) · [Area and persistence](../figures/B1_metabolism_prediction_and_validation/01ag_gate6_area.png) · [Spatial comparison](../figures/B1_metabolism_prediction_and_validation/01ag_gate6_map.png).
 
 Local `data/processed/01ag_gate6_annual.rds` has 350,232 unique COMID–process rows with upstream area (km²), missing and zero month counts, positive days and annual mean daily rates (g O₂ m⁻² d⁻¹). Weight each month by non-leap calendar days. A includes negatives and D includes zeros, both divided by 365. D* (`D_star`) divides D's weighted sum by days in positive months only. All-zero years yield NA under D*. A genuinely missing month propagates to all three rates. No monthly predictions were missing. National and cell summaries weight reaches equally.
 
@@ -179,7 +192,7 @@ Local `data/processed/01ag_gate6_annual.rds` has 350,232 unique COMID–process 
 
 ### B1.7 — Network completeness (conditionally passed)
 
-Run [01ah](../scripts/01ah_gate7.R) from the root. [Summary by network, area and HUC2](../figures/01ah_gate7.csv) · [HUC8 maps](../figures/01ah_gate7_huc8.png) · [Area bands](../figures/01ah_gate7_size.png). Local reach and watershed results are `data/processed/01ah_network_coverage.rds` and `data/processed/01ah_huc8_coverage.rds`.
+Run [01ah](../scripts/B1_metabolism_prediction_and_validation/01ah_gate7.R) from the root. [Summary by network, area and HUC2](../figures/B1_metabolism_prediction_and_validation/01ah_gate7.csv) · [HUC8 maps](../figures/B1_metabolism_prediction_and_validation/01ah_gate7_huc8.png) · [Area bands](../figures/B1_metabolism_prediction_and_validation/01ah_gate7_size.png). Local reach and watershed results are `data/processed/01ah_network_coverage.rds` and `data/processed/01ah_huc8_coverage.rds`.
 
 **Scope and verification.** The existing step 03 domain already reflects spatial matching, 75% HUC coverage and minimum 10-flowline filters. It contains 163,956 of 175,116 modeled reaches across 1,894 HUC8s. Keep all 162,677 step 05 edges, including 2,737 crossing HUC8s. The graph is acyclic. Upstream counts include the focal reach and continue across boundaries. Total and missing ER counts matched the saved 29,292,992 step 05 pairs for every focal reach. DBF upstream IDs differed from integers by at most 3 × 10⁻⁸ and were rounded after checking precision. No edges were added to bridge gaps.
 
@@ -192,9 +205,9 @@ Run [01ah](../scripts/01ah_gate7.R) from the root. [Summary by network, area and
 - Of 1,018 affected HUC8s, 173 have only inherited ER gaps. Mean missing ER area peaks regionally in Upper Mississippi (3.71%) and Missouri (3.64%). HUC8 07020008 has the highest reach mean (28.14%).
 - ER gap incidence rises from 1.76% at 10–<100 km² to all 295 reaches at ≥1 million km². In that largest band mean missing ER area is 3.70% of retained area and mean hydrographic shortfall is 3.49% of full area. Hydrographic shortfall peaks one band lower (7.87%). No new coverage screen, flux accumulation or allometric fit was applied.
 
-### B1.8 — Completeness sensitivity (Chat review pending)
+### B1.8 — Completeness sensitivity (passed)
 
-Run [01ak routing](../scripts/01ak_gate8_route.R), [01al sensitivity](../scripts/01al_gate8_sensitivity.R) and [01am figures](../scripts/01am_gate8_figures.R) in order. [Summary](../figures/01al_gate8.csv) · [HUC8 exclusions](../figures/01am_gate8_huc8.png) · [Area bands](../figures/01am_gate8_size.png) · [Preliminary fits](../figures/01am_gate8_fits.png). Local caches in `data/processed` are `01ak_gate8_routed.rds` and `01al_gate8_sensitivity.rds` (including HUC8, HUC2 and size counts).
+Run [01ak routing](../scripts/B1_metabolism_prediction_and_validation/01ak_gate8_route.R), [01al sensitivity](../scripts/B1_metabolism_prediction_and_validation/01al_gate8_sensitivity.R) and [01am figures](../scripts/B1_metabolism_prediction_and_validation/01am_gate8_figures.R) in order. [Summary](../figures/B1_metabolism_prediction_and_validation/01al_gate8.csv) · [HUC8 exclusions](../figures/B1_metabolism_prediction_and_validation/01am_gate8_huc8.png) · [Area bands](../figures/B1_metabolism_prediction_and_validation/01am_gate8_size.png) · [Preliminary fits](../figures/B1_metabolism_prediction_and_validation/01am_gate8_fits.png). Local caches in `data/processed` are `01ak_gate8_routed.rds` and `01al_gate8_sensitivity.rds` (including HUC8, HUC2 and size counts).
 
 **Support and screening.** For each process independently, route local catchment area (km²), stream surface proxy (length in km × 1,000 × MERIT width in m), their equivalents with valid annual D, and valid D times surface area (g O₂/day). A missing rate contributes zero represented areas and flux and retains both physical areas and connectivity. Route before screening, including each focal reach. A missing local rate can therefore coexist with a usable cumulative value. No extrapolation to missing areas.
 
@@ -210,9 +223,41 @@ Run [01ak routing](../scripts/01ak_gate8_route.R), [01al sensitivity](../scripts
 
 **Descriptive continental fits.** Equal weight per retained reach. Regress log10 cumulative daily flux on log10 represented catchment area, then repeat on full MERIT uparea with identical rows and flux. Fit one straight line and one continuous hinge, profiling observed knots over the middle 80% of log area and refining near the best knot. The independent median-start segmented fit agreed within 0.21 km² for all 12 breaks. Shared upstream reaches preclude treating rows as independent replicates.
 
-- Primary GPP exponents are 1.409 / 1.406 / 1.404 and breaks are 61.30 / 61.49 / 61.54 km². ER exponents are 1.436 / 1.415 / 1.411 and breaks are 62.43 / 63.75 / 63.92 km². Switching to full area reduces overall slopes by at most 0.0061 and shifts breaks by at most 1.34 km². See the summary for both segment slopes. These estimates are preliminary. No threshold or hypothesis conclusion adopted.
+- Primary GPP exponents are 1.409 / 1.406 / 1.404 and breaks are 61.30 / 61.49 / 61.54 km². ER exponents are 1.436 / 1.415 / 1.411 and breaks are 62.43 / 63.75 / 63.92 km². Switching to full area reduces overall slopes by at most 0.0061 and shifts breaks by at most 1.34 km². See the summary for both segment slopes. These estimates are preliminary. Threshold selection followed the coverage comparison. Hypothesis evaluation remains open.
 
-### Figure 3 — CONUS HUC8 maps and distributions
+### B1.9 — Final methodology and B1 closure
+
+**Authoritative input.** From the repository root, source [read_b1_metabolism.R](../scripts/B1_metabolism_prediction_and_validation/read_b1_metabolism.R) and call `read_b1_metabolism()`. The sole downstream metabolism file is `data/processed/01an_b1_metabolism.rds`. The default reader returns 319,780 eligible annual observations (163,131 GPP and 156,649 ER), with all 1,894 HUC8s represented for each. The 1,871 and 1,861 HUC8s in the Gate 8 fit diagnostic reflect separate sample size and range requirements. They do not filter this input.
+
+For spatial work use `read_b1_metabolism(all_nodes = TRUE)`. It returns 327,912 rows keyed by COMID and process, including 163,956 distinct nodes, 162,677 retained edges and 2,737 cross-HUC8 edges. Use one row per COMID for topology. A missing downstream_COMID denotes an exit from the retained graph, potentially a truncated path. HUC codes are text. The eligible flag applies to the focal observation only. Never remove nodes before routing.
+
+See [Current Approved Methods](#current-approved-methods) for the nine decisions. The primary columns are `represented_area_km2` and `cumulative_flux_g_o2_d`. The matching aquatic support is `represented_surface_m2`. Local rates are `annual_rate_g_o2_m2_d`.
+
+**Build and checks.** Run `Rscript scripts/B1_metabolism_prediction_and_validation/01an_finalize_b1.R` with saved 01ad monthly A/D, 01ah annual and network data, 01ak routed totals and the 01al report. Rebuild upstream products in order 01ad → 01ag → 01ah → 01ak → 01al when sources change. The finalizer checks monthly clipping and annual weights for every COMID, local dimensions against Dryad, spatial keys against 04c, all five balances at every node, the three percentages and Gate 8 retention. The file stores input checksums in `source_md5`. These identify the verified snapshot. The original model build and training provenance are documented in B1.3b–B1.5.
+
+**Retired paths.** Standalone step 17 refits, positive-only script 50 and monthly 01b → 03 → 07 products are historical. Keep 01a helpers imported by 01ad. The retained 03 spatial layers, 04c spatial key and 05 edges remain dependencies. Rebuilding legacy 03/04c still requires monthly artifacts. Their old coverage columns do not enter annual D. Preserve existing monthly readers and outputs for reproduction, including step 12 and 261222_h2. Migrate their month-specific counts, labels and strict two-metric screens before producing annual manuscript results. The Figure 3 and H2 sections below document historical analyses.
+
+**Limitations and B2 handoff.** Preserve A, full-area and 5%/15% comparisons for robustness, with D* diagnostic only. Report material sensitivity, weak spatial transfer, elevated southwestern tails, persistent ER zeros, geographic selection and upstream dependence. Continental robustness cannot establish within-HUC robustness. Start B2 by joining the 03 catchment and flowline records to the full input by COMID. Audit the 742 conflicting HUC assignments, 66 Dryad supplements flagged by `supplemented` and 943 affected upstream sets. Reconcile MERIT–WBD crossings using unsimplified boundaries and compare point, majority-length and catchment assignments, starting with COMID 74049775. Check missing links and exits against source MERIT. Preserve the original graph and distinguish assignment changes from routing changes.
+
+### B2.1 — Spatial matching and watershed attribution
+
+**Review only.** Keep the current flowline assignment provisionally. COMID identifies a reach. Its HUC8 groups the focal observation geographically, while the upstream graph determines contributing area and flux. No reclassification, new exclusion, routing edit or fit was made.
+
+**Trace.** Step 02 retains MERIT v07 catchments by an interior point and whole flowlines by intersection with the CONUS mask. Step 03 compares same-COMID Dryad and MERIT catchment centroids (1 km limit), restricts flowlines to retained catchment IDs and applies the inherited 75% HUC coverage and ten-flowline criteria. Coverage uses projected catchment points and clipped unions. Final membership uses separate geographic-coordinate point-on-surface joins for lines and polygons. Step 04a is a single-HUC prototype. Step 04b assigns ecoregions from mean catchment point coordinates. Step 04c takes HUC8 from the flowline and joins local area by COMID. Its 500 m simplified layer is for display. B1 joins D by COMID and process independently of historical monthly coverage fields.
+
+**Identity and geometry.** All 163,956 retained flowlines have unique matches to the step 02 catchments, Dryad catchments, scaling rows and 04c key. HUC8s agree with the B1 input for both processes. Local area and length agree with the scaling table within 0.00000005 km² and km respectively. The 164,073 filtered polygons include 183 without a retained flowline. All 66 flowlines missing a filtered polygon have a step 02 polygon whose point lies outside the retained HUC set. Sixty-five fall in HUCs below 75% coverage. The remaining point falls in 18070204 (77.07% coverage). Dryad area supplementation remains flagged.
+
+**Attribution check.** Used the cached step 03 nhdplusTools WBD08 layer (wbd08_20201006, 2,120 polygons, cache cedeb290077af782). Recreated geographic representative points and measured intersections in EPSG 5070. All saved flowline labels and all 742 disputed polygon labels reproduced. For the 742, compared portions of each line and its catchment by HUC after geometry repair on audit copies. Every disputed polygon spans multiple HUCs. Dryad and MERIT centroid separations for these IDs were at most 152 m.
+
+- Of 163,890 pairs, 742 (0.45%) differ across 711 HUC8s. Of these, 276 lines lie wholly in the assigned HUC and 466 cross boundaries. The assigned HUC contains a majority of line length in 682 cases. Of the other 60, 57 have a majority elsewhere and three have no majority. In 51 cases a different HUC contains a strict majority of both length and polygon area. These are review candidates, not proven ID errors.
+- Across all flowlines, 3,442 cross HUC8s. Selecting the largest share of length instead of a point would change 115 assignments (0.070%), including 55 outside the 742. Nine lines have no strict majority. Eight proposed destinations are outside the retained set. Holding the graph and approved observations fixed, 111 GPP and 108 ER labels would change. Within the original 1,894 HUCs the existing 20-area, one-decade fit eligibility diagnostic changes by one HUC per process (1,871 to 1,872 GPP and 1,861 to 1,862 ER). No new eligibility rule was applied.
+- **Separate geometry flag.** Of 163,956 lines, 116 miss their same-COMID step 02 polygon (median separation 61 m, five over 1 km, maximum 3.05 km at 77025887). Dryad polygons confirm all 116 gaps and match MERIT centroids. Only 74037104 also belongs to the 742. Check source geometry before interpreting these as mismatches. No IDs were removed.
+
+[Paired diagnostic](../figures/B2_1_watershed_attribution.png). South Fork Ninnescah 74049775 belongs to 11030015 by both points, 58.5% of length and 77.1% of area. Its 7.10 km in 11030014 illustrates a crossing with a defensible assignment. Conversely 77013975 has just 4.3% of length and 10.9% of area in its assigned 18020161. Both majorities favor 18020111.
+
+**Recommendation for Chat.** Keep single-HUC grouping for focal reaches and preserve the complete lines. Geographic point placement can select a minor portion of a reach. Review the 51 concordant alternatives and the separate disjoint cases before adopting any replacement. A change in grouping alone leaves continental observations intact. Individual watershed estimates may be sensitive. No new method is approved here.
+
+### Historical Figure 3 — CONUS HUC8 maps and distributions
 
 Run `Rscript scripts/261222_figure_3.R` from the repository root. The script writes [PNG](../figures/figure_3_huc8_maps_densities.png) and [PDF](../figures/figure_3_huc8_maps_densities.pdf) versions of one composite. Earlier exports remain separate.
 
@@ -223,7 +268,7 @@ The three rows show breakpoint area (km²), below-breakpoint slope and above-bre
 - Follow `261202_no_uparea_huc8_three_row_maps.R` for map scales. Breakpoint colors span the observed range on a log10 scale. Slope colors saturate at the pooled 5th and 95th percentiles within each row.
 - Follow `261206_conus_huc8_fit_densities.R` for densities, including log10 breakpoint area and bandwidth adjustment 1.05. The slope panels zoom after density estimation. All successful fits contribute to densities and medians. The monthly ecoregion fits in `261202_no_uparea_six_panel.R` describe a different population.
 
-### H2 — Variation in allometric exponents across watershed scales
+### Historical H2 — Variation in allometric exponents across watershed scales
 
 Run `Rscript scripts/261222_h2.R` from the project root after step 07 with the six-predictor no-uparea inputs. Outputs are one composite ([PNG](../figures/h2.png), [PDF](../figures/h2.pdf)) and [fit diagnostics](../figures/h2_fits.csv). Read IDs as text.
 

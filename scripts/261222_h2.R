@@ -1,3 +1,4 @@
+# Historical monthly H2 reproduction only. Annual coverage requires a new denominator.
 # Run at project root after 07. One pooled log-log regression per HUC/process.
 library(data.table)
 library(ggplot2)

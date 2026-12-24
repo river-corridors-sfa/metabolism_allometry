@@ -4,7 +4,7 @@ theme_set(theme_minimal(base_size = 12) +
             theme(panel.grid.minor = element_blank(), legend.position = "bottom",
                   strip.text = element_text(face = "bold"), plot.title = element_text(face = "bold")))
 save_plot <- function(p, name, w, h) {
-  ggsave(paste0("figures/01am_gate8_", name, ".png"), p, width = w, height = h,
+  ggsave(paste0("figures/B1_metabolism_prediction_and_validation/01am_gate8_", name, ".png"), p, width = w, height = h,
          dpi = 190, bg = "white", device = ragg::agg_png)
 }
 label <- function(x) paste0(x, "%")

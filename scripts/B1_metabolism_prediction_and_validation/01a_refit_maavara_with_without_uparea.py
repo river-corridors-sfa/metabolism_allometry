@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Refit the final Maavara et al. GPP and ER models with/without uparea.
 
+The standalone refits are historical. Gate 5 imports the shared helpers here.
 This reproduces the final seven-predictor random forests in the archived Dryad
 notebooks, then fits a paired six-predictor model whose only difference is the
 removal of `uparea` (total upstream watershed area).

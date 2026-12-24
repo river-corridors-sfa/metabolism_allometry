@@ -65,7 +65,7 @@ diagnose <- function(process) {
 }
 
 results <- map(c("GPP", "ER"), diagnose) |> list_transpose() |> map(bind_rows)
-write_csv(results$summary, "figures/01ae_gate5.csv", na = "")
+write_csv(results$summary, "figures/B1_metabolism_prediction_and_validation/01ae_gate5.csv", na = "")
 print(results$month, n = Inf)
 print(results$area, n = Inf)
 # Report well-sampled hotspot cell centers in longitude and latitude.
@@ -107,6 +107,6 @@ for (spatial in c(TRUE, FALSE)) {
     panel("increase", "Mean increase across all available reach-months (g O₂ m⁻² d⁻¹)", spatial) +
     plot_annotation(caption = caption)
   file <- if (spatial) "map" else "season"
-  ggsave(paste0("figures/01ae_gate5_", file, ".png"), fig, width = 12,
+  ggsave(paste0("figures/B1_metabolism_prediction_and_validation/01ae_gate5_", file, ".png"), fig, width = 12,
          height = if (spatial) 9 else 7, dpi = 180, bg = "white", device = ragg::agg_png)
 }

@@ -57,7 +57,7 @@ uncertainty <- ggplot(negative, aes(ratio)) +
        subtitle = "At or below 1, the reported upper bound reaches zero or higher. ER is sign-adjusted.",
        x = "Absolute estimate / distance from estimate to upper bound (log scale)",
        y = "Cumulative share of negative estimates") + style
-ggsave("figures/00b_uncertainty.png", uncertainty, width = 11, height = 5, dpi = 160)
+ggsave("figures/B1_metabolism_prediction_and_validation/00b_uncertainty.png", uncertainty, width = 11, height = 5, dpi = 160)
 
 # 2. Compare within-site fractions and keep sample sizes visible.
 sites <- rates |>
@@ -83,7 +83,7 @@ spatial <- ggplot(sites, aes(days, fraction)) +
   labs(title = "How often are rates negative at each monitoring site?",
        subtitle = "Each point represents one site. Dashed lines show the pooled fraction across observations. ER is sign-adjusted.",
        x = "Observations at site", y = "Negative observations / site total") + style
-ggsave("figures/00b_sites.png", spatial, width = 11, height = 5, dpi = 160)
+ggsave("figures/B1_metabolism_prediction_and_validation/00b_sites.png", spatial, width = 11, height = 5, dpi = 160)
 
 # 3. Compare empirical cumulative distributions at each distinct predictor value.
 # Group ties first. Each population has its own denominator, including for land cover.
@@ -117,4 +117,4 @@ environment <- ggplot(predictors, aes(full_cdf, gap)) +
        x = "Full sample at or below each predictor threshold",
        y = "Positive-only minus full cumulative share (pp)",
        caption = "Land = upstream shrub fraction for GPP and wetland fraction for sign-adjusted ER. Lines connect observed thresholds.") + style
-ggsave("figures/00b_predictors.png", environment, width = 14, height = 6, dpi = 160)
+ggsave("figures/B1_metabolism_prediction_and_validation/00b_predictors.png", environment, width = 14, height = 6, dpi = 160)

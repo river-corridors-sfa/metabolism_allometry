@@ -61,7 +61,7 @@ compare <- function(process) {
   list(summary = summary, curves = curves, grid = grid)
 }
 results <- map(c("GPP", "ER"), compare) |> list_transpose() |> map(bind_rows)
-write_csv(results$summary, "figures/01af_gate5_upper_tail.csv")
+write_csv(results$summary, "figures/B1_metabolism_prediction_and_validation/01af_gate5_upper_tail.csv")
 
 # Common scales across processes. Dashed references use the daily estimates.
 theme_set(theme_minimal(base_size = 12) +
@@ -91,5 +91,5 @@ fig <- curves / maps + plot_annotation(
   title = "Model D predicts more high rates, especially in the Southwest",
   caption = "Each 100 km cell compares the same reach-months. Daily estimates and monthly conditions differ in temporal support.",
   theme = theme(plot.title = element_text(face = "bold", size = 17)))
-ggsave("figures/01af_gate5_upper_tail.png", fig, width = 11, height = 9,
+ggsave("figures/B1_metabolism_prediction_and_validation/01af_gate5_upper_tail.png", fig, width = 11, height = 9,
        dpi = 200, bg = "white", device = ragg::agg_png)

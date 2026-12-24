@@ -47,7 +47,7 @@ summary <- d |> group_by(process) |>
             mean_star_minus_D = mean(exclusion_gain, na.rm = TRUE),
             floor_gain_affected = mean(floor_gain[zero_months > 0]),
             exclusion_gain_affected = mean(exclusion_gain[zero_months > 0], na.rm = TRUE))
-write_csv(summary, "figures/01ag_gate6.csv")
+write_csv(summary, "figures/B1_metabolism_prediction_and_validation/01ag_gate6.csv")
 print(count(d, process, zero_months), n = Inf)
 
 patterns <- function(data, ...) {
@@ -92,7 +92,7 @@ gains <- lines_by_area(c("floor_gain", "exclusion_gain"),
   labs(x = "Lower bound of upstream area band (km²)")
 fig <- zeros / gains + plot_annotation(
   caption = "Each area band spans one power of ten. Vertical scales differ by process. D* omits zero months.")
-ggsave("figures/01ag_gate6_area.png", fig, width = 11, height = 8, dpi = 200,
+ggsave("figures/B1_metabolism_prediction_and_validation/01ag_gate6_area.png", fig, width = 11, height = 8, dpi = 200,
        bg = "white", device = ragg::agg_png)
 
 # Use separate colour scales to reveal the smaller changes in GPP.
@@ -110,5 +110,5 @@ maps <- function(p) {
 fig <- maps("GPP") / maps("ER") + plot_annotation(
   title = "Mean increase in annual rate by 100 km cell (g O₂ m⁻² d⁻¹)",
   caption = "Scales differ by process. D* minus D excludes all-zero reaches. Grey indicates no paired estimate.")
-ggsave("figures/01ag_gate6_map.png", fig, width = 11, height = 8, dpi = 200,
+ggsave("figures/B1_metabolism_prediction_and_validation/01ag_gate6_map.png", fig, width = 11, height = 8, dpi = 200,
        bg = "white", device = ragg::agg_png)

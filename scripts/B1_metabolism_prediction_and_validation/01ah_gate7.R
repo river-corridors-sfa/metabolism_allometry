@@ -91,7 +91,7 @@ report <- bind_rows(coverage(net) |> mutate(group = "Network"),
                     coverage(net, decade) |> mutate(group = paste0("Area 1e", decade, " to <1e", decade+1)),
                     coverage(net, huc2) |> mutate(group = paste("HUC2", huc2))) |>
   select(group, everything(), -decade, -huc2)
-write_csv(report, "figures/01ah_gate7.csv")
+write_csv(report, "figures/B1_metabolism_prediction_and_validation/01ah_gate7.csv")
 print(huc |> summarise(hucs = n(), gap = sum(hydro_gap > 0), local = sum(ER_local_NA > 0),
                        affected = sum(ER_affected > 0), downstream_only = sum(ER_local_NA == 0 & ER_affected > 0),
                        median_ER = median(ER_mean_pct), max_ER = max(ER_mean_pct)), width = Inf)
@@ -116,7 +116,7 @@ maps <- (map_metric("hydro_pct", "Reaches with an upstream routing gap (%)", "#1
      map_metric("ER_mean_pct", "Mean retained area without ER (%)", "#A23912")) +
   plot_annotation(title = "Upstream coverage by focal HUC8",
                   caption = "Each reach has equal weight. Scales vary by panel. White areas are outside the retained HUC8s. GPP is available throughout the retained network.")
-ggsave("figures/01ah_gate7_huc8.png", maps, width = 12, height = 9, dpi = 190,
+ggsave("figures/B1_metabolism_prediction_and_validation/01ah_gate7_huc8.png", maps, width = 12, height = 9, dpi = 190,
        bg = "white", device = ragg::agg_png)
 
 size <- coverage(net, decade) |>
@@ -137,5 +137,5 @@ plots <- plot_size(select(size, decade, Hydrography, ER, GPP), "Reaches with any
   plot_layout(guides = "collect") +
   plot_annotation(caption = "Each band spans a factor of ten. Hydrography uses full MERIT drainage area. ER and GPP use retained area only.",
                   theme = theme(legend.position = "bottom"))
-ggsave("figures/01ah_gate7_size.png", plots, width = 11, height = 5, dpi = 190,
+ggsave("figures/B1_metabolism_prediction_and_validation/01ah_gate7_size.png", plots, width = 11, height = 5, dpi = 190,
        bg = "white", device = ragg::agg_png)

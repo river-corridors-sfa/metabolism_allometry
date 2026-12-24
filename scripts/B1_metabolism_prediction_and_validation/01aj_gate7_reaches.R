@@ -38,7 +38,7 @@ draw_huc <- function(id) {
     theme(plot.title = element_text(face="bold", size=17),plot.subtitle=element_text(margin=margin(5,0,12,0)),
           plot.margin = margin(15,16,12,16))
 }
-png("figures/01aj_missing_reaches.png",width=2400,height=1550,res=180,bg="white")
+png("figures/B1_metabolism_prediction_and_validation/01aj_missing_reaches.png",width=2400,height=1550,res=180,bg="white")
 grid::grid.newpage()
 for(i in 1:2) print(draw_huc(ids[i]),vp=grid::viewport(x=(i-.5)/2,y=.54,width=.49,height=.91))
 grid::grid.text("Missing annual ER",x=.39,y=.055,gp=grid::gpar(col="#fa1740",fontface=2,fontsize=14))

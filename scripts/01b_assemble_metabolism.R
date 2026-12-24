@@ -1,3 +1,4 @@
+# Legacy monthly assembly for historical 03/04c/07 reproduction only. See 01an for annual D.
 ## This script assembles the raw Maavara monthly metabolism prediction files into
 ## one long-form dataset with one row per COMID-month. We keep this step separate
 ## from spatial processing so later scripts can use a consistent metabolism table

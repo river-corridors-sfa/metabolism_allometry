@@ -1,5 +1,6 @@
 ## 04c_build_huc08_index.R
 ##
+## B1 uses only the spatial fields. Monthly coverage columns are historical.
 ## PURPOSE
 ## Build small, durable HUC8 resources for downstream filtering and mapping.
 ## The spatial assignment already exists on the filtered MERIT data (`huc`),

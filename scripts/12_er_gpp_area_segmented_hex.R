@@ -1,4 +1,5 @@
 # 12_er_gpp_area_segmented_hex.R
+# Historical monthly fit. Its saved summaries feed legacy figures only.
 # Run from the project root after 07. Fit one log-log breakpoint separately
 # for GPP and ER using the full 07 reach-month input (not the sampled RF
 # predictions from 18), saving a two-panel viridis hex figure.

@@ -18,7 +18,7 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 ### Code review and rewrite workstream
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
-- [current] B1 — Gate 5 continental prediction plausibility, pending Chat review.
+- [current] B1 — Gate 6 annual aggregation and zero-rate sensitivity, pending Chat review.
 - [next] B2 — Check spatial keys and network routing, including cross-boundary paths.
 - [next] B3 — Review cumulative metabolism and completeness criteria.
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
@@ -26,7 +26,7 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 Scientific gates: Gate 1 training distributions passed → Gate 2 eligibility conditionally passed → Gate 3 model modifications passed → Gate 4 predictive performance conditionally passed.
 
-- Gate 5: Continental prediction plausibility.
+- Gate 5: Continental prediction plausibility conditionally passed without an upper cap.
 - Gate 6: Annual aggregation and zero-rate sensitivity. Compare day-weighted annual means under A, D and D excluding zeros (diagnostic only). Evaluate annual correction magnitude, zero persistence, watershed-size dependence and geographic patterns.
 - Gate 7: Network completeness.
 - Gate 8: Completeness sensitivity.
@@ -34,13 +34,14 @@ Scientific gates: Gate 1 training distributions passed → Gate 2 eligibility co
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: Compared the upper tails of daily estimates, published OG and D in B1.5a. Prediction completeness passed. Gate 5 remains open.
+Last work: B1.6 saved annual reach rates and compared the effects of retaining or excluding zeros.
 
-Next step: Return Gate 5 to Chat for review. Hold annual aggregation, network accumulation and allometry.
+Next step: Review Gate 6 with Chat before network completeness, accumulation or allometry.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-24 | Gate 5 conditionally passed with uncapped D preferred. | Complete predictions and no established physiological ceiling. A daily quantile cannot justify censoring rates for monthly conditions. | Weak spatial transfer, elevated southwestern tails and persistent ER zeros remain limitations. |
 | 2026-12-24 | Prediction completeness passed. D remains preferred. Retain A versus D allometric comparisons as internal robustness checks where practical. | All 175,116 modeled reaches have 12 months for both processes. | Disclose material sensitivities in the manuscript and avoid unnecessary supplementary analyses. |
 | 2026-12-24 | Gate 4 conditionally passed. Prefer D and retain A for sensitivity where computationally practical. Retire B and C. | D preserves the training population and imposes nonnegative rates with less pooled bias than C. | Weak spatial transferability remains a manuscript limitation. ER bias increases relative to A. |
 | 2026-12-23 | Reject B (positive-only training). | In commit `83f231e`, B raised RMSE vs A from 1.945 to 2.038 for GPP and 2.615 to 3.293 for ER. Bias was positive in all six area bands for both processes. | Retain as historical evidence only. |
@@ -135,7 +136,7 @@ Commit `6f7c734` preserves the previous 01ac and 01ad code, tables and figures. 
 
 Paired monthly means (20,578 site-year-months) reduced absolute errors but left weak GPP transfer. Removing area raised equal-site GPP RMSE 6.7% daily and 7.3% monthly, and lowered ER RMSE 1.5% and 1.7%. Monthly GPP bias at 10⁴–<10⁵ km² was −0.27 for OG and −2.07 for A. At 10⁵–<10⁶ km² it was +0.52 and −3.86 (10 sites). Only three sites represented ≥10⁶ km².
 
-### B1.5 — Gate 5 continental prediction plausibility (Chat review pending)
+### B1.5 — Gate 5 continental prediction plausibility (conditionally passed)
 
 [Prediction script](../scripts/01ad_gate5.py) · [Diagnostics](../scripts/01ae_gate5.R) · [Summary](../figures/01ae_gate5.csv) · [Spatial patterns](../figures/01ae_gate5_map.png) · [Month and upstream area](../figures/01ae_gate5_season.png)
 
@@ -147,9 +148,9 @@ Run 01ad with the B1.4 environment and off build, then `Rscript scripts/01ae_gat
 - Among 100 km grid cells with ≥100 reaches, the highest GPP frequency was 4.10% in western Colorado. ER reached 38.2% in northern Kansas (242 reaches, mean increase 1.33 across all reach-months). Elevated ER corrections also occur in the southern Appalachians and Southwest.
 - D lifts the minima from −3.67 and −18.95 to zero. GPP/ER medians (2.50/3.75), 99th percentiles (27.07/26.70) and maxima (63.37/77.16) are unchanged. GPP exceeds 30 in 13,405 cases (0.64%). No optional upper cap was applied.
 
-**Recommendation for Chat:** Conditional advance only. GPP changes are small overall but size-dependent. ER corrections are locally substantial and persistent. Interpret D as constrained predictions. A zero cannot establish inactivity, and complete predictions cannot establish spatial skill. Retain A sensitivity for size and regional effects, especially ER. Review the upper tails separately from the floor. No annual rates, network sums or allometric fits were generated.
+**Gate 5 interpretation.** GPP changes are small overall but size-dependent. ER corrections are locally substantial and persistent. Interpret D as constrained predictions. A zero cannot establish inactivity, and complete predictions cannot establish spatial skill. Retain A sensitivity for size and regional effects, especially ER. Review the upper tails separately from the floor. No annual rates, network sums or allometric fits were generated.
 
-### B1.5a — Upper-tail plausibility (open for Chat review)
+### B1.5a — Upper-tail plausibility (conditionally passed)
 
 Run [01af](../scripts/01af_gate5_upper_tail.R) after B1.5 for the [summary](../figures/01af_gate5_upper_tail.csv) and [figure](../figures/01af_gate5_upper_tail.png). The script uses saved D and published mean-flow OG, matched one-to-one on all 2,101,392 COMID-months per process. It prints paired crossings by month and area and regional extremes. No retraining or upper cap.
 
@@ -159,7 +160,20 @@ Use all 490,358 daily source estimates before splitting, with ER sign reversed. 
 - The largest net count increases occurred at 100–<1,000 km² (+21,808 GPP and +14,094 ER). The largest frequency increases occurred at 1,000–<10,000 km² (+3.97 and +3.59 percentage points). At 100,000–<1 million km² frequencies fell by 3.74 and 1.66 points.
 - Net increases peaked in June for GPP (+5.09 points) and July for ER (+3.33). Among 100 km cells with ≥100 reaches, the largest increases for both occurred near 115.34°W, 34.50°N in southeastern California (+28.1 and +26.4 points). Nearby Arizona cells also showed large increases.
 
-**Recommendation:** Keep D uncapped pending targeted review of low-flow conditions and predictor support in southwestern hotspots. The shift extends beyond isolated maxima and merits investigation given weak spatial transfer. Neither the daily percentiles nor the lower OG extremes establish a defensible ceiling. Gate 5 remains open.
+**Recommendation:** Keep D uncapped pending targeted review of low-flow conditions and predictor support in southwestern hotspots. The shift extends beyond isolated maxima and merits investigation given weak spatial transfer. Neither the daily percentiles nor the lower OG extremes establish a defensible ceiling. Gate 5 passed conditionally without a cap.
+
+### B1.6 — Annual aggregation and zero-rate sensitivity (Chat review pending)
+
+Run [01ag](../scripts/01ag_gate6.R) from the repository root using saved Gate 5 predictions and locations. [Summary](../figures/01ag_gate6.csv) · [Area and persistence](../figures/01ag_gate6_area.png) · [Spatial comparison](../figures/01ag_gate6_map.png).
+
+Local `data/processed/01ag_gate6_annual.rds` has 350,232 unique COMID–process rows with upstream area (km²), missing and zero month counts, positive days and annual mean daily rates (g O₂ m⁻² d⁻¹). Weight each month by non-leap calendar days. A includes negatives and D includes zeros, both divided by 365. D* (`D_star`) divides D's weighted sum by days in positive months only. All-zero years yield NA under D*. A genuinely missing month propagates to all three rates. No monthly predictions were missing. National and cell summaries weight reaches equally.
+
+- A and D each cover 175,116 reaches per process. A has 49 negative GPP and 8,347 negative ER annual means. GPP averages 4.6933 under A, 4.6945 under D and 4.6997 under D*. Of 5,014 reaches with zero GPP in at least one month, 69 have six or more zero months and none have twelve.
+- ER averages 5.7399 under A and 5.8724 under D. Of 30,434 reaches with at least one zero, 11,476 have six or more and 3,083 have twelve. D* retains 172,033 reaches. Their paired D mean is 5.9777 and D* is 6.1290 (+0.1513). The remaining 0.1052 difference from the full D mean comes from dropping all-zero reaches.
+- GPP zero occurrence rises from 1.09% at 10–<100 km² to 33.9% at ≥1 million km², but mean D minus A reaches only 0.0149 in the largest band. ER zero occurrence and D minus A peak at 10,000–<100,000 km² (22.1%, +0.222). Paired D* minus D peaks one band higher for both processes (+0.0534 GPP and +0.244 ER).
+- The central Plains stand out for ER. Among 100 km cells with at least 100 reaches, a northern Kansas cell (242 reaches) has the largest ER increases under both comparisons (+1.34 and +1.25). In that cell 55% have six or more zero months and 14% have twelve. Maps include sparsely sampled cells, where individual reaches can dominate.
+
+**Recommendation:** Retain D for annual means and A for sensitivity. D* changes the time represented and selectively removes reaches. Keep it diagnostic only. An imposed zero cannot establish inactivity. Review persistent ER zeros before network analysis.
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 
@@ -192,6 +206,7 @@ Median represented routing components increase from 1 to 3 to 44. Allowing separ
 ## Candidate transferable lessons
 | Date | Proposed paper-agnostic rule | Evidence | Status |
 |---|---|---|---|
+| 2026-12-24 | When a sensitivity treatment changes coverage, separate within-unit changes from changes in sample composition. | Excluding zero months raised paired ER by 0.1513 and dropping all-zero reaches added 0.1052 to the apparent difference. | Candidate, not adopted |
 | 2026-12-23 | Separate project progress and decisions from figure reproduction notes. | The previous record reproduced two figures but omitted drafting status and the review entry point. | Candidate, not adopted |
 | 2026-12-23 | Resume scientific work immediately after verification or synchronization succeeds. | The state check led directly into B1.1. | Candidate, not adopted |
 | 2026-12-23 | Match review depth to methodological ownership and researcher confidence. | B1 pairs targeted Python review with manual R reconstruction. | Candidate, not adopted |

@@ -19,14 +19,14 @@ Next step: Check the draft outline against the working sequence and flag panels 
 ### Code review and rewrite workstream
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
 - [done] B1 — Gates 8 and 9 passed. Annual Model D and the 10% screen are approved.
-- [current] B2 — Attribution, dimensions and network integrity passed. Peter to review the [consolidated workflow](#b24--spatial-workflow-consolidation) before closure.
-- [next] B3 — Review cumulative metabolism and completeness criteria.
+- [done] B2 — Chat approved B2.4. Peter’s manual script review is tracked separately and remains unconfirmed.
+- [current] B3 — [Annual allometry input](#b3--cumulative-metabolism-and-analytical-inputs) verified and ready for Chat review.
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
 - [next] B5 — Regenerate figures from verified inputs and review repository hygiene.
 
-Last work: B2.3 passed Chat review. Consolidated steps 02–06 for manual review.
+Last work: Consolidated step 07 around the approved annual reader. All B1/B2 eligible rows reproduced.
 
-Next step: Review B2.4 with Peter and Chat. Keep B2 open until approved. B3 starts from the annual reader.
+Next step: Chat review of B3 before B4. Track Peter’s B2 manual review independently.
 
 Revise existing files in place and use Git history for superseded work. Retain only diagnostics that inform a decision.
 
@@ -48,6 +48,8 @@ B1 is complete. Update this section whenever an approved method changes, record 
 | B2.1b. Spatial attribution | Keep the step 03 domain. In 04c assign each intact flowline to the detailed WBD HUC8 with the greatest summed intersection length in CONUS Albers (EPSG:5070). Break exact ties by lowest HUC8. Retain and flag ties, no majority, outside destinations and disjoint pairs. Keep COMID joins and cross-boundary routing. | Passed |
 | B2.2. Physical dimensions | Retain MERIT local area (km²) with 66 verified Dryad supplements and all 116 disjoint pairs. Compute surface (m²) as Dryad length (km) × 1,000 × width (m). Treat width as a discharge-related proxy with uncertain accuracy, especially on large rivers. | Passed |
 | B2.3. Network integrity | Use direct MERIT NextDownID edges within the selected domain. Measure truncated upstream drainage against MERIT uparea. A missing downstream edge alone does not disqualify a reach. Apply all three screens after routing. | Passed |
+| B2.4. Spatial workflow | Run [02 through 06](#b24--spatial-workflow-consolidation) in order to publish the annual reader input. | Chat approved. Peter’s manual review unconfirmed. |
+| B3. Analytical input | Step 07 verifies the approved balances and screens and exports eligible annual reach–process rows with stream order, HUC hierarchy and physical areas. | Implementation awaiting Chat review |
 
 ## Material AI contributions
 
@@ -59,10 +61,12 @@ Maintain this record for publication disclosure when AI assistance materially af
 - **B2.2, December 2026.** Codex compared source attributes and geometry, routed flagged contributions, audited extreme surface estimates and drafted the assessment. No production changes.
 - **B2.3, December 2026.** Codex checked raw MERIT pointers and exit paths, verified the saved step 05 pairs, independently summed upstream contributions and compared the historical and current screens.
 - **B2.4, December 2026.** Codex simplified the production R sequence, removed legacy reports and the single-HUC prototype, and compared rebuilt products with the approved snapshot.
+- **B3, December 2026.** Codex replaced the monthly step 07 notebook, checked local flux, matched support and eligibility, and verified the annual export against the reader and raw MERIT stream order.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-24 | Chat approved B2.4. Use the consolidated spatial workflow. | The rebuild reproduced every annual observation and direct connection. | Peter’s manual review has not been confirmed. |
 | 2026-12-24 | B2.3 passed Chat review. Retain direct routing and the existing completeness screens. | All edges and upstream pairs verified. No bridging or additional exclusions. | Missing surface and flux beyond a domain cut remain unknown. |
 | 2026-12-24 | B2.2 passed Chat review. Retain physical inputs and existing flags without caps or exclusions. | COMID checks and geometry measurements support the source dimensions. | Width uncertainty propagates to stream surface, aquatic coverage and flux. |
 | 2026-12-24 | B2.1b passed Chat review. Use greatest flowline length for focal HUC8 membership after domain selection. | Replaces point placement for analysis while preserving entire reaches and upstream support. | Six destinations have partial coverage. Geometry flags remain for review. |
@@ -95,8 +99,8 @@ Paths are relative to the repository root. Local processed data may be absent fr
 | Spatial key and maps | `data/processed/04c_no_uparea_comid_huc08_key.rds`, `04c_huc08_boundaries.gpkg`, `04c_no_uparea_huc08_summary.csv` in the same directory | One row per COMID in the key. Simplified boundaries for display. Step 03 coverage is a domain diagnostic only. |
 | Directed network | `data/processed/merit_data/05_edges_downstream.rds` | Direct edges. Use the full annual reader for the node universe, including isolated reaches. |
 | B3 annual observations | [read_b1_metabolism.R](../scripts/B1_metabolism_prediction_and_validation/read_b1_metabolism.R) → `data/processed/01an_b1_metabolism.rds` | Authoritative annual COMID × process input. See [B1.9](#b19--final-methodology-and-b1-closure) for units and fields. |
-| Historical monthly observations | `scripts/07_calculate_huc8_allometric_scaling.Rmd`, `data/processed/07_no_uparea_huc08_allometry_input.rds` | Check exclusions against `data/processed/07_no_uparea_screen_attrition.csv`. |
-| Fit diagnostics | `scripts/08_huc8_fit_stability.R`, `scripts/261217_score_breakpoints.R` | Starting points for B4. |
+| B3 allometry input | [07_build_allometry_input.R](../scripts/07_build_allometry_input.R) → `data/processed/07_annual_allometry_input.rds` | Sole analytical input for B4 and subsequent annual figures. Both processes, one row per eligible COMID and process. |
+| Fit diagnostics | `scripts/08_huc8_fit_stability.R`, `scripts/261217_score_breakpoints.R` | Historical references for B4. Adapt to annual step 07 before use. |
 
 ### B1.2 — Negative training rates
 
@@ -240,7 +244,7 @@ Run [01ak routing](../scripts/B1_metabolism_prediction_and_validation/01ak_gate8
 
 ### B1.9 — Final methodology and B1 closure
 
-**Authoritative input.** From the repository root, source [read_b1_metabolism.R](../scripts/B1_metabolism_prediction_and_validation/read_b1_metabolism.R) and call `read_b1_metabolism()`. The sole downstream metabolism file is `data/processed/01an_b1_metabolism.rds`. The default reader returns 319,780 eligible annual observations (163,131 GPP and 156,649 ER), with 1,898 HUC8s represented for each after B2.1b. The historical 1,871 and 1,861 HUC8s in the Gate 8 fit diagnostic reflect separate sample size and range requirements. They do not filter this input.
+**Authoritative input.** From the repository root, source [read_b1_metabolism.R](../scripts/B1_metabolism_prediction_and_validation/read_b1_metabolism.R) and call `read_b1_metabolism()`. The authoritative metabolism source for step 07 is `data/processed/01an_b1_metabolism.rds`. The default reader returns 319,780 eligible annual observations (163,131 GPP and 156,649 ER), with 1,898 HUC8s represented for each after B2.1b. The historical 1,871 and 1,861 HUC8s in the Gate 8 fit diagnostic reflect separate sample size and range requirements. They do not filter this input.
 
 For spatial work use `read_b1_metabolism(all_nodes = TRUE)`. It returns 327,912 rows keyed by COMID and process, including 163,956 distinct nodes, 162,677 retained edges and 2,691 cross-HUC8 edges under length assignment (2,737 under point assignment). Use one row per COMID for topology. A missing downstream_COMID denotes an exit from the retained graph, potentially a truncated path. HUC codes are text. The eligible flag applies to the focal observation only. Never remove nodes before routing.
 
@@ -311,6 +315,8 @@ The combined flags exceed 10% of represented land at 52 GPP and 51 ER eligible d
 
 ### B2.4 — Spatial workflow consolidation
 
+Chat approved the workflow. Peter’s independent manual review is unconfirmed.
+
 From the repository root run each script with `Rscript` in this order. The numbering preserves references to the original steps.
 
 1. [02](../scripts/02_crop_merit_to_conus.R) selects whole MERIT features using the Natural Earth mask.
@@ -326,6 +332,14 @@ From the repository root run each script with `Rscript` in this order. The numbe
 
 **B3 handoff.** Use `read_b1_metabolism(all_nodes = TRUE)` for network checks and `read_b1_metabolism()` for eligible observations. Never sum already cumulative observations across nested watersheds. The old `06_upstream_drainage_missing.rds` is superseded.
 
+### B3 — Cumulative metabolism and analytical inputs
+
+**Build.** After step 06 run `Rscript scripts/07_build_allometry_input.R` from the repository root. For B4 and annual figures use `readRDS("data/processed/07_annual_allometry_input.rds")`. Use the full B1 reader for network audits. The old step 07 notebook and HTML are in Git history. The monthly `07_no_uparea_*` artifacts and scripts that consume them are historical only.
+
+**Checks.** On all 327,912 reach–process rows, local flux (g O₂/day) equals annual rate (g O₂/m²/day) times local surface (m²). For each process, each saved cumulative total matched the sum of immediate upstream totals plus the focal contribution. The same valid-rate indicator controls contributions to flux, catchment area and stream surface. Missing rates retain NA local flux and contribute zero to all three balances. Physical totals remain intact. Step 07 independently reconstructed the hydrographic deficit against MERIT upstream area and the terrestrial and aquatic deficits against routed land and surface. Applying ≤10% to each reproduced every eligibility flag. No rerouting, sensitivity runs or fits.
+
+**Verified export.** All original columns matched the default annual reader exactly after saving and reloading. The 319,780 observations comprise 163,131 GPP and 156,649 ER, each spanning 1,898 HUC8s. Keep the 564 eligible ER rows with missing focal flux because upstream support meets the approved criteria. Stream order matched raw MERIT by COMID. HUC2, HUC4, HUC6 and HUC8 are text. The primary x and y are `represented_area_km2` and `cumulative_flux_g_o2_d`. Retain `represented_surface_m2`, local and routed physical areas, and `merit_uparea_km2` for figures and sensitivity. Stop for Chat review before B4.
+
 ### Historical Figure 3 — CONUS HUC8 maps and distributions
 
 Run `Rscript scripts/261222_figure_3.R` from the repository root. The script writes [PNG](../figures/figure_3_huc8_maps_densities.png) and [PDF](../figures/figure_3_huc8_maps_densities.pdf) versions of one composite. Earlier exports remain separate.
@@ -339,7 +353,7 @@ The three rows show breakpoint area (km²), below-breakpoint slope and above-bre
 
 ### Historical H2 — Variation in allometric exponents across watershed scales
 
-Run `Rscript scripts/261222_h2.R` from the project root after step 07 with the six-predictor no-uparea inputs. Outputs are one composite ([PNG](../figures/h2.png), [PDF](../figures/h2.pdf)) and [fit diagnostics](../figures/h2_fits.csv). Read IDs as text.
+Run `Rscript scripts/261222_h2.R` from the project root after the archived monthly step 07 with the six-predictor no-uparea inputs. Outputs are one composite ([PNG](../figures/h2.png), [PDF](../figures/h2.pdf)) and [fit diagnostics](../figures/h2_fits.csv). Read IDs as text.
 
 Pool months for one OLS slope of log10 cumulative daily flux against log10 cumulative drainage area per process and HUC. Regroup focal reaches by code prefix and refit from observations at each level. Preserve step 07 upstream paths across boundaries, positive values and under 10% missing area and metabolism each. Require 20 distinct drainage areas spanning at least one decade. Use step 04c WBD areas and USGS WBD MapServer layers 2 and 1 for full parent areas. Legacy 0415 lacks a current HUC4 area and is omitted only at HUC4.
 

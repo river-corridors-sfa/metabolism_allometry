@@ -18,7 +18,7 @@ Next step: Check the draft outline against the working sequence and flag panels 
 
 ### Code review and rewrite workstream
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
-- [current] B1 — Gate 6 annual aggregation and zero-rate sensitivity, pending Chat review.
+- [current] B1 — Gate 7 network completeness, pending Chat review.
 - [next] B2 — Check spatial keys and network routing, including cross-boundary paths.
 - [next] B3 — Review cumulative metabolism and completeness criteria.
 - [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
@@ -27,20 +27,21 @@ Next step: Check the draft outline against the working sequence and flag panels 
 Scientific gates: Gate 1 training distributions passed → Gate 2 eligibility conditionally passed → Gate 3 model modifications passed → Gate 4 predictive performance conditionally passed.
 
 - Gate 5: Continental prediction plausibility conditionally passed without an upper cap.
-- Gate 6: Annual aggregation and zero-rate sensitivity. Compare day-weighted annual means under A, D and D excluding zeros (diagnostic only). Evaluate annual correction magnitude, zero persistence, watershed-size dependence and geographic patterns.
-- Gate 7: Network completeness.
+- Gate 6: Annual aggregation passed. Keep partial-year zeros. Set all-zero years to NA separately by process.
+- Gate 7: Network completeness pending Chat review.
 - Gate 8: Completeness sensitivity.
 - Gate 9: Final methodology.
 
 Each block follows understand → challenge → manually rewrite → verify. All results remain open to revision.
 
-Last work: B1.6 saved annual reach rates and compared the effects of retaining or excluding zeros.
+Last work: B1.7 finalized annual D and traced missing support through the retained network.
 
-Next step: Review Gate 6 with Chat before network completeness, accumulation or allometry.
+Next step: Review Gate 7 with Chat, especially area sources and HUC attribution, before completeness sensitivity or allometry.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-24 | Gate 6 passed. Use day-weighted D with all-zero years missing. | Keep seasonal zeros in the denominator. Twelve imposed zeros provide no positive rate support. | Retain the node and flag missing support downstream. This decision cannot establish true biological inactivity. |
 | 2026-12-24 | Gate 5 conditionally passed with uncapped D preferred. | Complete predictions and no established physiological ceiling. A daily quantile cannot justify censoring rates for monthly conditions. | Weak spatial transfer, elevated southwestern tails and persistent ER zeros remain limitations. |
 | 2026-12-24 | Prediction completeness passed. D remains preferred. Retain A versus D allometric comparisons as internal robustness checks where practical. | All 175,116 modeled reaches have 12 months for both processes. | Disclose material sensitivities in the manuscript and avoid unnecessary supplementary analyses. |
 | 2026-12-24 | Gate 4 conditionally passed. Prefer D and retain A for sensitivity where computationally practical. Retire B and C. | D preserves the training population and imposes nonnegative rates with less pooled bias than C. | Weak spatial transferability remains a manuscript limitation. ER bias increases relative to A. |
@@ -162,7 +163,7 @@ Use all 490,358 daily source estimates before splitting, with ER sign reversed. 
 
 **Recommendation:** Keep D uncapped pending targeted review of low-flow conditions and predictor support in southwestern hotspots. The shift extends beyond isolated maxima and merits investigation given weak spatial transfer. Neither the daily percentiles nor the lower OG extremes establish a defensible ceiling. Gate 5 passed conditionally without a cap.
 
-### B1.6 — Annual aggregation and zero-rate sensitivity (Chat review pending)
+### B1.6 — Annual aggregation and zero-rate sensitivity (passed)
 
 Run [01ag](../scripts/01ag_gate6.R) from the repository root using saved Gate 5 predictions and locations. [Summary](../figures/01ag_gate6.csv) · [Area and persistence](../figures/01ag_gate6_area.png) · [Spatial comparison](../figures/01ag_gate6_map.png).
 
@@ -173,7 +174,22 @@ Local `data/processed/01ag_gate6_annual.rds` has 350,232 unique COMID–process 
 - GPP zero occurrence rises from 1.09% at 10–<100 km² to 33.9% at ≥1 million km², but mean D minus A reaches only 0.0149 in the largest band. ER zero occurrence and D minus A peak at 10,000–<100,000 km² (22.1%, +0.222). Paired D* minus D peaks one band higher for both processes (+0.0534 GPP and +0.244 ER).
 - The central Plains stand out for ER. Among 100 km cells with at least 100 reaches, a northern Kansas cell (242 reaches) has the largest ER increases under both comparisons (+1.34 and +1.25). In that cell 55% have six or more zero months and 14% have twelve. Maps include sparsely sampled cells, where individual reaches can dominate.
 
-**Recommendation:** Retain D for annual means and A for sensitivity. D* changes the time represented and selectively removes reaches. Keep it diagnostic only. An imposed zero cannot establish inactivity. Review persistent ER zeros before network analysis.
+**Final rule:** Use `D_final` in `data/processed/01ah_annual_final.rds`. This preserves every 01ag column and row. Keep zeros in the 365-day mean when any month is positive. Set the annual rate to NA for twelve zero months or any missing prediction, independently by process. A remains a sensitivity reference and D* is diagnostic only. All 175,116 GPP rates and 172,033 ER rates remain available. The original D column retains the all-zero years.
+
+### B1.7 — Network completeness (Chat review pending)
+
+Run [01ah](../scripts/01ah_gate7.R) from the root. [Summary by network, area and HUC2](../figures/01ah_gate7.csv) · [HUC8 maps](../figures/01ah_gate7_huc8.png) · [Area bands](../figures/01ah_gate7_size.png). Local reach and watershed results are `data/processed/01ah_network_coverage.rds` and `data/processed/01ah_huc8_coverage.rds`.
+
+**Scope and verification.** The existing step 03 domain already reflects spatial matching, 75% HUC coverage and minimum 10-flowline filters. It contains 163,956 of 175,116 modeled reaches across 1,894 HUC8s. Keep all 162,677 step 05 edges, including 2,737 crossing HUC8s. The graph is acyclic. Upstream counts include the focal reach and continue across boundaries. Total and missing ER counts matched the saved 29,292,992 step 05 pairs for every focal reach. DBF upstream IDs differed from integers by at most 3 × 10⁻⁸ and were rounded after checking precision. No edges were added to bridge gaps.
+
+**Two denominators.** Steps 06–07 estimate missing drainage as the positive shortfall of summed retained local catchment area relative to MERIT uparea. We also retain signed residuals and identify routing breaks independently from absent upstream IDs. For each process, missing metabolism support is the share of retained catchment area belonging to reaches without a final rate. Width and length are positive and available throughout this network. Catchment area measures spatial support, not missing flux or stream surface area. Do not add these percentages. Group by focal flowline HUC and weight reaches equally. Overlapping upstream basins make these averages distinct from unique land-area fractions.
+
+**Audit flags for review.** Filtered polygon and flowline HUCs disagree for 742 IDs. Another 66 flowlines lack a filtered catchment. The legacy sum drops their areas, affecting 943 upstream sets and leaving 50 with zero denominator. The reported comparison uses Dryad unitarea only for these 66, with agreement within 10⁻⁷ km² on overlaps. This supplies an area attribute without restoring a polygon. Legacy mean hydrographic shortfall is 0.272% versus 0.231% with supplementation. ER missing shares can differ locally by 29.6 percentage points. Both calculations are saved. The topology has 132 missing incoming links and 663 nonzero downstream pointers leaving the graph. Effects beyond exits are unknown.
+
+- Hydrographic gaps reach 1,881 focal reaches in 112 HUC8s. Median missing drainage among these reaches is 7.77%. Elsewhere signed residuals are within 4 × 10⁻⁸ percentage points of zero.
+- GPP has no missing rates on retained reaches. Of 3,083 all-zero ER reaches, 77 lie outside this network. The other 3,006 affect themselves and 19,460 additional downstream reaches with valid local ER. Of 22,466 affected reaches (13.70%), 1,382 lack ER throughout their retained upstream set. Mean missing ER area is 1.746% over all focal reaches and 12.74% among affected reaches. Both hydrographic and ER gaps occur at 1,391 reaches.
+- Of 1,018 affected HUC8s, 173 have only inherited ER gaps. Mean missing ER area peaks regionally in Upper Mississippi (3.71%) and Missouri (3.64%). HUC8 07020008 has the highest reach mean (28.14%).
+- ER gap incidence rises from 1.76% at 10–<100 km² to all 295 reaches at ≥1 million km². In that largest band mean missing ER area is 3.70% of retained area and mean hydrographic shortfall is 3.49% of full area. Hydrographic shortfall peaks one band lower (7.87%). No new coverage screen, flux accumulation or allometric fit was applied.
 
 ### Figure 3 — CONUS HUC8 maps and distributions
 

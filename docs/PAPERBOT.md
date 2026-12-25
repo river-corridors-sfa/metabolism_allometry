@@ -20,13 +20,13 @@ Next step: Check the draft outline against the working sequence and flag panels 
 - [done] Initialized review on 2026-12-23. Scientific trust takes priority over computational efficiency.
 - [done] B1 — Gates 8 and 9 passed. Annual Model D and the 10% screen are approved.
 - [done] B2 — Chat approved B2.4. Peter’s manual script review is tracked separately and remains unconfirmed.
-- [current] B3 — [Annual allometry input](#b3--cumulative-metabolism-and-analytical-inputs) verified and ready for Chat review.
-- [next] B4 — Challenge allometric fits, breakpoint robustness, statistical dependence and hypothesis tests.
+- [done] B3 — Chat approved the annual step 07 allometry input.
+- [current] B4 — [B4.1 fitting review](#b41--allometric-fitting-methodology) ready for Chat. Hold B4.2 until review.
 - [next] B5 — Regenerate figures from verified inputs and review repository hygiene.
 
-Last work: Consolidated step 07 around the approved annual reader. All B1/B2 eligible rows reproduced.
+Last work: B3 passed Chat review. B4.1 assessed annual slope estimation and sensitivity to sampling and dependence.
 
-Next step: Chat review of B3 before B4. Track Peter’s B2 manual review independently.
+Next step: Review the proposed estimand and fitting requirements before B4.2. Peter’s B2 manual review remains unconfirmed.
 
 Revise existing files in place and use Git history for superseded work. Retain only diagnostics that inform a decision.
 
@@ -49,7 +49,7 @@ B1 is complete. Update this section whenever an approved method changes, record 
 | B2.2. Physical dimensions | Retain MERIT local area (km²) with 66 verified Dryad supplements and all 116 disjoint pairs. Compute surface (m²) as Dryad length (km) × 1,000 × width (m). Treat width as a discharge-related proxy with uncertain accuracy, especially on large rivers. | Passed |
 | B2.3. Network integrity | Use direct MERIT NextDownID edges within the selected domain. Measure truncated upstream drainage against MERIT uparea. A missing downstream edge alone does not disqualify a reach. Apply all three screens after routing. | Passed |
 | B2.4. Spatial workflow | Run [02 through 06](#b24--spatial-workflow-consolidation) in order to publish the annual reader input. | Chat approved. Peter’s manual review unconfirmed. |
-| B3. Analytical input | Step 07 verifies the approved balances and screens and exports eligible annual reach–process rows with stream order, HUC hierarchy and physical areas. | Implementation awaiting Chat review |
+| B3. Analytical input | Step 07 verifies the approved balances and screens and exports eligible annual reach–process rows with stream order, HUC hierarchy and physical areas. | Passed |
 
 ## Material AI contributions
 
@@ -62,10 +62,12 @@ Maintain this record for publication disclosure when AI assistance materially af
 - **B2.3, December 2026.** Codex checked raw MERIT pointers and exit paths, verified the saved step 05 pairs, independently summed upstream contributions and compared the historical and current screens.
 - **B2.4, December 2026.** Codex simplified the production R sequence, removed legacy reports and the single-HUC prototype, and compared rebuilt products with the approved snapshot.
 - **B3, December 2026.** Codex replaced the monthly step 07 notebook, checked local flux, matched support and eligibility, and verified the annual export against the reader and raw MERIT stream order.
+- **B4.1, December 2026.** Codex reviewed historical fits, calculated annual OLS and influence diagnostics from step 07 and drafted recommendations for researcher review. No production fit or threshold changes.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
 |---|---|---|---|
+| 2026-12-24 | B3 passed Chat review. Use the annual step 07 table for both processes. | All 319,780 eligible rows reproduce the reader. Local NA can coexist with valid cumulative support. | Fitting and uncertainty methods remain under review. |
 | 2026-12-24 | Chat approved B2.4. Use the consolidated spatial workflow. | The rebuild reproduced every annual observation and direct connection. | Peter’s manual review has not been confirmed. |
 | 2026-12-24 | B2.3 passed Chat review. Retain direct routing and the existing completeness screens. | All edges and upstream pairs verified. No bridging or additional exclusions. | Missing surface and flux beyond a domain cut remain unknown. |
 | 2026-12-24 | B2.2 passed Chat review. Retain physical inputs and existing flags without caps or exclusions. | COMID checks and geometry measurements support the source dimensions. | Width uncertainty propagates to stream surface, aquatic coverage and flux. |
@@ -338,7 +340,32 @@ From the repository root run each script with `Rscript` in this order. The numbe
 
 **Checks.** On all 327,912 reach–process rows, local flux (g O₂/day) equals annual rate (g O₂/m²/day) times local surface (m²). For each process, each saved cumulative total matched the sum of immediate upstream totals plus the focal contribution. The same valid-rate indicator controls contributions to flux, catchment area and stream surface. Missing rates retain NA local flux and contribute zero to all three balances. Physical totals remain intact. Step 07 independently reconstructed the hydrographic deficit against MERIT upstream area and the terrestrial and aquatic deficits against routed land and surface. Applying ≤10% to each reproduced every eligibility flag. No rerouting, sensitivity runs or fits.
 
-**Verified export.** All original columns matched the default annual reader exactly after saving and reloading. The 319,780 observations comprise 163,131 GPP and 156,649 ER, each spanning 1,898 HUC8s. Keep the 564 eligible ER rows with missing focal flux because upstream support meets the approved criteria. Stream order matched raw MERIT by COMID. HUC2, HUC4, HUC6 and HUC8 are text. The primary x and y are `represented_area_km2` and `cumulative_flux_g_o2_d`. Retain `represented_surface_m2`, local and routed physical areas, and `merit_uparea_km2` for figures and sensitivity. Stop for Chat review before B4.
+**Verified export.** All original columns matched the default annual reader exactly after saving and reloading. The 319,780 observations comprise 163,131 GPP and 156,649 ER, each spanning 1,898 HUC8s. Keep the 564 eligible ER rows with missing focal flux because upstream support meets the approved criteria. Stream order matched raw MERIT by COMID. HUC2, HUC4, HUC6 and HUC8 are text. The primary x and y are `represented_area_km2` and `cumulative_flux_g_o2_d`. Retain `represented_surface_m2`, local and routed physical areas, and `merit_uparea_km2` for figures and sensitivity. B3 passed Chat review.
+
+### B4.1 — Allometric fitting methodology
+
+**Proposed for Chat review.** For each process separately use one equally weighted annual observation per eligible focal COMID. Fit `lm(log10(cumulative_flux_g_o2_d) ~ log10(represented_area_km2))` with an intercept. Refit from individual rows within each HUC grouping. The exponent is the slope of mean log flux against log represented land area across sampled reaches. This directional model treats area as given and minimizes squared log residuals. It describes a single power law only where the log relationship is approximately straight. With curvature, report an overall slope specific to the observed size distribution. Shared support and modeled inputs limit causal interpretation. Do not normalize the response by surface area or substitute full MERIT area in the primary fit.
+
+**Script review.** [08](../scripts/08_huc8_fit_stability.R) uses centered OLS and section deletion. Its monthly screens, R² cutoff and slope classes are historical. [H2](../scripts/261222_h2.R) pools months with reach-clustered errors, which cannot address shared upstream contributions. Both use physical drainage area. [12](../scripts/12_er_gpp_area_segmented_hex.R) starts a continuous segmented fit at the median. The [HUC8 map script](../scripts/261202_no_uparea_huc8_breakpoint_maps.R) optimizes one knot over the central 80% with different minimum counts. [Gate 8](../scripts/B1_metabolism_prediction_and_validation/01al_gate8_sensitivity.R) profiles a hinge on represented area. A forced hinge can approximate smooth curvature and the best in-sample knot alone does not establish a transition. Defer breakpoint selection and side-specific support to separate review.
+
+**Annual diagnostics.** Used only `07_annual_allometry_input.rds`. All log inputs were finite. The continental OLS estimates reproduce the approved 10% Gate 8 results. For the weighting comparisons, assign each row inverse group size within process, grouping by HUC8 or by floor(log10 represented km²). These are different target populations. Equal decades heavily upweight rare large rivers.
+
+| Diagnostic | GPP | ER |
+|---|---:|---:|
+| Reach-weighted CONUS slope | 1.4057 | 1.4150 |
+| Equal total weight per HUC8 | 1.4067 | 1.4155 |
+| Equal total weight per occupied area decade | 1.2430 | 1.2440 |
+| Range omitting one HUC2 at a time | 1.400–1.412 | 1.406–1.422 |
+| HUC8s meeting both minima out of 1,898 | 1,872 | 1,862 |
+| Median eligible HUC8 sample size / log10 span | 74 / 2.25 | 71 / 2.23 |
+| HUC8s losing eligibility after some single deletion | 4 | 12 |
+| HUC8s with maximum absolute single-deletion slope change >0.10 | 33 | 56 |
+
+**Minimum support.** Retain ≥20 distinct represented areas and ≥1 decade of total span as a minimum for descriptive single slopes. The count rule excludes 25 GPP and 32 ER HUC8s. The span rule excludes one and four additional groups. Among passing groups, the central 80% spans less than one decade in 14 GPP and 37 ER HUC8s. Report count, distinct areas, span and largest absolute slope DFBETA (unstandardized) per fit. Deletion influence was evaluated on all baseline fits even if a deletion lost eligibility. The 0.10 summary is descriptive. Avoid automatic trimming, R² selection and slope-based exclusions.
+
+**Manuscript implications.** About 81–82% of rows have represented area below 1,000 km². Within the lowest occupied decade slopes are 2.57 GPP and 2.51 ER, versus 1.33 and 1.36 in the next. The continental slopes exceed one under all tested weightings, but a universal exponent across sizes is unsupported. No single reach shifts a continental slope by 0.00004. For HUC8s with 20–39 versus ≥100 rows, median maximum deletion shifts are 0.048 versus 0.012 GPP and 0.055 versus 0.013 ER. Slope IQRs decline from 0.183 to 0.075 GPP and 0.174 to 0.086 ER across HUC8 to HUC2. Larger groups also span more sizes and have thousands more rows. Narrower dispersion alone cannot distinguish ecological convergence from greater precision and different size composition. Compare similar size support and sample counts before making that attribution.
+
+**Dependence.** For 98.8% of GPP and 95.3% of ER observations the immediate downstream reach also appears in the same process table. For those pairs the median upstream share of downstream represented area is about 41%. Conventional independent-row standard errors, p-values and row bootstraps would ignore this overlap. Use regional deletion as a simple stability check, keeping descendants together for scale comparisons. With only 18 HUC2s and cross-boundary routing, these ranges are not confidence intervals. Treat HUC slopes as descriptive and reserve formal uncertainty for a separate dependence review. Stop for Chat before B4.2.
 
 ### Historical Figure 3 — CONUS HUC8 maps and distributions
 

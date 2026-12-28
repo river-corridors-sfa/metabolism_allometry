@@ -67,6 +67,7 @@ Maintain this record for publication disclosure when AI assistance materially af
 - **B4.1, December 2026.** Codex reviewed historical fits, calculated annual OLS and influence diagnostics from step 07 and drafted recommendations for researcher review. No production fit or threshold changes.
 - **B4.2, December 2026.** Codex adapted the Gate 8 knot search, compared regional prediction errors, tested initialization and support, and produced two diagnostic figures. The support proposal awaits researcher review.
 - **B4.2b, December 2026.** Codex extended step 09, compared matched HUC8 fits and geographic coverage, independently checked knot selection and produced the table and figure.
+- **Quantitative workflow, December 2026.** Codex reconciled the predicted COMIDs with the spatial selections and saved eligibility and fit records, checked flow conservation, and drew the composite Sankey in R.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
@@ -107,6 +108,7 @@ Paths are relative to the repository root. Local processed data may be absent fr
 | Directed network | `data/processed/merit_data/05_edges_downstream.rds` | Direct edges. Use the full annual reader for the node universe, including isolated reaches. |
 | B3 annual observations | [read_b1_metabolism.R](../scripts/B1_metabolism_prediction_and_validation/read_b1_metabolism.R) → `data/processed/01an_b1_metabolism.rds` | Authoritative annual COMID × process input. See [B1.9](#b19--final-methodology-and-b1-closure) for units and fields. |
 | B3 allometry input | [07_build_allometry_input.R](../scripts/07_build_allometry_input.R) → `data/processed/07_annual_allometry_input.rds` | Sole analytical input for B4 and subsequent annual figures. Both processes, one row per eligible COMID and process. |
+| Quantitative retention | [Sankey figure](../figures/workflow_sankey.png) and [R script](../scripts/quantitative_workflow.R) | [Count provenance](#quantitative-workflow--retention-accounting) across B1–B4. The last segmented scenario is provisional. |
 | Fit diagnostics | `scripts/08_huc8_fit_stability.R`, `scripts/261217_score_breakpoints.R` | Historical references for B4. Adapt to annual step 07 before use. |
 
 ### B1.2 — Negative training rates
@@ -406,6 +408,16 @@ Run `Rscript scripts/09_breakpoint_robustness.R --ranges-only` for the [table](.
 **Matched refits.** At 0.10, 0.25 and 0.50 decades respectively, 1 / 2, 1 / 4 and 11 / 20 watersheds lose feasibility. On the shared IDs, 66 / 115, 642 / 732 and 1,445 / 1,439 knots change. Restricting baseline fits to each shared set shifts median knots by <0.04 km² and lower slopes by <0.003. Refitting at 0.50 moves medians to 87 / 88 km² and lower slopes to 2.51 / 2.41. Constraints drive these shifts.
 
 **Recommendation for Chat.** Retain all baseline fits and flag boundary and narrow segments separately. For interpretation of individual slopes favor a 0.10-decade minimum as a pragmatic safeguard, with the unrestricted results preserved. Fixed outer fences (three baseline IQRs beyond either quartile by process and segment) identify 36 / 35 extreme lower slopes, including 22 / 24 boundary cases. At 0.10 only 7 / 4 remain. The most extreme upper slopes (−59.65 / −28.15 in 08070100) span under 0.0003 decades. The 0.10 rule removes that case and reduces maximum absolute upper slopes to 3.23 / 4.26. It cannot guarantee precision. Use medians and IQRs, show interior-only sensitivity and distinguish unresolved locations on maps. No classification by slope, evidence of an abrupt threshold or automatic boundary exclusion. Stop for Chat before B4.3.
+
+### Quantitative workflow — retention accounting
+
+From the repository root, run `Rscript scripts/quantitative_workflow.R` after steps 07 and 09. It regenerates [one composite figure](../figures/workflow_sankey.png) from saved files without training, routing, coverage unions or regression. Set `limit` to a saved segment-span rule to change the pending scenario. The script draws proportional ribbons in R with thin leaders for subpixel losses. Each row uses its initial count as the percentage denominator. Displayed percentages are rounded. Parallel processes share COMIDs and must not be added as unique reaches.
+
+- **A · Study domain.** All 24 published Dryad mean-flow files have the same 175,116 COMIDs as annual 01ah. The cohort starts with predictions, excluding training site-days from the accounting. Intersect first with step 02 CONUS flowline IDs (172,810), then catchments (172,254). Reconstruct step 03 for the omitted pairs only using the original centroid comparison in EPSG:5070, geographic flowline points and saved WBD and coverage layers. The filtered key supplies retained point labels. Keep noncandidate MERIT features in the domain calculation but outside the prediction denominator. After 343 centroid failures, 7,909 coverage failures and 46 small-HUC losses, the exact 163,956 IDs match 04c and the full B1 reader. Length attribution and geometry flags preserve the graph.
+- **B · Annual support.** Compare 01ah final rates with 01an and check eligible IDs against 07. Of 3,083 all-zero ER years, 77 are outside the domain. Of 3,006 within it, 564 qualify on represented upstream support and 2,442 fail a completeness screen. All GPP local rates are available. Count each failure once in hydrographic → terrestrial → aquatic order (GPP 825 / 0 / 0, ER 825 / 5,209 / 1,273). All three limits apply independently and inclusively. Changing reporting order can redistribute overlapping losses without changing eligibility.
+- **C · HUC8s.** Of 1,900 length-assigned HUC8s, 1,898 have eligible step 07 observations in each process. Fewer than 20 distinct represented areas removes 25 GPP and 32 ER HUC8s. The one-decade rule removes another 1 and 4. All 1,872 and 1,862 approved single-slope groups have feasible unconstrained-span step 09 fits. The pending 0.10-decade rule loses 1 and 2 respectively. Keep all 337 and 413 flagged boundary fits in those scenario totals. HUC8 fitting losses never alter the reach network.
+
+**Accounting limits.** No unexplained numerical residuals. Step 03 did not save intermediate COMID rejection lists, so early losses are reconstructed against the approved snapshot. Assignment, supplementation and missing-rate flags may overlap and are not additional exclusions. Breakpoint reliability beyond the recorded boundary indicator remains a scientific interpretation issue. B4.2b has not been approved by this figure.
 
 ### Historical Figure 3 — CONUS HUC8 maps and distributions
 

@@ -1,5 +1,5 @@
 # PaperBot state
-Core: v0.1 | Updated: 2026-12-25 | Repository/branch: river-corridors-sfa/metabolism_allometry/main
+Core: v0.1 | Updated: 2026-12-28 | Repository/branch: river-corridors-sfa/metabolism_allometry/main
 
 ## Roadmap
 Research question(s): Does river metabolism show consistent organization across stream sizes, and does that organization differ between gross primary production (GPP) and ecosystem respiration (ER)?
@@ -21,12 +21,12 @@ Next step: Check the draft outline against the working sequence and flag panels 
 - [done] B1 — Gates 8 and 9 passed. Annual Model D and the 10% screen are approved.
 - [done] B2 — Chat approved B2.4. Peter’s manual script review is tracked separately and remains unconfirmed.
 - [done] B3 — Chat approved the annual step 07 allometry input.
-- [current] B4 — B4.1 passed. [B4.2 breakpoint robustness](#b42--breakpoint-robustness) awaits Chat review.
+- [current] B4 — B4.1 passed. [B4.2b sensitivity](#b42b--breakpoint-sensitivity-and-watershed-representation) awaits Chat review.
 - [next] B5 — Regenerate figures from verified inputs and review repository hygiene.
 
-Last work: Compared annual straight, two-segment and smooth fits using regional omissions and checked HUC8 support.
+Last work: Compared all feasible, interior and boundary fits with no segment span minimum and three alternative floors.
 
-Next step: Chat review of B4.2 before B4.3. Peter’s B2 manual review remains unconfirmed.
+Next step: Chat review of B4.2b before B4.3. Peter’s B2 manual review remains unconfirmed.
 
 Revise existing files in place and use Git history for superseded work. Retain only diagnostics that inform a decision.
 
@@ -51,7 +51,7 @@ B1 is complete. Update this section whenever an approved method changes, record 
 | B2.4. Spatial workflow | Run [02 through 06](#b24--spatial-workflow-consolidation) in order to publish the annual reader input. | Chat approved. Peter’s manual review unconfirmed. |
 | B3. Analytical input | Step 07 verifies the approved balances and screens and exports eligible annual reach–process rows with stream order, HUC hierarchy and physical areas. | Passed |
 | B4.1. Primary fit | Fit unweighted OLS with intercept to log10 cumulative flux versus log10 represented watershed area by process, one row per eligible reach. Require ≥20 distinct areas and ≥1 decade. Check influence and regional sensitivity. Avoid independent-row inference. | Passed |
-| B4.2. Curvature | Single slopes remain primary. The [two-segment diagnostic](#b42--breakpoint-robustness) and its support rules await review. | Proposed |
+| B4.2. Curvature | Single slopes remain primary. B4.2b uses no segment span minimum as the comparison baseline. The final support rule awaits review. | Proposed |
 
 ## Material AI contributions
 
@@ -66,6 +66,7 @@ Maintain this record for publication disclosure when AI assistance materially af
 - **B3, December 2026.** Codex replaced the monthly step 07 notebook, checked local flux, matched support and eligibility, and verified the annual export against the reader and raw MERIT stream order.
 - **B4.1, December 2026.** Codex reviewed historical fits, calculated annual OLS and influence diagnostics from step 07 and drafted recommendations for researcher review. No production fit or threshold changes.
 - **B4.2, December 2026.** Codex adapted the Gate 8 knot search, compared regional prediction errors, tested initialization and support, and produced two diagnostic figures. The support proposal awaits researcher review.
+- **B4.2b, December 2026.** Codex extended step 09, compared matched HUC8 fits and geographic coverage, independently checked knot selection and produced the table and figure.
 
 ## Decisions
 | Date | Decision | Rationale/evidence | Unresolved uncertainty |
@@ -391,6 +392,20 @@ Run [09_breakpoint_robustness.R](../scripts/09_breakpoint_robustness.R) on annua
 **Shape.** Refit all three models after omitting each HUC2. Average the 18 held-out regional RMSEs equally. A natural cubic spline (5 df, training-data knots) beat the hinge and the hinge beat OLS in every region for both processes. The smooth advantage is small but consistent. Cross-boundary contributions persist, so these comparisons are descriptive. A stable continental bend is defensible. An abrupt ecological transition is unproven. A half-decade span per side forces both continental knots onto the lower search limit because the observed minimum is about 24.5 km². Increasing counts alone left both knots unchanged.
 
 **Local reliability.** Local uphill searches starting at 10%, 50% and 90% of candidate ranks came within 0.06 km² of each continental optimum. All three recovered the exact global grid knot in only 481 GPP and 395 ER interior HUC8 fits. Use the full profile to avoid local optima. Under the proposed floor, 920 HUC8s had interior knots for both processes. With 15 areas per side, 1,087 GPP and 1,003 ER retained the same interior knot as baseline. Support counts describe estimable summaries, not confirmed transitions. Avoid interpreting a continental threshold as universal or mapping boundary fits as resolved. Stop for Chat review before B4.3.
+
+### B4.2b — Breakpoint sensitivity and watershed representation
+
+Run `Rscript scripts/09_breakpoint_robustness.R --ranges-only` for the [table](../figures/B4_2b_sensitivity.csv) and [distribution figure](../figures/B4_2b_boundary.png). The local `data/processed/09_huc8_breakpoint_sensitivity.rds` records every feasible process × HUC8 × rule with separate distinct counts, spans and position flags. The earlier quarter-decade proposal remains a sensitivity case.
+
+**Baseline.** Require 20 distinct areas spanning one decade overall and 10 distinct areas on either side (≤ knot and > knot). Search observed knots within the 10th–90th percentiles. No segment span minimum. Flag either endpoint and single-candidate solutions. All selected knots across the four rules agreed with exhaustive direct least-squares refits. The 0.25 results reproduce B4.2.
+
+**Representation.** In GPP / ER order, 1,872 / 1,862 feasible fits include 1,566 / 1,492 interior and 306 / 370 boundary solutions. Of the latter, 284 / 342 hit the lower limit, 20 / 26 the upper, and two each had one candidate. Lower-limit median knots were 39 / 37 km² versus 195 / 156 for upper-limit fits. Boundary groups have fewer reaches (median 48 / 49 versus 80 / 78) and smaller maximum represented areas (median 2,719 / 2,771 versus 5,037 / 4,831 km²). Typical within-HUC median areas are more similar. Boundary fractions range from 9.4% in HUC2 09 for both to 25% in 01 for GPP and 32.4% in 08 for ER. All rules retain all 18 regions.
+
+**Distribution shifts.** Including boundaries moves median knots from 57.86 / 55.99 to 54.85 / 51.36 km². Median lower slopes rise from 3.41 / 3.37 to 3.57 / 3.65 and their IQRs widen from 2.05 / 2.32 to 2.48 / 2.97. Upper medians shift only from 1.272 / 1.280 to 1.285 / 1.295. Both processes retain steeper typical scaling at smaller sizes. Boundary inclusion matters most for estimates of variability and extreme local slopes.
+
+**Matched refits.** At 0.10, 0.25 and 0.50 decades respectively, 1 / 2, 1 / 4 and 11 / 20 watersheds lose feasibility. On the shared IDs, 66 / 115, 642 / 732 and 1,445 / 1,439 knots change. Restricting baseline fits to each shared set shifts median knots by <0.04 km² and lower slopes by <0.003. Refitting at 0.50 moves medians to 87 / 88 km² and lower slopes to 2.51 / 2.41. Constraints drive these shifts.
+
+**Recommendation for Chat.** Retain all baseline fits and flag boundary and narrow segments separately. For interpretation of individual slopes favor a 0.10-decade minimum as a pragmatic safeguard, with the unrestricted results preserved. Fixed outer fences (three baseline IQRs beyond either quartile by process and segment) identify 36 / 35 extreme lower slopes, including 22 / 24 boundary cases. At 0.10 only 7 / 4 remain. The most extreme upper slopes (−59.65 / −28.15 in 08070100) span under 0.0003 decades. The 0.10 rule removes that case and reduces maximum absolute upper slopes to 3.23 / 4.26. It cannot guarantee precision. Use medians and IQRs, show interior-only sensitivity and distinguish unresolved locations on maps. No classification by slope, evidence of an abrupt threshold or automatic boundary exclusion. Stop for Chat before B4.3.
 
 ### Historical Figure 3 — CONUS HUC8 maps and distributions
 
